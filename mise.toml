@@ -1,7 +1,7 @@
 [tools]
 age = "latest"
 pipx = "latest"
-python = { version = '3', virtualenv = '.venv' }
+python = { version = '3' }
 sops = "latest"
 uv = "latest"
 

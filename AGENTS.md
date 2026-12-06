@@ -52,6 +52,7 @@ notify_bot/
   config.py        all env-var config in one place
   db.py            async SQLite layer, single shared connection
   errors.py        format_error() — verbose detail for admin/debug users only
+  egn.py           is_egn() — tells a Bulgarian EGN from other 10-digit national IDs (LNCH)
   formatting.py    align_fields() — label/value rows that line up in Telegram's proportional font
   payment_buttons.py  build_copy_keyboard() — tap-to-copy (copy_text) buttons for one fine's IBAN/BIC/reason/amount;
                    build_fines_keyboard() — the daily report's /driver and per-plate /plate shortcut buttons

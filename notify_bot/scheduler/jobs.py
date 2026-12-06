@@ -18,6 +18,7 @@ import logging
 import random
 from dataclasses import dataclass
 from typing import Any, Callable, Coroutine, Type, cast
+from urllib.parse import quote_plus
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes
@@ -64,10 +65,25 @@ from notify_bot.updates import MissingUpdateFieldError, require
 #: GTP section reminds EGN holders about a possible ID change.
 EGN_CHANGE_NOTICE_DAYS = 5
 
+#: Search keywords for inspection stations, broadest first: "technical inspection",
+#: its everyday abbreviation, and the "annual technical inspections" many stations use
+#: in their names. The first one drives the Google Maps link.
+_GTP_STATIONS_KEYWORDS = ("технически преглед", "ГТП", "Годишни технически прегледи")
+
+#: Google Maps search for inspection stations near the user.
+_GTP_STATIONS_MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(
+    _GTP_STATIONS_KEYWORDS[0]
+)
+
+_GTP_STATIONS_SEARCH = ", ".join(f'"<code>{kw}</code>"' for kw in _GTP_STATIONS_KEYWORDS[:-1])
+_GTP_STATIONS_SEARCH += f' or "<code>{_GTP_STATIONS_KEYWORDS[-1]}</code>"'
+
 _EGN_CHANGE_NOTICE = (
     "ℹ️ If you changed to an EGN recently, book your inspection appointment early "
     "or visit any inspection station to check the car is ready for it: there may be "
-    "paperwork to sort out before the inspection can be done."
+    "paperwork to sort out before the inspection can be done. "
+    f'<a href="{_GTP_STATIONS_MAP_URL}">Find stations on Google Maps</a> '
+    f"or search {_GTP_STATIONS_SEARCH}."
 )
 
 

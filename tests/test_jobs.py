@@ -5,6 +5,7 @@ from __future__ import annotations
 from contextlib import ExitStack, contextmanager
 from datetime import date, timedelta
 from unittest.mock import AsyncMock, MagicMock, patch
+from urllib.parse import quote_plus
 
 import pytest
 
@@ -401,6 +402,12 @@ async def test_gtp_egn_change_notice_in_first_days_of_warning(days):
     with _patched(gtp=AsyncMock(return_value=gtp)):
         message = await _report_text({**_FULL_USER, "national_id": _EGN})
     assert _EGN_NOTICE in message
+    assert (
+        'or search "<code>технически преглед</code>", "<code>ГТП</code>" '
+        'or "<code>Годишни технически прегледи</code>".'
+    ) in message
+    query = quote_plus("технически преглед")
+    assert f'href="https://www.google.com/maps/search/?api=1&query={query}"' in message
 
 
 @pytest.mark.asyncio

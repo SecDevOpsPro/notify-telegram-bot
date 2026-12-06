@@ -19,7 +19,7 @@ DISPLAY_DATE_FORMAT = "%d.%m.%Y"
 DISPLAY_LOCALE = "en"
 
 #: Days remaining threshold below which an expiry warning is shown.
-EXPIRY_WARN_DAYS = 14
+EXPIRY_WARN_DAYS = 30
 
 _BG_FORMATS = ("%d.%m.%Y %H:%M:%S", "%d.%m.%Y %H:%M", "%d.%m.%Y")
 _BG_UNIT_SUFFIX_RE = re.compile(r"\s*[гч]\.")  # "15.12.2025г." / "23:59ч."
@@ -61,20 +61,20 @@ def days_until(value: str | None) -> int | None:
 
 
 def expiry_warning(value: str | None) -> str | None:
-    """``⚠️ Expires in N days!`` if *value* is under :data:`EXPIRY_WARN_DAYS` away, else None.
+    """``⚠️ Expires in N days!`` if *value* is at most :data:`EXPIRY_WARN_DAYS` away, else None.
 
     The last day reads ``⚠️ Expires today!`` — Babel has no "today" form for a
     zero-length delta and would say "in 0 days".
     """
     remaining = days_until(value)
-    if remaining is None or not 0 <= remaining < EXPIRY_WARN_DAYS:
+    if remaining is None or not 0 <= remaining <= EXPIRY_WARN_DAYS:
         return None
     if remaining == 0:
         return "⚠️ Expires today!"
     when = format_timedelta(
         timedelta(days=remaining),
         granularity="day",
-        threshold=EXPIRY_WARN_DAYS,  # keep "13 days", don't round up to "2 weeks"
+        threshold=EXPIRY_WARN_DAYS,  # keep "30 days", don't round up to "4 weeks"
         add_direction=True,
         locale=DISPLAY_LOCALE,
     )

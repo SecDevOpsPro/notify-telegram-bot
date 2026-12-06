@@ -74,6 +74,7 @@ graph LR
     root --> db["db.py — SQLite CRUD"]
     root --> mw["middlewares.py — @require_approved"]
     root --> err["errors.py — format_error()"]
+    root --> egn["egn.py — is_egn()"]
     root --> fmt["formatting.py — align_fields()"]
     root --> pb["payment_buttons.py — copy and fines-shortcut keyboards"]
     root --> upd["updates.py — require(), HandlerCallback"]

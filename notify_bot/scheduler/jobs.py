@@ -18,13 +18,15 @@ import logging
 import random
 from dataclasses import dataclass
 from typing import Any, Callable, Coroutine, Type, cast
+from urllib.parse import quote_plus
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes
 
 from notify_bot import db
-from notify_bot.dates import expiry_warning
+from notify_bot.dates import EXPIRY_WARN_DAYS, days_until, expiry_warning
 from notify_bot.db import ReportTarget
+from notify_bot.egn import is_egn
 from notify_bot.errors import format_error
 from notify_bot.payment_buttons import build_fines_keyboard
 from notify_bot.report_checks import LABELS, PERSONAL_SCOPE, personal_checks, vehicle_checks
@@ -58,6 +60,60 @@ from notify_bot.services.sofiatraffic import (
     check_sticker,
 )
 from notify_bot.updates import MissingUpdateFieldError, require
+
+#: Days, counted from the start of the expiry warning window, during which the
+#: GTP section reminds EGN holders about a possible ID change.
+EGN_CHANGE_NOTICE_DAYS = 5
+
+#: Search keywords for inspection stations, broadest first: "technical inspection",
+#: its everyday abbreviation, and the "annual technical inspections" many stations use
+#: in their names. The first one drives the Google Maps link.
+_GTP_STATIONS_KEYWORDS = ("технически преглед", "ГТП", "Годишни технически прегледи")
+
+#: Google Maps search for inspection stations near the user.
+_GTP_STATIONS_MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + quote_plus(
+    _GTP_STATIONS_KEYWORDS[0]
+)
+
+_GTP_STATIONS_SEARCH = ", ".join(f'"<code>{kw}</code>"' for kw in _GTP_STATIONS_KEYWORDS[:-1])
+_GTP_STATIONS_SEARCH += f' or "<code>{_GTP_STATIONS_KEYWORDS[-1]}</code>"'
+
+_EGN_CHANGE_NOTICE = (
+    "ℹ️ If you changed to an EGN recently, book your inspection appointment early "
+    "or visit any inspection station to check the car is ready for it: there may be "
+    "paperwork to sort out before the inspection can be done. "
+    f'<a href="{_GTP_STATIONS_MAP_URL}">Find stations on Google Maps</a> '
+    f"or search {_GTP_STATIONS_SEARCH}."
+)
+
+
+def _egn_change_notice_due(national_id: str | None, valid_to: str | None) -> bool:
+    """True for an EGN holder in the first :data:`EGN_CHANGE_NOTICE_DAYS` of the expiry window."""
+    remaining = days_until(valid_to)
+    return (
+        is_egn(national_id)
+        and remaining is not None
+        and EXPIRY_WARN_DAYS - EGN_CHANGE_NOTICE_DAYS < remaining <= EXPIRY_WARN_DAYS
+    )
+
+
+#: Days left from which the GTP section explains the inspection data's update delay.
+GTP_UPDATE_NOTICE_DAYS = 15
+
+_RTA_CHECK_URL = "https://rta.government.bg/services/check-inspection/index.html"
+
+_GTP_UPDATE_NOTICE = (
+    "ℹ️ If the inspection is already done, the data updates at the end of that day "
+    "and shows here the next day. For the latest status, check the "
+    f'<a href="{_RTA_CHECK_URL}">RTA inspection check</a>.'
+)
+
+
+def _gtp_update_notice_due(valid_to: str | None) -> bool:
+    """True once the inspection has :data:`GTP_UPDATE_NOTICE_DAYS` or fewer days left."""
+    remaining = days_until(valid_to)
+    return remaining is not None and 0 <= remaining <= GTP_UPDATE_NOTICE_DAYS
+
 
 logger = logging.getLogger(__name__)
 
@@ -301,6 +357,10 @@ async def _build_report(user: ReportTarget) -> _Report | None:
                         gtp_lines = [gtp_title, f"✅ Valid until: {gtp.valid_to}"]
                         if warning := expiry_warning(gtp.valid_to):
                             gtp_lines.append(warning)
+                            if _egn_change_notice_due(national_id, gtp.valid_to):
+                                gtp_lines.append(_EGN_CHANGE_NOTICE)
+                            if _gtp_update_notice_due(gtp.valid_to):
+                                gtp_lines.append(_GTP_UPDATE_NOTICE)
                         sections.append("\n".join(gtp_lines))
                     else:
                         sections.append(f"{gtp_title}\n❌ No valid inspection found.")

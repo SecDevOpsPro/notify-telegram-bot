@@ -81,7 +81,7 @@ def test_expiry_warning_within_threshold():
     assert expiry_warning(_in(1)) == "⚠️ Expires in 1 day!"
     assert expiry_warning(_in(3)) == "⚠️ Expires in 3 days!"
     # Not rounded up to "in 2 weeks" just under the threshold.
-    assert expiry_warning(_in(EXPIRY_WARN_DAYS - 1)) == f"⚠️ Expires in {EXPIRY_WARN_DAYS - 1} days!"
+    assert expiry_warning(_in(EXPIRY_WARN_DAYS)) == f"⚠️ Expires in {EXPIRY_WARN_DAYS} days!"
 
 
 def test_expiry_warning_on_last_day():
@@ -89,6 +89,6 @@ def test_expiry_warning_on_last_day():
 
 
 def test_expiry_warning_none_outside_threshold():
-    assert expiry_warning(_in(EXPIRY_WARN_DAYS)) is None
+    assert expiry_warning(_in(EXPIRY_WARN_DAYS + 1)) is None
     assert expiry_warning(_in(-1)) is None
     assert expiry_warning(None) is None

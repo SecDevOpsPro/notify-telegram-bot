@@ -5,6 +5,7 @@ from __future__ import annotations
 from contextlib import ExitStack, contextmanager
 from datetime import date, timedelta
 from unittest.mock import AsyncMock, MagicMock, patch
+from urllib.parse import quote_plus
 
 import pytest
 
@@ -388,6 +389,63 @@ async def test_gtp_found_shows_expiry_warning():
     assert "🔧 <b>Technical Inspection:</b>" in message
     assert f"✅ Valid until: {_soon(3)}" in message
     assert "⚠️ Expires in 3 days!" in message
+
+
+_EGN = "7501010010"  # a valid EGN; _FULL_USER's national ID isn't one
+_EGN_NOTICE = "If you changed to an EGN recently"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("days", [30, 26])
+async def test_gtp_egn_change_notice_in_first_days_of_warning(days):
+    gtp = GtpInfo(found=True, valid_to=_soon(days))
+    with _patched(gtp=AsyncMock(return_value=gtp)):
+        message = await _report_text({**_FULL_USER, "national_id": _EGN})
+    assert _EGN_NOTICE in message
+    assert (
+        'or search "<code>технически преглед</code>", "<code>ГТП</code>" '
+        'or "<code>Годишни технически прегледи</code>".'
+    ) in message
+    query = quote_plus("технически преглед")
+    assert f'href="https://www.google.com/maps/search/?api=1&query={query}"' in message
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("days", [31, 25])
+async def test_gtp_no_egn_change_notice_outside_first_days(days):
+    gtp = GtpInfo(found=True, valid_to=_soon(days))
+    with _patched(gtp=AsyncMock(return_value=gtp)):
+        message = await _report_text({**_FULL_USER, "national_id": _EGN})
+    assert _EGN_NOTICE not in message
+
+
+@pytest.mark.asyncio
+async def test_gtp_no_egn_change_notice_without_egn():
+    gtp = GtpInfo(found=True, valid_to=_soon(28))
+    with _patched(gtp=AsyncMock(return_value=gtp)):
+        message = await _report_text(_FULL_USER)
+    assert _EGN_NOTICE not in message
+
+
+_UPDATE_NOTICE = "the data updates at the end of that day"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("days", [15, 0])
+async def test_gtp_update_notice_in_last_15_days(days):
+    gtp = GtpInfo(found=True, valid_to=_soon(days))
+    with _patched(gtp=AsyncMock(return_value=gtp)):
+        message = await _report_text(_FULL_USER)
+    assert _UPDATE_NOTICE in message
+    assert 'href="https://rta.government.bg/services/check-inspection/index.html"' in message
+
+
+@pytest.mark.asyncio
+async def test_gtp_no_update_notice_before_15_days():
+    gtp = GtpInfo(found=True, valid_to=_soon(16))
+    with _patched(gtp=AsyncMock(return_value=gtp)):
+        message = await _report_text(_FULL_USER)
+    assert _UPDATE_NOTICE not in message
 
 
 @pytest.mark.asyncio

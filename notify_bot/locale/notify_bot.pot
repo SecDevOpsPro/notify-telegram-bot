@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-19 22:50+0200\n"
+"POT-Creation-Date: 2026-12-19 22:51+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -166,8 +166,16 @@ msgstr ""
 msgid "Choose the bot's language"
 msgstr ""
 
+#: notify_bot/handlers/alerts.py
+msgid "Choose what to include in your daily report:"
+msgstr ""
+
 #: notify_bot/run_bot.py
 msgid "Choose what your daily report includes"
+msgstr ""
+
+#: notify_bot/report_checks.py
+msgid "Clamp"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -204,6 +212,10 @@ msgstr ""
 msgid "Euro {n}"
 msgstr ""
 
+#: notify_bot/report_checks.py
+msgid "Fines"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Gas/LPG"
 msgstr ""
@@ -236,12 +248,20 @@ msgstr ""
 msgid "Hybrid"
 msgstr ""
 
+#: notify_bot/report_checks.py
+msgid "Inspection"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Khaki"
 msgstr ""
 
 #: notify_bot/labels.py
 msgid "Law for Bulgarian Personal Documents"
+msgstr ""
+
+#: notify_bot/report_checks.py
+msgid "Licence"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -251,6 +271,14 @@ msgstr ""
 
 #: notify_bot/run_bot.py
 msgid "List and manage your vehicles"
+msgstr ""
+
+#: notify_bot/report_checks.py
+msgid "MTPL"
+msgstr ""
+
+#: notify_bot/report_checks.py
+msgid "MVR plate"
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -263,6 +291,10 @@ msgstr ""
 
 #: notify_bot/labels.py
 msgid "No zone reported"
+msgstr ""
+
+#: notify_bot/handlers/alerts.py
+msgid "Nothing to configure yet — save your data with /enroll first."
 msgstr ""
 
 #: notify_bot/labels.py
@@ -330,8 +362,16 @@ msgstr ""
 msgid "Silver"
 msgstr ""
 
+#: notify_bot/report_checks.py
+msgid "Sticker"
+msgstr ""
+
 #: notify_bot/handlers/common.py
 msgid "Tap a button below to run a check."
+msgstr ""
+
+#: notify_bot/handlers/alerts.py
+msgid "That's no longer available."
 msgstr ""
 
 #: notify_bot/handlers/common.py
@@ -382,12 +422,20 @@ msgstr ""
 msgid "Usage: /undebug <user_id>"
 msgstr ""
 
+#: notify_bot/report_checks.py
+msgid "Vignette"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Violet"
 msgstr ""
 
 #: notify_bot/run_bot.py
 msgid "Welcome message"
+msgstr ""
+
+#: notify_bot/handlers/alerts.py
+msgid "What do you want to configure in your daily report?"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -487,6 +535,10 @@ msgstr ""
 
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Something went wrong while running that report."
+msgstr ""
+
+#: notify_bot/handlers/alerts.py
+msgid "⚠️ Something went wrong. Please try /alerts again."
 msgstr ""
 
 #: notify_bot/handlers/common.py
@@ -614,6 +666,10 @@ msgstr ""
 msgid "❓ Unknown command. Use /help to see all available commands."
 msgstr ""
 
+#: notify_bot/handlers/alerts.py
+msgid "⬅ Back"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "🅿 Sticker"
 msgstr ""
@@ -652,6 +708,10 @@ msgstr ""
 
 #: notify_bot/handlers/menu.py
 msgid "👤 My info"
+msgstr ""
+
+#: notify_bot/handlers/alerts.py
+msgid "👤 Personal"
 msgstr ""
 
 #: notify_bot/handlers/menu.py
@@ -694,6 +754,10 @@ msgstr ""
 
 #: notify_bot/handlers/menu.py
 msgid "🔒 Clamp"
+msgstr ""
+
+#: notify_bot/handlers/alerts.py
+msgid "🔔 <b>Alerts</b>"
 msgstr ""
 
 #: notify_bot/handlers/common.py

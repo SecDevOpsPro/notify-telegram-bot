@@ -30,7 +30,7 @@ from notify_bot.egn import is_egn
 from notify_bot.errors import format_error
 from notify_bot.i18n import resolve_language, use_language
 from notify_bot.payment_buttons import build_fines_keyboard
-from notify_bot.report_checks import LABELS, PERSONAL_SCOPE, personal_checks, vehicle_checks
+from notify_bot.report_checks import PERSONAL_SCOPE, label, personal_checks, vehicle_checks
 from notify_bot.services.bgtoll import (
     BgtollError,
     CloudflareBlockedError,
@@ -166,7 +166,7 @@ def _hidden_footer(user: ReportTarget, group: list[str | None]) -> list[str]:
         else:
             scope, checks = key, vehicle_checks(national_id)
         off = disabled.get(scope, set())
-        hidden.extend(LABELS[check] for check in checks if check in off)
+        hidden.extend(label(check) for check in checks if check in off)
     return [f"🔕 Hidden: {', '.join(hidden)}. Change with /alerts"] if hidden else []
 
 

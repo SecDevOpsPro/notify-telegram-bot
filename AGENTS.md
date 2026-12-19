@@ -60,7 +60,8 @@ notify_bot/
   updates.py       require() to narrow PTB's optional Update fields; HandlerCallback type
   report_checks.py the daily report's check names and labels, and which ones apply to a user
   handlers/        one module per command group
-  services/        one module per external API (mvr, bgtoll, sofiatraffic, cambiocuba, boleron)
+  services/        one module per external API (mvr, bgtoll, sofiatraffic, cambiocuba, boleron,
+                   quickchart — renders charts to PNG)
   scheduler/       daily report job
 ```
 

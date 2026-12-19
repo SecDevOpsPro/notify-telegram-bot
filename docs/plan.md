@@ -31,6 +31,7 @@ graph TD
         subgraph services["services/"]
             SMVR["mvr.py<br/>MVR Obligations API"]
             SCC["cambiocuba.py<br/>CambioCuba API"]
+            SQC["quickchart.py<br/>QuickChart chart rendering"]
             SBG["bgtoll.py<br/>e-Vignette API"]
             SST["sofiatraffic.py<br/>Sofia Parking API"]
             SBO["boleron.py<br/>GTP / MTPL / fines / vehicle data API"]
@@ -53,6 +54,7 @@ graph TD
     HO --> SST
     HO --> SBO
     HU --> SCC
+    HU --> SQC
     JQ --> SMVR
     JQ --> SBG
     JQ --> SST
@@ -95,6 +97,7 @@ graph LR
     root --> s["services/"]
     s --> sm["mvr.py — MVR Obligations async client"]
     s --> sc["cambiocuba.py — CambioCuba async client"]
+    s --> sq["quickchart.py — QuickChart PNG rendering"]
     s --> sb["bgtoll.py — e-Vignette async client"]
     s --> sb2["sofiatraffic.py — Sofia Parking async client"]
     s --> sbo["boleron.py — GTP / MTPL / fines / vehicle data async client"]
@@ -316,6 +319,7 @@ See [api-sofiatraffic.md](api-sofiatraffic.md) for full API reference.
 | `LOGLEVEL` | | `INFO` | Python logging level |
 | `MVR_SESSION_ID` | | built-in | MVR e-services session cookie; set a new one when it expires |
 | `FLARESOLVERR_URL` | | — | FlareSolverr endpoint the Sofia Traffic checks use to get past Cloudflare |
+| `QUICKCHART_URL` | | `https://quickchart.io` | QuickChart instance that renders the `/change` chart; point at a self-hosted one if preferred |
 | `BOLERON_FIREBASE_API_KEY` | | built-in | Public boleron.bg key for anonymous sign-in; override to rotate it |
 
 ---
@@ -329,7 +333,8 @@ See [api-sofiatraffic.md](api-sofiatraffic.md) for full API reference.
 | `/start` | `common.py` | Welcome message; shows approval status |
 | `/help` | `common.py` | List all commands |
 | `/request` | `common.py` | Request access from the admin |
-| `/change` | `eur.py` | EUR exchange rates (Cuba) — public data |
+| `/change` | `eur.py` | Cuban informal exchange rates with spread, trend, CADECA and a 90-day chart — public data |
+| `/change detailed` | `eur.py` | The same, plus a separate crypto section (USDT, BTC, TRX) |
 
 ### Approved users only
 

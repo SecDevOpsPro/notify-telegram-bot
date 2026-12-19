@@ -46,3 +46,18 @@ run = ["uv run ruff format .", "uv run ruff check --fix ."]
 description = "Upgrade dependencies"
 alias = "pu"
 run = ["uv lock --upgrade"]
+
+[tasks.i18n-extract]
+description = "Collect translatable strings into notify_bot/locale/notify_bot.pot"
+run = [
+  "uv run pybabel extract -F babel.cfg -k _ -k ngettext:1,2 --add-location=file --sort-output --add-comments=Translators: --project=notify_bot -o notify_bot/locale/notify_bot.pot .",
+]
+
+[tasks.i18n-update]
+description = "Extract strings, then merge them into every language's .po file"
+depends = ["i18n-extract"]
+run = ["uv run pybabel update -i notify_bot/locale/notify_bot.pot -d notify_bot/locale -D notify_bot --ignore-obsolete"]
+
+[tasks.i18n-compile]
+description = "Compile the .po files into the .mo catalogs the bot loads"
+run = ["uv run pybabel compile -d notify_bot/locale -D notify_bot --statistics"]

@@ -61,6 +61,8 @@ version-file = "notify_bot/_version.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["notify_bot"]
+# Compiled translation catalogs are git-ignored, so hatch would skip them otherwise.
+artifacts = ["notify_bot/locale/**/*.mo"]
 
 [tool.hatch.build.targets.sdist]
 exclude = [

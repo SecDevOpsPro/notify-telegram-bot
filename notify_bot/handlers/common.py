@@ -11,6 +11,7 @@ from telegram.ext import ContextTypes
 from notify_bot import config, db
 from notify_bot.errors import format_error
 from notify_bot.handlers import menu
+from notify_bot.i18n import supported_language
 from notify_bot.updates import require
 
 logger = logging.getLogger(__name__)
@@ -42,6 +43,7 @@ _ALL_COMMANDS_PUBLIC = """
 /help    — Phase-appropriate command menu
 /help list-commands — This full command reference
 /request — Ask the admin for access
+/language — Choose the bot's language
 /change  — Cuban exchange rates
 /change detailed — Exchange rates plus crypto (USDT, BTC, TRX)
 
@@ -99,7 +101,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
     # Always register so the admin can see who contacted the bot
     try:
-        await db.upsert_user(user.id, user.username, user.first_name)
+        await db.upsert_user(
+            user.id, user.username, user.first_name, supported_language(user.language_code)
+        )
         record = await db.get_user(user.id)
     except Exception as exc:
         logger.exception("Failed to register user_id=%s on /start", user.id)
@@ -229,7 +233,9 @@ async def request_access(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     logger.info("Access request received from user %s (@%s)", user.id, user.username)
 
     try:
-        await db.upsert_user(user.id, user.username, user.first_name)
+        await db.upsert_user(
+            user.id, user.username, user.first_name, supported_language(user.language_code)
+        )
         record = await db.get_user(user.id)
     except Exception as exc:
         logger.exception("Failed to register user_id=%s on /request", user.id)

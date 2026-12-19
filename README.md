@@ -36,6 +36,7 @@ stored profile (national ID, driving licence, vehicle plate).
 | `/start` | Welcome message and current access status |
 | `/help` | Full command reference |
 | `/request` | Send an access request to the admin |
+| `/language` | Choose the bot's language (English, Български, Español) |
 | `/change` | Cuban exchange rates (USD, EUR, CAD, MXN, CLA) |
 | `/change detailed` | The same, plus a separate crypto section (USDT, BTC, TRX) |
 
@@ -115,6 +116,7 @@ uv run pytest tests/
 | `DATABASE_PATH` | | `/app/data/bot.db` | SQLite database file path |
 | `LOG_FILE_PATH` | | `/app/data/errors.log` | Error log file path |
 | `DAILY_REPORT_TIME` | | `08:00` | Daily report time in `HH:MM` UTC |
+| `DEFAULT_LANGUAGE` | | `en` | Language (`en`, `bg`, `es`) for users who haven't picked one with `/language` and whose Telegram app language isn't supported |
 | `LOGLEVEL` | | `INFO` | Python logging level |
 | `QUICKCHART_URL` | | `https://quickchart.io` | QuickChart instance that renders the `/change` chart; point at a self-hosted one if preferred |
 | `METRICS_PORT` | | `8000` | Port of the Prometheus `/metrics` endpoint (`0` disables it) |
@@ -167,6 +169,7 @@ graph TD
 
         subgraph handlers["handlers/"]
             HC[common.py — /start /help /request]
+            HLA[language.py — /language, per-update language]
             HA[admin.py — /approve /deny /pending /users]
             HE[enroll.py — /enroll wizard /myinfo /unenroll]
             HV[vehicles.py — /vehicles /addvehicle]
@@ -194,6 +197,7 @@ graph TD
     TG <-->|polling| RB
     RB --> handlers & JQ
     handlers --> DB
+    HLA --> LB
     HO --> SMVR & SBG & SST & SBO
     HU --> SCC & SQC
     JQ --> SMVR & SBG & SST & SBO & DB
@@ -219,8 +223,10 @@ notify_bot/
   report_checks.py     — the daily report's checks and which ones apply to a user
   i18n.py              — gettext translation: _(), ngettext(), use_language()
   labels.py            — translated display labels for the codes services return
+  locale/              — gettext catalogs: notify_bot.pot, <lang>/LC_MESSAGES/notify_bot.po
   handlers/
     common.py          — /start, /help, /request
+    language.py        — /language, and the pre-handler that sets each update's language
     admin.py           — /approve, /deny, /pending, /users
     enroll.py          — /enroll wizard, /myinfo, /unenroll
     vehicles.py        — /vehicles, /addvehicle

@@ -52,6 +52,11 @@ from notify_bot.handlers.enroll import (
     unenroll_command,
 )
 from notify_bot.handlers.eur import eur_command
+from notify_bot.handlers.language import (
+    build_language_button_handler,
+    build_language_pre_handler,
+    language_command,
+)
 from notify_bot.handlers.obligations import (
     clamp_command,
     driver_command,
@@ -69,6 +74,7 @@ from notify_bot.handlers.vehicles import (
     build_vehicle_button_handler,
     vehicles_command,
 )
+from notify_bot.i18n import LANGUAGES, _, use_language
 from notify_bot.scheduler.jobs import daily_obligations_report
 
 logging.basicConfig(
@@ -142,6 +148,36 @@ async def _error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> 
     logger.warning("Unhandled update error: %s", err, exc_info=err)
 
 
+def _bot_commands() -> list[BotCommand]:
+    """The Telegram command menu, in the current language."""
+    return [
+        BotCommand("start", _("Welcome message")),
+        BotCommand("help", _("Show all available commands")),
+        BotCommand("request", _("Ask the admin for access")),
+        BotCommand("language", _("Choose the bot's language")),
+        BotCommand("change", _("Cuban exchange rates (add 'detailed' for crypto)")),
+        BotCommand("enroll", _("Save your personal data")),
+        BotCommand("myinfo", _("Show your saved data and vehicles")),
+        BotCommand("unenroll", _("Delete your saved profile data")),
+        BotCommand("driver", _("Check driving licence obligations (MVR)")),
+        BotCommand("plate", _("Check vehicle obligations (MVR)")),
+        BotCommand("vignette", _("Check road e-vignette (bgtoll.bg)")),
+        BotCommand("sticker", _("Check Sofia parking sticker")),
+        BotCommand("clamp", _("Check wheel-clamp status")),
+        BotCommand("gtp", _("Check technical inspection validity")),
+        BotCommand("mtpl", _("Check civil liability (MTPL) insurance")),
+        BotCommand("fines", _("Check traffic fines (KAT)")),
+        BotCommand("vehicle", _("Show vehicle registration data")),
+        BotCommand("vehicles", _("List and manage your vehicles")),
+        BotCommand("addvehicle", _("Add another vehicle")),
+        BotCommand("alerts", _("Choose what your daily report includes")),
+        BotCommand("myip", _("Show bot's public IP (admin only)")),
+        BotCommand("debug", _("Grant a user verbose error detail (admin only)")),
+        BotCommand("undebug", _("Revoke a user's verbose error detail (admin only)")),
+        BotCommand("brief", _("Run the daily report for a user now (admin only)")),
+    ]
+
+
 async def _post_init(application: Application) -> None:
     """
     Called by PTB after the Application is built but before polling starts.
@@ -166,34 +202,13 @@ async def _post_init(application: Application) -> None:
     except Exception as exc:
         logger.warning("Could not pre-steal polling slot: %s", exc)
 
-    # Register the Telegram command menu
-    await application.bot.set_my_commands(
-        [
-            BotCommand("start", "Welcome message"),
-            BotCommand("help", "Show all available commands"),
-            BotCommand("request", "Ask the admin for access"),
-            BotCommand("change", "Cuban exchange rates (add 'detailed' for crypto)"),
-            BotCommand("enroll", "Save your personal data"),
-            BotCommand("myinfo", "Show your saved data and vehicles"),
-            BotCommand("unenroll", "Delete your saved profile data"),
-            BotCommand("driver", "Check driving licence obligations (MVR)"),
-            BotCommand("plate", "Check vehicle obligations (MVR)"),
-            BotCommand("vignette", "Check road e-vignette (bgtoll.bg)"),
-            BotCommand("sticker", "Check Sofia parking sticker"),
-            BotCommand("clamp", "Check wheel-clamp status"),
-            BotCommand("gtp", "Check technical inspection validity"),
-            BotCommand("mtpl", "Check civil liability (MTPL) insurance"),
-            BotCommand("fines", "Check traffic fines (KAT)"),
-            BotCommand("vehicle", "Show vehicle registration data"),
-            BotCommand("vehicles", "List and manage your vehicles"),
-            BotCommand("addvehicle", "Add another vehicle"),
-            BotCommand("alerts", "Choose what your daily report includes"),
-            BotCommand("myip", "Show bot's public IP (admin only)"),
-            BotCommand("debug", "Grant a user verbose error detail (admin only)"),
-            BotCommand("undebug", "Revoke a user's verbose error detail (admin only)"),
-            BotCommand("brief", "Run the daily report for a user now (admin only)"),
-        ]
-    )
+    # Register the Telegram command menu: the default one, then one per language
+    # for users whose Telegram app is set to it.
+    with use_language(config.DEFAULT_LANGUAGE):
+        await application.bot.set_my_commands(_bot_commands())
+    for language in LANGUAGES:
+        with use_language(language):
+            await application.bot.set_my_commands(_bot_commands(), language_code=language)
     logger.info("Bot commands menu updated")
 
     job_queue = application.job_queue
@@ -237,6 +252,9 @@ def run_bot() -> None:
         .build()
     )
 
+    # ── Before everything else: render each update in its sender's language ──
+    application.add_handler(build_language_pre_handler(), group=-1)
+
     # ── ConversationHandlers must come first ──────────────────────────────────
     application.add_handler(build_enroll_handler())
     # Wizard buttons tapped after the wizard ended — must follow the handler above.
@@ -248,6 +266,7 @@ def run_bot() -> None:
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("help", help_command))
     application.add_handler(CommandHandler("request", request_access))
+    application.add_handler(CommandHandler("language", language_command))
 
     # ── Admin commands ────────────────────────────────────────────────────────
     application.add_handler(CommandHandler("approve", approve_cmd))
@@ -280,6 +299,7 @@ def run_bot() -> None:
     application.add_handler(CallbackQueryHandler(approval_callback, pattern=r"^(approve|deny):"))
     application.add_handler(build_vehicle_button_handler())
     application.add_handler(build_alerts_button_handler())
+    application.add_handler(build_language_button_handler())
 
     # Menu buttons — registered after the ConversationHandlers above, so their own
     # "cmd:enroll" / "cmd:addvehicle" entry points claim those callbacks first.

@@ -90,6 +90,12 @@ except (ValueError, TypeError) as _e:
         f"Invalid DAILY_REPORT_TIME={_raw_time!r}. Expected HH:MM format (e.g. '08:00')."
     ) from _e
 
+# ── Language ──────────────────────────────────────────────────────────────────
+
+#: Language for users who haven't chosen one with /language and whose Telegram
+#: app language the bot doesn't support.  One of ``i18n.LANGUAGES``.
+DEFAULT_LANGUAGE: str = os.environ.get("DEFAULT_LANGUAGE", "en").strip().lower()
+
 # ── MVR ───────────────────────────────────────────────────────────────────────
 
 #: Session cookie for the MVR e-services API.  Rotate via env var when the

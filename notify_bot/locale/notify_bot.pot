@@ -1,0 +1,337 @@
+# Translations template for notify_bot.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the notify_bot project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: notify_bot VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-19 22:46+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: notify_bot/labels.py
+msgid "Active"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Add another vehicle"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Annual"
+msgstr ""
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Art. {n}"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Ask the admin for access"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Beige"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Black"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Blue"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Blue zone"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Bronze"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Brown"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Burgundy"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "CNG"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Champagne"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Check Sofia parking sticker"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Check civil liability (MTPL) insurance"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Check driving licence obligations (MVR)"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Check road e-vignette (bgtoll.bg)"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Check technical inspection validity"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Check traffic fines (KAT)"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Check vehicle obligations (MVR)"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Check wheel-clamp status"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Cherry"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Choose the bot's language"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Choose what your daily report includes"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Cream"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Cuban exchange rates (add 'detailed' for crypto)"
+msgstr ""
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Dark {color}"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Delete your saved profile data"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Diesel"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Document"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Electric"
+msgstr ""
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Euro {n}"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Gas/LPG"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Gold"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Grant a user verbose error detail (admin only)"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Graphite"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Gray"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Green"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Green zone"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Hybrid"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Khaki"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Law for Bulgarian Personal Documents"
+msgstr ""
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Light {color}"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "List and manage your vehicles"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "No zone reported"
+msgstr ""
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Obligation group {n}"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Orange"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Pearl"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Petrol"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Pink"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Purple"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Red"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Revoke a user's verbose error detail (admin only)"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Road Traffic Act and/or Insurance Code"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Run the daily report for a user now (admin only)"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Save your personal data"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Show all available commands"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Show bot's public IP (admin only)"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Show vehicle registration data"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Show your saved data and vehicles"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Silver"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Ticket"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Turquoise"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Unknown"
+msgstr ""
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Unknown zone. Please report this value {value} to the admins"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Violet"
+msgstr ""
+
+#: notify_bot/run_bot.py
+msgid "Welcome message"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "White"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "Yellow"
+msgstr ""
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "item {n}"
+msgstr ""
+
+#: notify_bot/labels.py
+msgid "of the Road Traffic Act"
+msgstr ""
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "para. {n}"
+msgstr ""
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "{color} Metallic"
+msgstr ""
+
+#: notify_bot/handlers/language.py
+msgid "⚠️ Could not save your language. Please try again."
+msgstr ""
+
+#: notify_bot/handlers/language.py
+#, python-brace-format
+msgid "✅ Language set to {language}."
+msgstr ""
+
+#: notify_bot/handlers/language.py
+msgid "🌐 Choose your language:"
+msgstr ""
+

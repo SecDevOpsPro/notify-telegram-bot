@@ -28,6 +28,7 @@ from notify_bot.dates import EXPIRY_WARN_DAYS, days_until, expiry_warning
 from notify_bot.db import ReportTarget
 from notify_bot.egn import is_egn
 from notify_bot.errors import format_error
+from notify_bot.i18n import resolve_language, use_language
 from notify_bot.payment_buttons import build_fines_keyboard
 from notify_bot.report_checks import LABELS, PERSONAL_SCOPE, personal_checks, vehicle_checks
 from notify_bot.services.bgtoll import (
@@ -254,6 +255,12 @@ async def _send_report(context: ContextTypes.DEFAULT_TYPE, chat_id: int, report:
 
 
 async def _build_report(user: ReportTarget) -> _Report | None:
+    """Compose *user*'s report (see :func:`_compose_report`) in their language."""
+    with use_language(resolve_language(user.get("language"))):
+        return await _compose_report(user)
+
+
+async def _compose_report(user: ReportTarget) -> _Report | None:
     """
     Run all obligation checks for one user and compose their report.
 

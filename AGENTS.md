@@ -36,8 +36,17 @@ uv run ruff check .                  # lint
 uv run mypy notify_bot               # type-check
 ```
 
+Translations (gettext, via Babel):
+
+```sh
+mise run i18n-update    # extract _() strings into locale/notify_bot.pot, merge into each .po
+mise run i18n-compile   # build the .mo catalogs the bot loads (git-ignored; Docker builds them)
+```
+
 Equivalent `mise` tasks exist: `mise run tests`, `mise run format`, `mise run lint`
-(format + `ruff check --fix`), `mise run typecheck`.
+(format + `ruff check --fix`), `mise run typecheck`. CI fails when
+`locale/notify_bot.pot` is out of date — run `mise run i18n-update` after adding
+or changing a `_()` string.
 
 Required env vars for local runs: `TOKEN`, `ADMIN_TELEGRAM_ID`. See
 `notify_bot/config.py` for the full list (all config is env-var driven,
@@ -62,7 +71,8 @@ notify_bot/
   report_checks.py the daily report's check names and labels, and which ones apply to a user
   i18n.py          _() / ngettext() over gettext; the language is a per-request context var (use_language)
   labels.py        translated display labels for the codes services return (zone, engine, color, law…)
-  handlers/        one module per command group
+  locale/          gettext catalogs: notify_bot.pot and <lang>/LC_MESSAGES/notify_bot.po
+  handlers/        one module per command group (language.py: /language + per-update language)
   services/        one module per external API (mvr, bgtoll, sofiatraffic, cambiocuba, boleron,
                    quickchart — renders charts to PNG); parsing.py turns API values into codes
   scheduler/       daily report job
@@ -99,6 +109,15 @@ wired up in `run_bot.py`.
   (fine descriptions, insurer, IBAN, payment reason) are never translated.
   Bulgarian strings used to match API data are not display text — never wrap
   them in `_()`.
+- **Every user-facing string is translatable.** Wrap it in `_()` from
+  `notify_bot.i18n` (`ngettext()` for counts), with named placeholders formatted
+  after translation: `_("Plate {plate}").format(plate=plate)` — never an f-string
+  inside `_()`. Don't build translated text at import time (module constants);
+  build it inside the function that renders the message. The current language is
+  set per update by the `language.py` pre-handler (group -1) and per user in the
+  daily report; a message sent to *another* user (e.g. the admin, or a user being
+  approved) must be rendered with `use_language()` in the recipient's language.
+  Log messages, callback data and metric labels stay in English.
 - **Async everywhere.** HTTP calls use `httpx` (async), never `requests`,
   to avoid blocking the event loop.
 - **Error visibility split.** `errors.format_error()` gives full exception

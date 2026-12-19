@@ -32,6 +32,12 @@
             run: |
               source .venv/bin/activate
               uv pip install -e ".[dev]"
+          - name: Check the translation template is up to date
+            # Same arguments as `mise run i18n-extract` — keep them in sync.
+            run: |
+              source .venv/bin/activate
+              uv run pybabel extract -F babel.cfg -k _ -k ngettext:1,2 --add-location=file                 --sort-output --add-comments=Translators: --project=notify_bot                 -o notify_bot/locale/notify_bot.pot .
+              git diff -I 'POT-Creation-Date' -I '^# Copyright' -I 'FIRST AUTHOR'                 --exit-code notify_bot/locale/notify_bot.pot                 || { echo "Run 'mise run i18n-update' and commit the result."; exit 1; }
           - name: Type-check python package
             run: |
               source .venv/bin/activate

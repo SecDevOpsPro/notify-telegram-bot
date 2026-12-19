@@ -54,6 +54,7 @@ def _dispatch_table() -> dict[str, HandlerCallback[None]]:
     from notify_bot.handlers.common import list_commands_command, request_access
     from notify_bot.handlers.enroll import myinfo_command, unenroll_command
     from notify_bot.handlers.eur import eur_command
+    from notify_bot.handlers.language import language_command
     from notify_bot.handlers.obligations import (
         clamp_command,
         driver_command,
@@ -84,6 +85,7 @@ def _dispatch_table() -> dict[str, HandlerCallback[None]]:
         "vehicle": vehicle_command,
         "vehicles": vehicles_command,
         "alerts": alerts_command,
+        "language": language_command,
         "pending": pending_cmd,
         "users": users_cmd,
         "myip": myip_cmd,
@@ -148,9 +150,10 @@ def build_help_keyboard(phase: MenuPhase) -> InlineKeyboardMarkup:
 
     if not phase["is_approved"]:
         rows.append(_row(("📨 Request access", "request"), ("💱 Exchange rates", "change")))
+        rows.append(_row(("🌐 Language", "language")))
     elif not phase["has_profile"]:
         rows.append(_row(("📝 Enroll", "enroll"), ("🗑 Unenroll", "unenroll")))
-        rows.append(_row(("💱 Exchange rates", "change")))
+        rows.append(_row(("💱 Exchange rates", "change"), ("🌐 Language", "language")))
     else:
         rows.append(_header("🚗 Vehicle checks"))
         # Roughly the order of the daily report's sections (scheduler.jobs._build_report).
@@ -163,7 +166,7 @@ def build_help_keyboard(phase: MenuPhase) -> InlineKeyboardMarkup:
         # "cmd:enroll" re-runs the /enroll wizard, which then only updates personal data.
         rows.append(_row(("📝 Update info", "enroll"), ("🗑 Unenroll", "unenroll")))
         rows.append(_row(("👤 My info", "myinfo"), ("💱 Exchange rates", "change")))
-        rows.append(_row(("🔔 Alerts", "alerts")))
+        rows.append(_row(("🔔 Alerts", "alerts"), ("🌐 Language", "language")))
 
     if phase["is_admin"]:
         rows.append(_header("🛠 Admin"))

@@ -56,8 +56,9 @@ class UserRow(TypedDict):
     username: str | None
     first_name: str | None
     status: UserStatus
+    language: str | None  # chosen with /language; None = not chosen (see i18n.resolve_language)
     created_at: str
-    updated_at: str  # when ``status`` last changed (e.g. approval)
+    updated_at: str  # when ``status`` or ``language`` last changed
 
 
 ProfileField = Literal["national_id", "driving_licence", "vehicle_plate"]
@@ -92,6 +93,7 @@ class ReportTarget(TypedDict):
     first_name: str | None
     national_id: str | None
     driving_licence: str | None
+    language: str | None  # the user's chosen language, if any
     vehicles: list[VehicleRow]  # preferred first
     disabled_checks: dict[str, set[ReportCheck]]  # by plate, or PERSONAL_SCOPE
 
@@ -108,6 +110,7 @@ CREATE TABLE IF NOT EXISTS users (
     username    TEXT,
     first_name  TEXT,
     status      TEXT NOT NULL DEFAULT 'pending',
+    language    TEXT,
     created_at  TEXT NOT NULL,
     updated_at  TEXT NOT NULL
 )
@@ -233,6 +236,16 @@ async def _add_opt_outs_updated_at(conn: aiosqlite.Connection) -> None:
     await conn.execute("UPDATE report_opt_outs SET updated_at = created_at")
 
 
+# TODO: remove this function and its call in init_db() in the next PR — it only
+# upgrades databases created before users had a language.
+async def _add_users_language(conn: aiosqlite.Connection) -> None:
+    """Add ``language`` to an existing users table; a no-op once the column exists."""
+    async with conn.execute("PRAGMA table_info(users)") as cur:
+        if any(row[1] == "language" for row in await cur.fetchall()):
+            return
+    await conn.execute("ALTER TABLE users ADD COLUMN language TEXT")
+
+
 # ── Lifecycle ─────────────────────────────────────────────────────────────────
 
 
@@ -279,6 +292,7 @@ async def init_db() -> None:
             await conn.execute(_CREATE_VEHICLES)
             await conn.execute(_CREATE_REPORT_OPT_OUTS)
             await _add_opt_outs_updated_at(conn)  # one-off; see its TODO
+            await _add_users_language(conn)  # one-off; see its TODO
             await legacy_upgrade.upgrade(conn)  # one-off; remove with legacy_upgrade.py
             await conn.commit()
         except BaseException:
@@ -305,18 +319,23 @@ async def upsert_user(
     user_id: int,
     username: str | None,
     first_name: str | None,
+    language: str | None = None,
 ) -> None:
-    """Insert a new user with status=pending, or update name/username if they exist."""
+    """Insert a new user with status=pending, or update name/username if they exist.
+
+    *language* is only stored for a new user — an existing user's /language
+    choice is never overwritten here.
+    """
     now = _now()
     await _write(
         """
-        INSERT INTO users (user_id, username, first_name, status, created_at, updated_at)
-        VALUES (?, ?, ?, 'pending', ?, ?)
+        INSERT INTO users (user_id, username, first_name, status, language, created_at, updated_at)
+        VALUES (?, ?, ?, 'pending', ?, ?, ?)
         ON CONFLICT(user_id) DO UPDATE SET
             username   = excluded.username,
             first_name = excluded.first_name
         """,
-        (user_id, username, first_name, now, now),
+        (user_id, username, first_name, language, now, now),
     )
 
 
@@ -332,6 +351,31 @@ async def set_user_status(user_id: int, status: UserStatus) -> None:
     await _write(
         "UPDATE users SET status = ?, updated_at = ? WHERE user_id = ?",
         (status, _now(), user_id),
+    )
+
+
+async def get_user_language(user_id: int) -> str | None:
+    """The language a user chose, or None if they haven't (or aren't known)."""
+    async with _locked_conn() as conn:
+        async with conn.execute("SELECT language FROM users WHERE user_id = ?", (user_id,)) as cur:
+            row = await cur.fetchone()
+            return row["language"] if row else None
+
+
+async def set_user_language(
+    user_id: int, language: str, *, username: str | None, first_name: str | None
+) -> None:
+    """Store a user's language choice, registering them (as pending) if they're new."""
+    now = _now()
+    await _write(
+        """
+        INSERT INTO users (user_id, username, first_name, status, language, created_at, updated_at)
+        VALUES (?, ?, ?, 'pending', ?, ?, ?)
+        ON CONFLICT(user_id) DO UPDATE SET
+            language   = excluded.language,
+            updated_at = excluded.updated_at
+        """,
+        (user_id, username, first_name, language, now, now),
     )
 
 
@@ -561,7 +605,7 @@ async def _report_targets(where: str = "", params: tuple[Any, ...] = ()) -> list
     async with _locked_conn() as conn:
         async with conn.execute(
             f"""
-            SELECT u.user_id, u.first_name, p.national_id, p.driving_licence
+            SELECT u.user_id, u.first_name, u.language, p.national_id, p.driving_licence
             FROM users u
             JOIN user_profiles p ON u.user_id = p.user_id
             WHERE u.status = 'approved' {where}
@@ -607,6 +651,7 @@ async def _report_targets(where: str = "", params: tuple[Any, ...] = ()) -> list
             "first_name": u["first_name"],
             "national_id": u["national_id"],
             "driving_licence": u["driving_licence"],
+            "language": u["language"],
             "vehicles": vehicles.get(u["user_id"], []),
             "disabled_checks": disabled.get(u["user_id"], {}),
         }

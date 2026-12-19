@@ -9,6 +9,7 @@ from urllib.parse import quote_plus
 
 import pytest
 
+from notify_bot.i18n import current_language
 from notify_bot.scheduler.jobs import (
     _build_report,
     _Report,
@@ -942,3 +943,20 @@ async def test_retry_button_keeps_the_plate_without_it_in_the_title():
         report = await _build_report(_FULL_USER)
     assert "🛡️ <b>Civil Liability / MTPL:</b>" in report.text
     assert any(b.callback_data == f"cmd:mtpl:{PLATE}" for b in report.buttons)
+
+
+# ── Language ─────────────────────────────────────────────────────────────────
+
+
+@pytest.mark.parametrize(("language", "expected"), [("bg", "bg"), (None, "en")])
+async def test_report_is_composed_in_the_users_language(language, expected):
+    seen: list[str] = []
+
+    async def compose(user):
+        seen.append(current_language())
+
+    with patch("notify_bot.scheduler.jobs._compose_report", compose):
+        await _build_report({**_FULL_USER, "language": language})
+
+    assert seen == [expected]
+    assert current_language() == "en"

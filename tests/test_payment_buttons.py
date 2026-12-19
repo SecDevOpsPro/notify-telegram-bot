@@ -30,7 +30,7 @@ def _copy_keyboard(ob: dict) -> InlineKeyboardMarkup | None:
 
 
 def _units(*obligations) -> list[Obligation]:
-    return [Obligation(unit_group=1, unit_group_label="x", obligations=list(obligations))]
+    return [Obligation(unit_group=1, obligations=list(obligations))]
 
 
 def _labels(keyboard: InlineKeyboardMarkup) -> list[str]:

@@ -163,6 +163,7 @@ graph TD
         RB[run_bot.py — entry point]
         DB[(SQLite via aiosqlite)]
         MX[metrics.py — Prometheus /metrics]
+        LB[labels.py — translated labels for API codes, via i18n.py]
 
         subgraph handlers["handlers/"]
             HC[common.py — /start /help /request]
@@ -182,6 +183,7 @@ graph TD
             SBG[bgtoll.py — e-Vignette API]
             SST[sofiatraffic.py — Sofia Parking API]
             SBO[boleron.py — GTP / MTPL / fines / vehicle data API]
+            SPA[parsing.py — API values to language-neutral codes]
         end
 
         subgraph scheduler["scheduler/"]
@@ -195,6 +197,8 @@ graph TD
     HO --> SMVR & SBG & SST & SBO
     HU --> SCC & SQC
     JQ --> SMVR & SBG & SST & SBO & DB
+    HO & JQ & SMVR --> LB
+    SBG & SST & SBO --> SPA
     RB & services & DB & JQ -.-> MX
     PR([Prometheus]) -->|scrape :8000| MX
     GF([Grafana]) --> PR
@@ -213,6 +217,8 @@ notify_bot/
   metrics.py           — Prometheus metrics (golden signals) and /metrics server
   middlewares.py       — @require_approved decorator
   report_checks.py     — the daily report's checks and which ones apply to a user
+  i18n.py              — gettext translation: _(), ngettext(), use_language()
+  labels.py            — translated display labels for the codes services return
   handlers/
     common.py          — /start, /help, /request
     admin.py           — /approve, /deny, /pending, /users
@@ -229,6 +235,7 @@ notify_bot/
     bgtoll.py          — e-Vignette API (bgtoll.bg)
     sofiatraffic.py    — Sofia parking APIs (sofiatraffic.bg)
     boleron.py         — GTP, MTPL, fines and vehicle data (boleron.bg)
+    parsing.py         — API values (Bulgarian or coded) to language-neutral enums
   scheduler/
     jobs.py            — daily_obligations_report job
 deploy/observability/

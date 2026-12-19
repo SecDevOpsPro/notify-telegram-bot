@@ -20,7 +20,7 @@ import logging
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Message, Update
 from telegram.ext import ContextTypes
 
-from notify_bot import config, db
+from notify_bot import config, db, labels
 from notify_bot.dates import expiry_warning
 from notify_bot.errors import format_error
 from notify_bot.formatting import align_fields
@@ -221,7 +221,7 @@ async def vignette_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         lines = [f"🛣️ <b>Vignette for {plate}</b>", f"{status_icon} Status: {status_label}"]
         lines.extend(format_validity_period(bv.valid_from, bv.valid_to))
         if bv.validity_type:
-            lines.append(f"📋 Type: {bv.validity_type.capitalize()}")
+            lines.append(f"📋 Type: {labels.validity_type_label(bv.validity_type)}")
         if bv.price:
             lines.append(f"💰 Price: {bv.price}")
         if warning := expiry_warning(bv.valid_to):
@@ -238,9 +238,10 @@ async def vignette_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     lines = [f"🛣️ <b>Vignette for {plate}</b>", f"{status_icon} Status: {status_label}"]
     lines.extend(format_validity_period(info.validity_date_from, info.validity_date_to))
     if info.vignette_type:
-        lines.append(f"📋 Type: {info.vignette_type}")
-    if info.emission_class:
-        lines.append(f"🌿 Emission class: {info.emission_class}")
+        lines.append(f"📋 Type: {labels.vignette_type_label(info.vignette_type)}")
+    if info.emission_classes:
+        emission = labels.emission_classes_label(info.emission_classes)
+        lines.append(f"🌿 Emission class: {emission}")
     if warning := expiry_warning(info.validity_date_to):
         lines.append(warning)
 
@@ -291,15 +292,14 @@ async def sticker_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     status_icon = "✅" if info.is_valid else "❌"
     lines = [
         f"🅿️ <b>Parking sticker for {plate}</b>",
-        f"{status_icon} Status: {info.status or 'Unknown'}",
+        f"{status_icon} Status: {labels.sticker_status_label(info.status)}",
     ]
     lines.extend(format_validity_period(info.valid_from, info.valid_to))
     if warning := expiry_warning(info.valid_to):
         lines.append(warning)
-    if info.zone:
-        lines.append(f"📍 Zone: {info.zone}")
+    lines.append(f"📍 Zone: {labels.zone_label(info.zone)}")
     if info.sticker_type:
-        lines.append(f"📋 Type: {info.sticker_type}")
+        lines.append(f"📋 Type: {labels.sticker_type_label(info.sticker_type)}")
 
     await message.reply_html("\n".join(lines))
 
@@ -598,9 +598,9 @@ async def vehicle_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     if v.engine:
         cc = f" / {v.engine_cc} cc" if v.engine_cc else ""
         kw = f" / {v.power_kw} kW" if v.power_kw else ""
-        fields.append(("Engine", f"{v.engine}{cc}{kw}"))
+        fields.append(("Engine", f"{labels.engine_label(v.engine)}{cc}{kw}"))
     if v.color:
-        fields.append(("Color", v.color))
+        fields.append(("Color", labels.color_label(v.color)))
     if v.vehicle_class:
         fields.append(("Class", v.vehicle_class))
     if v.seats:

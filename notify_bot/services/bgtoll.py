@@ -14,6 +14,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 from datetime import datetime
+from enum import StrEnum
 from typing import Any
 
 import httpx
@@ -21,7 +22,7 @@ import httpx
 from notify_bot.dates import format_date, parse_datetime
 from notify_bot.errors import ServiceError
 from notify_bot.metrics import track_service
-from notify_bot.translation import translate_emission_class
+from notify_bot.services.parsing import codes_of, parse_code, parse_emission_classes
 
 logger = logging.getLogger(__name__)
 
@@ -83,6 +84,18 @@ def _coerce_bool(value: object) -> bool | None:
     return bool(value)
 
 
+# ── Codes ─────────────────────────────────────────────────────────────────────
+
+
+class VignetteType(StrEnum):
+    """The vignette API's ``vignetteType`` codes."""
+
+    ANNUAL = "Annual"
+
+
+_VIGNETTE_TYPES = codes_of(VignetteType)
+
+
 # ── Data class ────────────────────────────────────────────────────────────────
 
 
@@ -103,8 +116,8 @@ class VignetteInfo:
     vignette_series: str | None = None
     validity_date_from: str | None = None
     validity_date_to: str | None = None
-    vignette_type: str | None = None
-    emission_class: str | None = None
+    vignette_type: VignetteType | str | None = None  # a str is a value the bot doesn't know yet
+    emission_classes: tuple[int, ...] | str | None = None  # Euro classes, or the raw value
     vehicle_type: str | None = None
     status: str | None = None
     status_boolean: bool | None = None
@@ -214,8 +227,8 @@ def _parse(plate: str, country: str, data: dict[str, Any]) -> VignetteInfo:
         validity_date_to=_get(
             "validityDateToFormated", "validityDateTo", "validTo", "to", "endDate", "dateTo"
         ),
-        vignette_type=_get("vignetteType", "type", "category"),
-        emission_class=translate_emission_class(
+        vignette_type=parse_code(_get("vignetteType", "type", "category"), _VIGNETTE_TYPES),
+        emission_classes=parse_emission_classes(
             _get("emissionsClass", "emissionClass", "emission", "euroClass")
         ),
         vehicle_type=_get("vehicleType", "vehicleTypeCode", "vehicle", "vehicleCategory"),

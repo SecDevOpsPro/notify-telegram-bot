@@ -19,8 +19,8 @@ from jinja2 import Template
 from notify_bot import config
 from notify_bot.dates import parse_datetime
 from notify_bot.errors import ServiceError
+from notify_bot.labels import breach_label, document_type_label, law_label
 from notify_bot.metrics import track_service
-from notify_bot.translation import translate_breach
 
 logger = logging.getLogger(__name__)
 
@@ -50,13 +50,6 @@ _COOKIES = {
     "currentLang": "en",
 }
 
-#: Maps ``unitGroup`` integer values to human-readable law descriptions.
-LAW_MAP: dict[int, str] = {
-    1: "Road Traffic Act and/or Insurance Code",
-    2: "Law for Bulgarian Personal Documents",
-}
-
-
 # ── Data classes ────────────────────────────────────────────────────────────
 
 
@@ -69,8 +62,7 @@ type RawObligation = dict[str, Any] | str
 class Obligation:
     """A single obligation group returned by the MVR API."""
 
-    unit_group: int
-    unit_group_label: str
+    unit_group: int  # the law the group falls under; see ``labels.law_label``
     obligations: list[RawObligation] = field(default_factory=list)
 
     @property
@@ -120,9 +112,8 @@ def _parse(data: dict[str, Any]) -> list[Obligation]:
     result: list[Obligation] = []
     for unit in data.get("obligationsData", []):
         ug: int = unit.get("unitGroup", 0)
-        label = LAW_MAP.get(ug, f"Obligation group {ug}")
         obligations = unit.get("obligations", [])
-        result.append(Obligation(unit_group=ug, unit_group_label=label, obligations=obligations))
+        result.append(Obligation(unit_group=ug, obligations=obligations))
     return result
 
 
@@ -219,12 +210,6 @@ def _iso_to_bg_date(value: str | None) -> str | None:
         return value
 
 
-#: Maps ``additionalData.documentType`` to a human-readable label.
-_DOCUMENT_TYPE_LABELS: dict[str, str] = {
-    "TICKET": "Ticket",
-}
-
-
 def _document_reference(extra: dict[str, Any]) -> str:
     """The fine/document identifier, e.g. ``K 13247956`` — empty if the API sent none."""
     return " ".join(
@@ -309,7 +294,7 @@ def _obligation_lines(ob: RawObligation) -> list[str]:
 
     reference = _document_reference(extra)
     if reference:
-        label = _DOCUMENT_TYPE_LABELS.get(extra.get("documentType") or "", "Document")
+        label = document_type_label(extra.get("documentType"))
         lines.append(f"📄 {label}: {reference}")
 
     breach = extra.get("breachOfOrder")
@@ -318,7 +303,7 @@ def _obligation_lines(ob: RawObligation) -> list[str]:
     if vehicle:
         lines.append(f"🚗 Vehicle: {vehicle}")
     if breach:
-        violation_line = f"⚖️ Violation: {translate_breach(breach)}"
+        violation_line = f"⚖️ Violation: {breach_label(breach)}"
         if breach_date:
             violation_line += f" ({breach_date})"
         lines.append(violation_line)
@@ -353,7 +338,7 @@ def render_obligations(units: list[Obligation]) -> str:
     """Render a list of Obligation groups as an HTML Telegram message body."""
     formatted_units = [
         _RenderedGroup(
-            unit_group_label=unit.unit_group_label,
+            unit_group_label=law_label(unit.unit_group),
             obligations=[_format_obligation(ob) for ob in unit.obligations],
         )
         for unit in units
@@ -386,7 +371,7 @@ def render_fine_messages(units: list[Obligation]) -> list[FineMessage]:
 
     summary = [
         _RenderedGroup(
-            unit_group_label=unit.unit_group_label,
+            unit_group_label=law_label(unit.unit_group),
             obligations=[
                 *(_format_obligation(ob) for ob, pay in group if not pay),
                 *(

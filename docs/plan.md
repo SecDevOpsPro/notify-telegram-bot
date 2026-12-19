@@ -89,7 +89,8 @@ graph LR
     root --> pb["payment_buttons.py — copy and fines-shortcut keyboards"]
     root --> upd["updates.py — require(), HandlerCallback"]
     root --> dt["dates.py — API date parsing and formatting"]
-    root --> tr["translation.py — offline Bulgarian to English"]
+    root --> i18n["i18n.py — gettext _() and per-request language"]
+    root --> lb["labels.py — translated labels for API codes"]
     root --> rc["report_checks.py — daily report checks and applicability"]
 
     root --> h["handlers/"]
@@ -109,6 +110,7 @@ graph LR
     s --> sb["bgtoll.py — e-Vignette async client"]
     s --> sb2["sofiatraffic.py — Sofia Parking async client"]
     s --> sbo["boleron.py — GTP / MTPL / fines / vehicle data async client"]
+    s --> sp["parsing.py — API values to language-neutral codes"]
 
     root --> sk["scheduler/"]
     sk --> sj["jobs.py — daily_obligations_report"]

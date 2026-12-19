@@ -10,11 +10,15 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import httpx
 import pytest
 
+from notify_bot.labels import zone_label
 from notify_bot.services.sofiatraffic import (
     CloudflareError,
     CsrfFetchError,
     SofiaTrafficError,
     StickerInfo,
+    StickerStatus,
+    StickerType,
+    Zone,
     _parse_clamp,
     _parse_sticker,
     check_clamp,
@@ -48,25 +52,32 @@ class TestParseSticker:
         assert result.is_valid is True
         assert result.valid_from == "2026-01-30T00:00:00+02:00"
         assert result.valid_to == "2027-01-30T00:00:00+02:00"
-        assert result.zone == "Blue zone"
-        assert result.sticker_type == "Annual"
-        assert result.status == "ACTIVE"
+        assert result.zone is Zone.BLUE
+        assert result.sticker_type is StickerType.ANNUAL
+        assert result.status is StickerStatus.ACTIVE
 
     @pytest.mark.parametrize(
         "raw, expected",
         [
-            ("Синя зона", "Blue zone"),
-            ("Зелена зона", "Green zone"),
+            ("Синя зона", Zone.BLUE),
+            ("Зелена зона", Zone.GREEN),
         ],
     )
-    def test_zone_labels(self, raw, expected):
+    def test_zones(self, raw, expected):
         result = _parse_sticker("CB1234AB", {"regNum": "CB1234AB", "subZoneString": raw})
-        assert result.zone == expected
+        assert result.zone is expected
+
+    @pytest.mark.parametrize(
+        ("zone", "expected"), [(Zone.BLUE, "Blue zone"), (Zone.GREEN, "Green zone")]
+    )
+    def test_zone_labels(self, zone, expected):
+        assert zone_label(zone) == expected
 
     def test_unknown_zone_asks_user_to_report_it(self):
         data = {"regNum": "CB1234AB", "subZoneString": "<unexpected>"}
         result = _parse_sticker("CB1234AB", data)
-        assert result.zone == (
+        assert result.zone == "<unexpected>"
+        assert zone_label(result.zone) == (
             "Unknown zone. Please report this value &lt;unexpected&gt; to the admins"
         )
 
@@ -79,15 +90,13 @@ class TestParseSticker:
         ],
     )
     def test_empty_zone_asks_user_to_report_it(self, data):
-        assert _parse_sticker("CB1234AB", data).zone == (
+        assert zone_label(_parse_sticker("CB1234AB", data).zone) == (
             "Unknown zone. Please report this value No zone reported to the admins"
         )
 
     def test_other_zone_properties_are_ignored(self):
         data = {"regNum": "CB1234AB", "zone": "Синя зона", "subZone": "Нова Подзона 1"}
-        assert _parse_sticker("CB1234AB", data).zone == (
-            "Unknown zone. Please report this value No zone reported to the admins"
-        )
+        assert _parse_sticker("CB1234AB", data).zone is None
 
     def test_raw_stored(self):
         raw = {"regNum": "AB1234CD", "vignetteStatus": "ACTIVE"}
@@ -220,7 +229,7 @@ class TestCheckSticker:
             result = await check_sticker("cb1234ab")
         assert result.plate == "CB1234AB"
         assert result.found is True
-        assert result.zone == "Blue zone"
+        assert result.zone is Zone.BLUE
 
     async def test_404_returns_not_found(self):
         resp = _make_response(404)

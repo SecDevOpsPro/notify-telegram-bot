@@ -60,9 +60,11 @@ notify_bot/
   middlewares.py   @require_approved decorator
   updates.py       require() to narrow PTB's optional Update fields; HandlerCallback type
   report_checks.py the daily report's check names and labels, and which ones apply to a user
+  i18n.py          _() / ngettext() over gettext; the language is a per-request context var (use_language)
+  labels.py        translated display labels for the codes services return (zone, engine, color, law…)
   handlers/        one module per command group
   services/        one module per external API (mvr, bgtoll, sofiatraffic, cambiocuba, boleron,
-                   quickchart — renders charts to PNG)
+                   quickchart — renders charts to PNG); parsing.py turns API values into codes
   scheduler/       daily report job
 ```
 
@@ -89,6 +91,14 @@ wired up in `run_bot.py`.
   A new report check needs an entry in `report_checks.py` and an enabled test in
   `scheduler.jobs._build_report`. A disabled check makes no API call and appears
   only in its message's "Hidden" footer.
+- **API values are codes, not text.** A service parses a fixed set of API
+  values (zone, status, engine, color, …) into a `StrEnum` or structured value
+  via `services/parsing.py`, and keeps the raw string when it doesn't recognize
+  one (`Zone | str | None`). Translation happens at render time in `labels.py`
+  with `_()`; an unknown raw value is shown as-is. Free text and payment data
+  (fine descriptions, insurer, IBAN, payment reason) are never translated.
+  Bulgarian strings used to match API data are not display text — never wrap
+  them in `_()`.
 - **Async everywhere.** HTTP calls use `httpx` (async), never `requests`,
   to avoid blocking the event loop.
 - **Error visibility split.** `errors.format_error()` gives full exception

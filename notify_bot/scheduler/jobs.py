@@ -23,7 +23,7 @@ from urllib.parse import quote_plus
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes
 
-from notify_bot import db, metrics
+from notify_bot import db, labels, metrics
 from notify_bot.dates import EXPIRY_WARN_DAYS, days_until, expiry_warning
 from notify_bot.db import ReportTarget
 from notify_bot.egn import is_egn
@@ -406,7 +406,9 @@ async def _build_report(user: ReportTarget) -> _Report | None:
                         )
                     )
                     if vignette.vignette_type:
-                        vignette_lines.append(f"📋 Type: {vignette.vignette_type}")
+                        vignette_lines.append(
+                            f"📋 Type: {labels.vignette_type_label(vignette.vignette_type)}"
+                        )
                     if warning := expiry_warning(vignette.validity_date_to):
                         vignette_lines.append(warning)
                     sections.append("\n".join(vignette_lines))
@@ -424,7 +426,9 @@ async def _build_report(user: ReportTarget) -> _Report | None:
                         bv_lines = [vignette_title, f"{status_icon} Status: {status_label}"]
                         bv_lines.extend(format_validity_period(bv.valid_from, bv.valid_to))
                         if bv.validity_type:
-                            bv_lines.append(f"📋 Type: {bv.validity_type.capitalize()}")
+                            bv_lines.append(
+                                f"📋 Type: {labels.validity_type_label(bv.validity_type)}"
+                            )
                         if bv.price:
                             bv_lines.append(f"💰 Price: {bv.price}")
                         if warning := expiry_warning(bv.valid_to):
@@ -448,17 +452,18 @@ async def _build_report(user: ReportTarget) -> _Report | None:
                     status_icon = "✅" if sticker.is_valid else "❌"
                     sticker_lines = [
                         sticker_title,
-                        f"{status_icon} Status: {sticker.status or 'Unknown'}",
+                        f"{status_icon} Status: {labels.sticker_status_label(sticker.status)}",
                     ]
                     sticker_lines.extend(
                         format_validity_period(sticker.valid_from, sticker.valid_to)
                     )
                     if warning := expiry_warning(sticker.valid_to):
                         sticker_lines.append(warning)
-                    if sticker.zone:
-                        sticker_lines.append(f"📍 Zone: {sticker.zone}")
+                    sticker_lines.append(f"📍 Zone: {labels.zone_label(sticker.zone)}")
                     if sticker.sticker_type:
-                        sticker_lines.append(f"📋 Type: {sticker.sticker_type}")
+                        sticker_lines.append(
+                            f"📋 Type: {labels.sticker_type_label(sticker.sticker_type)}"
+                        )
                     sections.append("\n".join(sticker_lines))
             except (SofiaCloudflareError, SofiaTrafficError) as exc:
                 logger.warning("Sticker check failed for user %s (%s): %s", uid, plate, exc)

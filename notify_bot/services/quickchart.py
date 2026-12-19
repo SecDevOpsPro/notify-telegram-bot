@@ -13,12 +13,14 @@ import httpx
 
 from notify_bot import config
 from notify_bot.errors import ServiceError
+from notify_bot.metrics import track_service
 
 
 class QuickChartError(ServiceError):
     """QuickChart failed or returned something other than an image."""
 
 
+@track_service("quickchart")
 async def render_chart(chart: dict[str, Any], *, width: int = 800, height: int = 400) -> bytes:
     """
     Render a Chart.js (v2) *chart* config to PNG bytes.

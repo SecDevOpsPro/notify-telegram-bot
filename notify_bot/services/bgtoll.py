@@ -20,6 +20,7 @@ import httpx
 
 from notify_bot.dates import format_date, parse_datetime
 from notify_bot.errors import ServiceError
+from notify_bot.metrics import track_service
 from notify_bot.translation import translate_emission_class
 
 logger = logging.getLogger(__name__)
@@ -227,6 +228,7 @@ def _parse(plate: str, country: str, data: dict[str, Any]) -> VignetteInfo:
 # ── Public API ────────────────────────────────────────────────────────────────
 
 
+@track_service("bgtoll")
 async def check_vignette(
     plate: str,
     country: str = "BG",

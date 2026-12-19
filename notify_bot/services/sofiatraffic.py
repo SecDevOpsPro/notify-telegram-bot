@@ -29,6 +29,7 @@ import httpx
 
 from notify_bot import config
 from notify_bot.errors import ServiceError
+from notify_bot.metrics import track_service
 
 logger = logging.getLogger(__name__)
 
@@ -468,6 +469,7 @@ async def _request_clamp(client: httpx.AsyncClient, xsrf: str, plate: str) -> Cl
     return _parse_clamp(plate, _parse_json_response(resp))
 
 
+@track_service("sofiatraffic")
 async def check_sticker(plate: str) -> StickerInfo:
     """
     Check whether a vehicle has a registered parking e-vignette sticker in Sofia.
@@ -492,6 +494,7 @@ async def check_sticker(plate: str) -> StickerInfo:
         await client.aclose()
 
 
+@track_service("sofiatraffic")
 async def check_clamp(plate: str) -> ClampInfo:
     """
     Check whether a vehicle is currently wheel-clamped in Sofia.

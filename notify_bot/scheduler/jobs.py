@@ -23,7 +23,7 @@ from urllib.parse import quote_plus
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes
 
-from notify_bot import db
+from notify_bot import db, metrics
 from notify_bot.dates import EXPIRY_WARN_DAYS, days_until, expiry_warning
 from notify_bot.db import ReportTarget
 from notify_bot.egn import is_egn
@@ -526,13 +526,20 @@ async def _send_user_report(context: ContextTypes.DEFAULT_TYPE) -> None:
     """
     user = cast(ReportTarget, require(context.job, "job").data)
     uid: int = user["user_id"]
-    report = await _build_report(user)
+    try:
+        report = await _build_report(user)
+    except Exception:
+        metrics.DAILY_REPORTS.labels("failed").inc()
+        raise
     if report is None:
+        metrics.DAILY_REPORTS.labels("empty").inc()
         return
     try:
         await _send_report(context, uid, report)
+        metrics.DAILY_REPORTS.labels("sent").inc()
         logger.debug("Daily report sent to user %s", uid)
     except Exception as exc:
+        metrics.DAILY_REPORTS.labels("failed").inc()
         logger.warning("Could not deliver daily report to user %s: %s", uid, exc)
 
 
@@ -571,6 +578,8 @@ async def daily_obligations_report(context: ContextTypes.DEFAULT_TYPE) -> None:
     if job_queue is None:
         raise MissingUpdateFieldError("context has no job_queue")
     users = await db.get_all_approved_with_profiles()
+    metrics.DAILY_REPORT_LAST_RUN.set_to_current_time()
+    metrics.DAILY_REPORT_USERS.set(len(users))
     logger.info("Daily report: scheduling %d user report(s), %ds apart", len(users), _USER_STAGGER)
 
     for i, user in enumerate(users):

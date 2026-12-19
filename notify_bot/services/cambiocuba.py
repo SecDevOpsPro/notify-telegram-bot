@@ -17,6 +17,7 @@ from typing import Any
 import httpx
 
 from notify_bot.errors import ServiceError
+from notify_bot.metrics import track_service
 
 logger = logging.getLogger(__name__)
 
@@ -162,7 +163,7 @@ async def get_daily_stats(currency: str) -> RateHistory:
         return cached
 
     try:
-        days = await _fetch_days(currency)
+        days = await fetch_daily_stats(currency)
     except CambioCubaError as exc:
         if cached and _now() - cached.fetched_at < MAX_CACHE_AGE:
             logger.warning("CambioCuba %s failed; serving cached data: %s", currency, exc)
@@ -174,7 +175,9 @@ async def get_daily_stats(currency: str) -> RateHistory:
     return fresh
 
 
-async def _fetch_days(currency: str) -> list[DayStats]:
+@track_service("cambiocuba")
+async def fetch_daily_stats(currency: str) -> list[DayStats]:
+    """Download and parse *currency*'s daily stats, uncached (see :func:`get_daily_stats`)."""
     data = await _get_list(f"daily stats for {currency}", _DAILY_STATS_URL, {"cur": currency})
 
     days: list[DayStats] = []
@@ -194,6 +197,7 @@ async def _fetch_days(currency: str) -> list[DayStats]:
     return days[-_KEEP_DAYS:]
 
 
+@track_service("cambiocuba")
 async def get_bank_rates(currency: str) -> list[BankRate]:
     """
     Formal rates (BPA, BANDEC, BANMET, CADECA…) for *currency* (ISO code: ``USD``, ``EUR``).

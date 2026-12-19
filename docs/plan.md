@@ -16,6 +16,7 @@ graph TD
         CFG["config.py"]
         MW["middlewares.py<br/>@require_approved"]
         DB[("db.py<br/>SQLite / aiosqlite")]
+        MX["metrics.py<br/>Prometheus /metrics"]
 
         subgraph handlers["handlers/"]
             HC["common.py<br/>/start /help /request"]
@@ -60,6 +61,12 @@ graph TD
     JQ --> SST
     JQ --> SBO
     JQ --> DB
+    RB -.-> MX
+    services -.-> MX
+    DB -.-> MX
+    JQ -.-> MX
+    PR(["Prometheus"]) -->|scrape :8000| MX
+    GF(["Grafana"]) --> PR
 ```
 
 ---
@@ -76,6 +83,7 @@ graph LR
     root --> db["db.py — SQLite CRUD"]
     root --> mw["middlewares.py — @require_approved"]
     root --> err["errors.py — format_error()"]
+    root --> mx["metrics.py — Prometheus golden-signal metrics"]
     root --> egn["egn.py — is_egn()"]
     root --> fmt["formatting.py — align_fields()"]
     root --> pb["payment_buttons.py — copy and fines-shortcut keyboards"]
@@ -117,6 +125,7 @@ graph LR
 | Scheduler | PTB `JobQueue` | Built-in to python-telegram-bot 22.x, zero extra deps |
 | HTTP client | `httpx` (async) | Replaces blocking `requests`; fixes event-loop stalls |
 | Plate commands | `/plate` + `/vignette` separate | Each checks a distinct API with distinct error modes |
+| Metrics | `prometheus_client`, pull on `:8000` | Golden signals with bounded labels; Grafana dashboard provisioned from `deploy/observability/` |
 
 ---
 
@@ -317,6 +326,8 @@ See [api-sofiatraffic.md](api-sofiatraffic.md) for full API reference.
 | `LOG_FILE_BACKUP_COUNT` | | `1` | Rotated error logs to keep |
 | `DAILY_REPORT_TIME` | | `08:00` | Daily report time in `HH:MM` UTC |
 | `LOGLEVEL` | | `INFO` | Python logging level |
+| `METRICS_PORT` | | `8000` | Prometheus `/metrics` port (`0` disables it) |
+| `METRICS_ADDR` | | `0.0.0.0` | Interface the metrics endpoint binds to |
 | `MVR_SESSION_ID` | | built-in | MVR e-services session cookie; set a new one when it expires |
 | `FLARESOLVERR_URL` | | — | FlareSolverr endpoint the Sofia Traffic checks use to get past Cloudflare |
 | `QUICKCHART_URL` | | `https://quickchart.io` | QuickChart instance that renders the `/change` chart; point at a self-hosted one if preferred |

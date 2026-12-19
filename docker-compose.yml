@@ -32,6 +32,8 @@ services:
       - QUICKCHART_URL=${QUICKCHART_URL:-https://quickchart.io}
       # Cloudflare bypass via FlareSolverr REST API
       - FLARESOLVERR_URL=http://flaresolverr:8191
+      # Prometheus /metrics endpoint (0 disables it)
+      - METRICS_PORT=${METRICS_PORT:-8000}
     volumes:
       - data:/app/data   # persists SQLite database between restarts
     depends_on:

@@ -33,7 +33,7 @@ from typing import Any, AsyncIterator, Literal, TypedDict, cast
 
 import aiosqlite
 
-from notify_bot import legacy_upgrade
+from notify_bot import legacy_upgrade, metrics
 from notify_bot.report_checks import PERSONAL_SCOPE, ReportCheck
 
 logger = logging.getLogger(__name__)
@@ -192,8 +192,12 @@ async def _locked_conn() -> AsyncIterator[aiosqlite.Connection]:
     logical operation (e.g. execute+commit) always completes before another
     coroutine's operation can touch the connection.
     """
-    async with _connection_lock:
+    with metrics.DB_LOCK_WAIT.time():
+        await _connection_lock.acquire()
+    try:
         yield _conn()
+    finally:
+        _connection_lock.release()
 
 
 @asynccontextmanager

@@ -52,6 +52,7 @@ notify_bot/
   config.py        all env-var config in one place
   db.py            async SQLite layer, single shared connection
   errors.py        format_error() — verbose detail for admin/debug users only
+  metrics.py       Prometheus golden-signal metrics, @track_service, /metrics server
   egn.py           is_egn() — tells a Bulgarian EGN from other 10-digit national IDs (LNCH)
   formatting.py    align_fields() — label/value rows that line up in Telegram's proportional font
   payment_buttons.py  build_copy_keyboard() — tap-to-copy (copy_text) buttons for one fine's IBAN/BIC/reason/amount;
@@ -114,6 +115,14 @@ wired up in `run_bot.py`.
   Result dataclasses are `frozen=True, slots=True`; keep raw API entries
   (`mvr.RawObligation`) and display strings (`mvr._RenderedGroup`) as
   separate types.
+- **Metrics.** Every public async function in `services/` carries
+  `@track_service("<module>")` (latency, outcome, error class). A caching
+  wrapper leaves it to the uncached call it wraps (`cambiocuba.get_daily_stats`
+  → `fetch_daily_stats`), so cache hits don't count as API calls and a cached
+  fallback doesn't hide a failed request. Keep label
+  values bounded — command names, callback prefixes, exception class names;
+  never user IDs, plates or free text. Adding a metric or renaming one means
+  updating the Grafana dashboard in `deploy/observability/grafana/dashboards/`.
 - **Config is env-var only**, centralized in `config.py` — don't read
   `os.environ` directly from handlers/services.
 - Secrets (`.sops.yaml` present) are managed with `sops`/`age`; never

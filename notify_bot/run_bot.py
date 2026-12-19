@@ -10,12 +10,14 @@ Or via Docker CMD (already configured in Dockerfile):
 
 from __future__ import annotations
 
+import asyncio
 import atexit
 import logging
 import logging.handlers
 import os
 import pathlib
 import urllib.request
+from importlib.metadata import PackageNotFoundError, version
 
 import telegram.error
 from telegram import BotCommand
@@ -28,7 +30,7 @@ from telegram.ext import (
     filters,
 )
 
-from notify_bot import config, db
+from notify_bot import config, db, metrics
 from notify_bot.handlers import menu
 from notify_bot.handlers.admin import (
     approval_callback,
@@ -116,8 +118,14 @@ def _register_atexit_logout(token: str) -> None:
     atexit.register(_logout)
 
 
+#: Background task feeding ``notify_bot_event_loop_lag_seconds``; cancelled on shutdown.
+_lag_monitor: asyncio.Task[None] | None = None
+
+
 async def _post_shutdown(application: Application) -> None:
     """Called by PTB after polling stops. Closes the shared DB connection."""
+    if _lag_monitor is not None:
+        _lag_monitor.cancel()
     await db.close_db()
     logger.info("Database connection closed")
 
@@ -125,6 +133,7 @@ async def _post_shutdown(application: Application) -> None:
 async def _error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Global error handler. Stops the bot on Conflict (duplicate instance)."""
     err = context.error
+    metrics.record_update_error(update, err)
     if isinstance(err, telegram.error.Conflict):
         logger.critical("Conflict: another bot instance is running. Stopping this instance.")
         # Schedule a graceful stop so the event loop can wind down cleanly.
@@ -144,6 +153,9 @@ async def _post_init(application: Application) -> None:
 
     await db.init_db()
     logger.info("Database initialised at %s", config.DATABASE_PATH)
+
+    global _lag_monitor
+    _lag_monitor = asyncio.create_task(metrics.monitor_event_loop_lag())
 
     # Steal the polling slot from any competing instance that is still running.
     # getUpdates with timeout=0 causes Telegram to cancel the other instance's
@@ -195,6 +207,17 @@ async def _post_init(application: Application) -> None:
         )
 
 
+def _package_version() -> str:
+    try:
+        return version("notify_bot")
+    except PackageNotFoundError:
+        return "unknown"
+
+
+#: PTB's default limit for ``concurrent_updates(True)``.
+_MAX_CONCURRENT_UPDATES = 256
+
+
 def run_bot() -> None:
     """Build and start the bot application."""
     if not config.TOKEN:
@@ -208,7 +231,7 @@ def run_bot() -> None:
     application = (
         Application.builder()
         .token(config.TOKEN)
-        .concurrent_updates(True)
+        .concurrent_updates(metrics.InstrumentedUpdateProcessor(_MAX_CONCURRENT_UPDATES))
         .post_init(_post_init)
         .post_shutdown(_post_shutdown)
         .build()
@@ -268,6 +291,9 @@ def run_bot() -> None:
 
     # ── Global error handler ──────────────────────────────────────────────────
     application.add_error_handler(_error_handler)
+
+    metrics.register_commands(application)
+    metrics.start_server(config.METRICS_PORT, config.METRICS_ADDR, _package_version())
 
     # Register atexit logout so our polling slot is released on exit,
     # meaning the next instance won't get a 409 Conflict on startup.

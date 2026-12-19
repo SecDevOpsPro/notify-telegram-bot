@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-19 22:45+0200\n"
+"POT-Creation-Date: 2026-12-19 22:50+0200\n"
 "PO-Revision-Date: 2026-12-19 22:45+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bg\n"
@@ -17,6 +17,58 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+#: notify_bot/handlers/common.py
+msgid ""
+"<b>Admin only:</b>\n"
+"/approve &lt;id&gt;, /deny &lt;id&gt;, /pending, /users, /myip\n"
+"/debug &lt;id&gt;, /undebug &lt;id&gt;\n"
+"/brief [id]"
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid ""
+"<b>Public commands</b> (no approval needed):\n"
+"/start   — Welcome message\n"
+"/help    — Phase-appropriate command menu\n"
+"/help list-commands — This full command reference\n"
+"/request — Ask the admin for access\n"
+"/language — Choose the bot's language\n"
+"/change  — Cuban exchange rates\n"
+"/change detailed — Exchange rates plus crypto (USDT, BTC, TRX)\n"
+"\n"
+"<b>After approval:</b>\n"
+"/enroll   — Save your personal data (ID, licence, main vehicle)\n"
+"/myinfo   — Show your saved data and vehicles\n"
+"/unenroll — Delete your saved profile data and vehicles\n"
+"/vehicles — List your vehicles, choose the main one, remove one\n"
+"/addvehicle — Add another vehicle (up to a maximum)\n"
+"/alerts   — Choose what your daily report includes\n"
+"/driver   — Check driving licence obligations (MVR)\n"
+"/plate    — Check vehicle obligations (MVR) — also: /plate &lt;plate&gt;\n"
+"/vignette — Check road e-vignette (bgtoll.bg) — also: /vignette "
+"&lt;plate&gt;\n"
+"/sticker  — Check Sofia parking sticker (sofiatraffic.bg) — also: "
+"/sticker &lt;plate&gt;\n"
+"/clamp    — Check wheel-clamp status (sofiatraffic.bg) — also: /clamp "
+"&lt;plate&gt;\n"
+"/gtp      — Check technical inspection (plate + talon) — also: /gtp "
+"&lt;plate&gt; &lt;talon&gt;\n"
+"/mtpl     — Check civil liability insurance — also: /mtpl &lt;plate&gt;\n"
+"/fines    — Check traffic fines (KAT)\n"
+"/vehicle  — Show vehicle registration data (plate + talon required) — "
+"also: /vehicle &lt;plate&gt;\n"
+"\n"
+"Plate commands without a plate use your main vehicle."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "<b>📖 All Commands</b>"
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "<b>📖 Help</b>"
+msgstr ""
 
 #: notify_bot/labels.py
 msgid "Active"
@@ -202,6 +254,14 @@ msgstr ""
 msgid "List and manage your vehicles"
 msgstr ""
 
+#: notify_bot/handlers/admin.py
+msgid "No approved users yet."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "No pending access requests."
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "No zone reported"
 msgstr ""
@@ -271,6 +331,25 @@ msgstr ""
 msgid "Silver"
 msgstr ""
 
+#: notify_bot/handlers/common.py
+msgid "Tap a button below to run a check."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "This is a private bot — tap below to request access."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid ""
+"This is a private bot.\n"
+"1️⃣ Use /request to ask the admin for access.\n"
+"2️⃣ Once approved, use /enroll to save your data."
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "This menu has expired. Send /help again."
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Ticket"
 msgstr ""
@@ -286,6 +365,22 @@ msgstr ""
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "Unknown zone. Please report this value {value} to the admins"
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "Usage: /approve <user_id>"
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "Usage: /debug <user_id>"
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "Usage: /deny <user_id>"
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "Usage: /undebug <user_id>"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -323,8 +418,113 @@ msgstr ""
 msgid "{color} Metallic"
 msgstr ""
 
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "ℹ️ Nothing to report for <code>{user_id}</code> right now."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "ℹ️ User {user_id} wasn't in the debug list."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "⏳ <b>Pending requests</b> (/approve &lt;id&gt; to approve):"
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "⏳ Running report for <code>{user_id}</code>…"
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid ""
+"⏳ Your access request is pending approval.\n"
+"You'll be notified here once the admin reviews it — then use /enroll to "
+"save your data."
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "⚙️ Account"
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Could not determine public IP."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "⚠️ Could not reach the admin right now.  Please try again later."
+msgstr ""
+
 #: notify_bot/handlers/language.py
 msgid "⚠️ Could not save your language. Please try again."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Malformed callback data."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid ""
+"⚠️ No admin is configured for this bot.  Please contact the owner "
+"directly."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Something went wrong processing that action."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Something went wrong while approving that user."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Something went wrong while denying that user."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Something went wrong while loading that user's data."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Something went wrong while running that report."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "⚠️ Something went wrong. Please try again."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Unknown action."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid ""
+"⚠️ Your request reached the admin but we couldn't update your status. "
+"Contact the admin if you don't hear back."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "⛔ Not authorised."
+msgstr ""
+
+#: notify_bot/middlewares.py
+msgid ""
+"⛔ You don't have access to this command.\n"
+"Use /request to ask the admin for access."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "✅ <b>Approved users:</b>"
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "✅ Approve"
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "✅ Approved user <code>{user_id}</code>."
 msgstr ""
 
 #: notify_bot/handlers/language.py
@@ -332,7 +532,233 @@ msgstr ""
 msgid "✅ Language set to {language}."
 msgstr ""
 
+#: notify_bot/handlers/menu.py
+msgid "✅ Pending"
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "✅ Report sent to <code>{user_id}</code>."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "✅ User <code>{user_id}</code> approved."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "✅ You already have access!  Use /help to get started."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "✅ You're approved — enroll your data to unlock vehicle checks."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid ""
+"✅ You're approved!\n"
+"Use /enroll (or tap the button below) to save your personal data (ID, "
+"licence, plate), then /help to see all available commands."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid ""
+"✅ You're approved.\n"
+"Tap a button below to run a check, or use /help to see all available "
+"commands."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid ""
+"✅ Your access has been approved!\n"
+"Use /enroll (or tap the button below) to save your personal data (ID, "
+"licence, plate), then /help to see all available commands."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "❌ Denied user <code>{user_id}</code>."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "❌ Deny"
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "❌ Invalid user ID."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "❌ That user has no profile data saved."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "❌ That user is not approved."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "❌ User <code>{user_id}</code> denied."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+msgid "❌ Your access request was denied."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid ""
+"❌ Your access request was denied.\n"
+"Contact the bot owner if you think this is a mistake."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "❓ Unknown command. Use /help to see all available commands."
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🅿 Sticker"
+msgstr ""
+
 #: notify_bot/handlers/language.py
 msgid "🌐 Choose your language:"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🌐 Language"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🌐 My IP"
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "🌐 Public IP: <code>{ip}</code>"
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "🐛 User {user_id} no longer gets verbose error detail."
+msgstr ""
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "🐛 User {user_id} now gets verbose error detail."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+#, python-brace-format
+msgid "👋 Hello, {name}!"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "👤 My info"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "👥 Users"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "💱 Exchange rates"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "📋 Brief"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "📜 All commands"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "📝 Enroll"
+msgstr ""
+
+#: notify_bot/handlers/admin.py notify_bot/handlers/common.py
+msgid "📝 Enroll your data"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "📝 Update info"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "📨 Request access"
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid ""
+"📨 Your request has been sent to the admin.\n"
+"You'll receive a message here once it's reviewed."
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🔒 Clamp"
+msgstr ""
+
+#: notify_bot/handlers/common.py
+#, python-brace-format
+msgid ""
+"🔔 <b>New access request</b>\n"
+"\n"
+"Name:     {name}\n"
+"Username: @{username}\n"
+"User ID:  <code>{user_id}</code>"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🔔 Alerts"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🗑 Unenroll"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🚗 Driver"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🚗 Vehicle checks"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🚗 Vehicle data"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🚘 My vehicles"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🚙 Plate"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🚨 Fines"
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid ""
+"🛠 <b>Admin tools</b> are available below, regardless of your own status.\n"
+"<i>Commands that take an ID argument stay text-only: /approve &lt;id&gt;,"
+" /deny &lt;id&gt;, /debug &lt;id&gt;, /undebug &lt;id&gt;.</i>"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🛠 Admin"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🛡 MTPL"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🛣 Vignette"
+msgstr ""
+
+#: notify_bot/handlers/menu.py
+msgid "🧾 GTP"
 msgstr ""
 

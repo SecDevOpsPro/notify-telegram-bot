@@ -19,6 +19,9 @@ stored profile (national ID, driving licence, vehicle plate).
 - **EUR exchange rates** — live CambioCuba rates (public, no approval needed).
 - **Daily scheduled report** — automatic morning check of obligations,
   vignette, parking sticker, and clamp status for all approved users.
+- **Metrics & dashboard** — Prometheus `/metrics` endpoint covering the four golden
+  signals (latency, traffic, errors, saturation), plus an opt-in Prometheus +
+  Grafana stack with a provisioned dashboard. See [Observability](#observability).
 
 ---
 
@@ -110,6 +113,39 @@ uv run pytest tests/
 | `LOG_FILE_PATH` | | `/app/data/errors.log` | Error log file path |
 | `DAILY_REPORT_TIME` | | `08:00` | Daily report time in `HH:MM` UTC |
 | `LOGLEVEL` | | `INFO` | Python logging level |
+| `METRICS_PORT` | | `8000` | Port of the Prometheus `/metrics` endpoint (`0` disables it) |
+| `METRICS_ADDR` | | `0.0.0.0` | Interface the metrics endpoint binds to |
+
+---
+
+## Observability
+
+The bot serves Prometheus metrics on `:8000/metrics` (`notify_bot/metrics.py`):
+
+| Signal | Metric | Notes |
+|---|---|---|
+| Traffic | `notify_bot_update_duration_seconds_count{kind}` | `kind` = `/command`, `callback:<prefix>`, `message`, `other` |
+| | `notify_bot_service_call_duration_seconds_count{service,operation}` | One per external API call (mvr, bgtoll, boleron, sofiatraffic, cambiocuba) |
+| Latency | `notify_bot_update_duration_seconds` | Histogram per update |
+| | `notify_bot_service_call_duration_seconds` | Histogram per service call, retries included |
+| Errors | `notify_bot_update_errors_total{kind,error}` | Exceptions that reached the global error handler (`kind="job"` for jobs) |
+| | `…service_call_duration_seconds_count{outcome="error"}`, `notify_bot_service_errors_total{error}` | Failed service calls, by exception class |
+| | `notify_bot_daily_reports_total{outcome}` | `sent` / `empty` / `failed` per user report |
+| Saturation | `notify_bot_updates_in_progress` / `notify_bot_updates_max_concurrent` | In-flight updates vs PTB's limit |
+| | `notify_bot_event_loop_lag_seconds` | Blocking work in the event loop |
+| | `notify_bot_db_lock_wait_seconds` | Waits on the single shared SQLite connection |
+| | `process_*` | CPU, RSS memory, open FDs |
+
+Run Prometheus and Grafana next to the bot:
+
+```sh
+docker compose --profile observability up -d
+```
+
+Grafana is at <http://localhost:3000> (login `admin`/`admin`, override with
+`GRAFANA_ADMIN_USER` / `GRAFANA_ADMIN_PASSWORD`) with the **Notify Bot — Golden
+Signals** dashboard as home. Prometheus is at <http://localhost:9090>. Both bind
+to localhost only. Config lives in `deploy/observability/`.
 
 ---
 
@@ -122,6 +158,7 @@ graph TD
     subgraph bot["notify_bot package"]
         RB[run_bot.py — entry point]
         DB[(SQLite via aiosqlite)]
+        MX[metrics.py — Prometheus /metrics]
 
         subgraph handlers["handlers/"]
             HC[common.py — /start /help /request]
@@ -153,6 +190,9 @@ graph TD
     HO --> SMVR & SBG & SST & SBO
     HU --> SCC
     JQ --> SMVR & SBG & SST & SBO & DB
+    RB & services & DB & JQ -.-> MX
+    PR([Prometheus]) -->|scrape :8000| MX
+    GF([Grafana]) --> PR
 ```
 
 ---
@@ -165,6 +205,7 @@ notify_bot/
   run_bot.py           — entry point
   config.py            — env var reading
   db.py                — async SQLite CRUD (aiosqlite)
+  metrics.py           — Prometheus metrics (golden signals) and /metrics server
   middlewares.py       — @require_approved decorator
   report_checks.py     — the daily report's checks and which ones apply to a user
   handlers/
@@ -184,6 +225,9 @@ notify_bot/
     boleron.py         — GTP, MTPL, fines and vehicle data (boleron.bg)
   scheduler/
     jobs.py            — daily_obligations_report job
+deploy/observability/
+  prometheus.yml       — scrape config for the bot
+  grafana/             — datasource + dashboard provisioning, notify-bot.json dashboard
 docs/
   plan.md              — architecture & reference (Mermaid diagrams)
   api-sofiatraffic.md  — Sofia Traffic API reference

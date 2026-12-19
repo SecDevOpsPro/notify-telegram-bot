@@ -23,6 +23,7 @@ import httpx
 from notify_bot import config
 from notify_bot.dates import format_date, parse_datetime
 from notify_bot.errors import ServiceError
+from notify_bot.metrics import track_service
 from notify_bot.translation import ENGINE_TYPES, translate, translate_color
 
 logger = logging.getLogger(__name__)
@@ -225,6 +226,7 @@ class FinesResult:
 # ── Public API calls ──────────────────────────────────────────────────────────
 
 
+@track_service("boleron")
 async def check_gtp(*, car_no: str, talon_no: str) -> GtpInfo:
     """Check technical inspection validity for `car_no` (the API also requires its talon number)."""
     data = await _get("gtp", {"carNo": car_no, "talonNo": talon_no})
@@ -236,6 +238,7 @@ async def check_gtp(*, car_no: str, talon_no: str) -> GtpInfo:
     )
 
 
+@track_service("boleron")
 async def check_mtpl(car_no: str) -> MtplInfo:
     """Check active civil liability (MTPL) insurance for `car_no`."""
     data = await _get("goAutoService", {"carNo": car_no})
@@ -248,6 +251,7 @@ async def check_mtpl(car_no: str) -> MtplInfo:
     )
 
 
+@track_service("boleron")
 async def check_vignette_boleron(car_no: str) -> BoleronVignetteInfo:
     """Check road e-vignette via boleron.bg for `car_no`."""
     data = await _get("vignette", {"carNo": car_no})
@@ -266,6 +270,7 @@ async def check_vignette_boleron(car_no: str) -> BoleronVignetteInfo:
     )
 
 
+@track_service("boleron")
 async def check_vehicle_data(*, car_no: str, talon_no: str) -> VehicleData:
     """Fetch vehicle registration data using plate + talon (small registration card) number."""
     data = await _get(
@@ -292,6 +297,7 @@ async def check_vehicle_data(*, car_no: str, talon_no: str) -> VehicleData:
     )
 
 
+@track_service("boleron")
 async def check_fines(*, driver_licence_no: str, egn: str) -> FinesResult:
     """Check traffic fines for the given driver licence + EGN."""
     data = await _get("fines", {"driverLicenseNo": driver_licence_no, "egn": egn})

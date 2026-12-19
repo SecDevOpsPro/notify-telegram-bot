@@ -67,6 +67,18 @@ except ValueError as _e:
         f"Invalid LOG_FILE_BACKUP_COUNT={_raw_log_backup_count!r}. Expected an integer."
     ) from _e
 
+# ── Metrics ───────────────────────────────────────────────────────────────────
+
+_raw_metrics_port: str = os.environ.get("METRICS_PORT", "8000")
+try:
+    #: Port of the Prometheus ``/metrics`` endpoint. ``0`` disables it.
+    METRICS_PORT: int = int(_raw_metrics_port)
+except ValueError as _e:
+    raise ValueError(f"Invalid METRICS_PORT={_raw_metrics_port!r}. Expected an integer.") from _e
+
+#: Interface the metrics endpoint binds to.
+METRICS_ADDR: str = os.environ.get("METRICS_ADDR", "0.0.0.0")
+
 # ── Scheduler ─────────────────────────────────────────────────────────────────
 _raw_time: str = os.environ.get("DAILY_REPORT_TIME", "08:00")
 try:

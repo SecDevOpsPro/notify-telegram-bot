@@ -1,0 +1,9 @@
+# Scrapes the bot's /metrics endpoint (notify_bot/metrics.py) on the compose network.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: notify-bot
+    static_configs:
+      - targets: ["app:8000"]

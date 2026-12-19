@@ -7,6 +7,8 @@ from typing import Any
 
 import httpx
 
+from notify_bot.metrics import track_service
+
 logger = logging.getLogger(__name__)
 
 _BASE_URL = "https://api.cambiocuba.money/api/v1/x-rates-by-date-range"
@@ -25,6 +27,7 @@ _HEADERS = {
 }
 
 
+@track_service("cambiocuba")
 async def get_rates(
     currency: str = "ECU",
     period: str = "7D",

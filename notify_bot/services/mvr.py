@@ -19,6 +19,7 @@ from jinja2 import Template
 from notify_bot import config
 from notify_bot.dates import parse_datetime
 from notify_bot.errors import ServiceError
+from notify_bot.metrics import track_service
 from notify_bot.translation import translate_breach
 
 logger = logging.getLogger(__name__)
@@ -128,6 +129,7 @@ def _parse(data: dict[str, Any]) -> list[Obligation]:
 # ── Public API ────────────────────────────────────────────────────────────────
 
 
+@track_service("mvr")
 async def check_by_licence(*, national_id: str, licence_number: str) -> list[Obligation]:
     """
     Check traffic/document obligations by driving licence number.
@@ -159,6 +161,7 @@ async def check_by_licence(*, national_id: str, licence_number: str) -> list[Obl
     return _parse(data)
 
 
+@track_service("mvr")
 async def check_by_plate(*, national_id: str, plate_number: str) -> list[Obligation]:
     """
     Check traffic/document obligations by vehicle plate number.

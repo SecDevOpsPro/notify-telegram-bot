@@ -28,6 +28,8 @@ services:
       - DAILY_REPORT_TIME=${DAILY_REPORT_TIME:-08:00}
       - LOGLEVEL=${LOGLEVEL:-INFO}
       - LOG_FILE_PATH=${LOG_FILE_PATH:-/app/data/errors.log}
+      # Renders the /change chart; set to a self-hosted QuickChart to avoid the public one
+      - QUICKCHART_URL=${QUICKCHART_URL:-https://quickchart.io}
       # Cloudflare bypass via FlareSolverr REST API
       - FLARESOLVERR_URL=http://flaresolverr:8191
       # Prometheus /metrics endpoint (0 disables it)

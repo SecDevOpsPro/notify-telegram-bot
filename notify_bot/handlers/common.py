@@ -42,7 +42,8 @@ _ALL_COMMANDS_PUBLIC = """
 /help    — Phase-appropriate command menu
 /help list-commands — This full command reference
 /request — Ask the admin for access
-/change  — EUR exchange rates (Cuba)
+/change  — Cuban exchange rates
+/change detailed — Exchange rates plus crypto (USDT, BTC, TRX)
 
 <b>After approval:</b>
 /enroll   — Save your personal data (ID, licence, main vehicle)

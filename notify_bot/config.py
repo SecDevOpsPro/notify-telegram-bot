@@ -102,6 +102,13 @@ MVR_SESSION_ID: str = os.environ.get("MVR_SESSION_ID", "6cbf5ff2-9070-4aa8-896d-
 #: When set, the Sofia Traffic service uses its REST API to bypass Cloudflare
 #: challenges instead of making direct HTTP requests.
 FLARESOLVERR_URL: str = os.environ.get("FLARESOLVERR_URL", "").rstrip("/")
+
+# ── Charts ───────────────────────────────────────────────────────────────────
+
+#: QuickChart base URL used to render /change's history chart. Point it at a
+#: self-hosted instance (e.g. ``http://quickchart:3400``) to avoid the public one.
+QUICKCHART_URL: str = os.environ.get("QUICKCHART_URL", "https://quickchart.io").rstrip("/")
+
 # ── Boleron.bg ───────────────────────────────────────────────────────────
 
 #: Firebase anonymous-auth API key for boleron.bg.

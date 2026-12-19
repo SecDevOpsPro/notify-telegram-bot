@@ -172,7 +172,7 @@ async def _post_init(application: Application) -> None:
             BotCommand("start", "Welcome message"),
             BotCommand("help", "Show all available commands"),
             BotCommand("request", "Ask the admin for access"),
-            BotCommand("change", "EUR exchange rates (Cuba)"),
+            BotCommand("change", "Cuban exchange rates (add 'detailed' for crypto)"),
             BotCommand("enroll", "Save your personal data"),
             BotCommand("myinfo", "Show your saved data and vehicles"),
             BotCommand("unenroll", "Delete your saved profile data"),

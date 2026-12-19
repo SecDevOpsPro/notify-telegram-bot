@@ -16,7 +16,9 @@ stored profile (national ID, driving licence, vehicle plate).
 - **Sofia parking sticker** — check city parking zone sticker via
   [sofiatraffic.bg](https://www.sofiatraffic.bg/en/parking).
 - **Wheel-clamp check** — check whether your car is clamped in Sofia.
-- **EUR exchange rates** — live CambioCuba rates (public, no approval needed).
+- **Cuban exchange rates** — informal-market rates from CambioCuba with buy/sell spread,
+  trend, offer pressure, CADECA rates and a 90-day QuickChart chart; `/change detailed` adds
+  crypto (public, no approval needed).
 - **Daily scheduled report** — automatic morning check of obligations,
   vignette, parking sticker, and clamp status for all approved users.
 - **Metrics & dashboard** — Prometheus `/metrics` endpoint covering the four golden
@@ -34,7 +36,8 @@ stored profile (national ID, driving licence, vehicle plate).
 | `/start` | Welcome message and current access status |
 | `/help` | Full command reference |
 | `/request` | Send an access request to the admin |
-| `/change` | EUR exchange rates (Cuba) |
+| `/change` | Cuban exchange rates (USD, EUR, CAD, MXN, CLA) |
+| `/change detailed` | The same, plus a separate crypto section (USDT, BTC, TRX) |
 
 ### Approved users only
 
@@ -113,6 +116,7 @@ uv run pytest tests/
 | `LOG_FILE_PATH` | | `/app/data/errors.log` | Error log file path |
 | `DAILY_REPORT_TIME` | | `08:00` | Daily report time in `HH:MM` UTC |
 | `LOGLEVEL` | | `INFO` | Python logging level |
+| `QUICKCHART_URL` | | `https://quickchart.io` | QuickChart instance that renders the `/change` chart; point at a self-hosted one if preferred |
 | `METRICS_PORT` | | `8000` | Port of the Prometheus `/metrics` endpoint (`0` disables it) |
 | `METRICS_ADDR` | | `0.0.0.0` | Interface the metrics endpoint binds to |
 
@@ -125,7 +129,7 @@ The bot serves Prometheus metrics on `:8000/metrics` (`notify_bot/metrics.py`):
 | Signal | Metric | Notes |
 |---|---|---|
 | Traffic | `notify_bot_update_duration_seconds_count{kind}` | `kind` = `/command`, `callback:<prefix>`, `message`, `other` |
-| | `notify_bot_service_call_duration_seconds_count{service,operation}` | One per external API call (mvr, bgtoll, boleron, sofiatraffic, cambiocuba) |
+| | `notify_bot_service_call_duration_seconds_count{service,operation}` | One per external API call (mvr, bgtoll, boleron, sofiatraffic, cambiocuba, quickchart) |
 | Latency | `notify_bot_update_duration_seconds` | Histogram per update |
 | | `notify_bot_service_call_duration_seconds` | Histogram per service call, retries included |
 | Errors | `notify_bot_update_errors_total{kind,error}` | Exceptions that reached the global error handler (`kind="job"` for jobs) |
@@ -174,6 +178,7 @@ graph TD
         subgraph services["services/"]
             SMVR[mvr.py — MVR Obligations API]
             SCC[cambiocuba.py — CambioCuba API]
+            SQC[quickchart.py — QuickChart chart rendering]
             SBG[bgtoll.py — e-Vignette API]
             SST[sofiatraffic.py — Sofia Parking API]
             SBO[boleron.py — GTP / MTPL / fines / vehicle data API]
@@ -188,7 +193,7 @@ graph TD
     RB --> handlers & JQ
     handlers --> DB
     HO --> SMVR & SBG & SST & SBO
-    HU --> SCC
+    HU --> SCC & SQC
     JQ --> SMVR & SBG & SST & SBO & DB
     RB & services & DB & JQ -.-> MX
     PR([Prometheus]) -->|scrape :8000| MX
@@ -220,6 +225,7 @@ notify_bot/
   services/
     mvr.py             — MVR Obligations API (httpx async)
     cambiocuba.py      — CambioCuba exchange rate API
+    quickchart.py      — QuickChart chart rendering (PNG)
     bgtoll.py          — e-Vignette API (bgtoll.bg)
     sofiatraffic.py    — Sofia parking APIs (sofiatraffic.bg)
     boleron.py         — GTP, MTPL, fines and vehicle data (boleron.bg)

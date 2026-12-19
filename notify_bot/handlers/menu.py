@@ -147,10 +147,10 @@ def build_help_keyboard(phase: MenuPhase) -> InlineKeyboardMarkup:
     rows: list[list[InlineKeyboardButton]] = []
 
     if not phase["is_approved"]:
-        rows.append(_row(("📨 Request access", "request"), ("💶 Change (EUR)", "change")))
+        rows.append(_row(("📨 Request access", "request"), ("💱 Exchange rates", "change")))
     elif not phase["has_profile"]:
         rows.append(_row(("📝 Enroll", "enroll"), ("🗑 Unenroll", "unenroll")))
-        rows.append(_row(("💶 Change (EUR)", "change")))
+        rows.append(_row(("💱 Exchange rates", "change")))
     else:
         rows.append(_header("🚗 Vehicle checks"))
         # Roughly the order of the daily report's sections (scheduler.jobs._build_report).
@@ -162,7 +162,7 @@ def build_help_keyboard(phase: MenuPhase) -> InlineKeyboardMarkup:
         rows.append(_row(("🚘 My vehicles", "vehicles"), ("🚗 Vehicle data", "vehicle")))
         # "cmd:enroll" re-runs the /enroll wizard, which then only updates personal data.
         rows.append(_row(("📝 Update info", "enroll"), ("🗑 Unenroll", "unenroll")))
-        rows.append(_row(("👤 My info", "myinfo"), ("💶 Change (EUR)", "change")))
+        rows.append(_row(("👤 My info", "myinfo"), ("💱 Exchange rates", "change")))
         rows.append(_row(("🔔 Alerts", "alerts")))
 
     if phase["is_admin"]:

@@ -61,7 +61,8 @@ notify_bot/
   updates.py       require() to narrow PTB's optional Update fields; HandlerCallback type
   report_checks.py the daily report's check names and labels, and which ones apply to a user
   handlers/        one module per command group
-  services/        one module per external API (mvr, bgtoll, sofiatraffic, cambiocuba, boleron)
+  services/        one module per external API (mvr, bgtoll, sofiatraffic, cambiocuba, boleron,
+                   quickchart — renders charts to PNG)
   scheduler/       daily report job
 ```
 
@@ -115,7 +116,10 @@ wired up in `run_bot.py`.
   (`mvr.RawObligation`) and display strings (`mvr._RenderedGroup`) as
   separate types.
 - **Metrics.** Every public async function in `services/` carries
-  `@track_service("<module>")` (latency, outcome, error class). Keep label
+  `@track_service("<module>")` (latency, outcome, error class). A caching
+  wrapper leaves it to the uncached call it wraps (`cambiocuba.get_daily_stats`
+  → `fetch_daily_stats`), so cache hits don't count as API calls and a cached
+  fallback doesn't hide a failed request. Keep label
   values bounded — command names, callback prefixes, exception class names;
   never user IDs, plates or free text. Adding a metric or renaming one means
   updating the Grafana dashboard in `deploy/observability/grafana/dashboards/`.

@@ -27,6 +27,8 @@ __all__ = [
     "build_language_button_handler",
     "build_language_pre_handler",
     "language_command",
+    "language_for",
+    "language_of",
 ]
 
 logger = logging.getLogger(__name__)
@@ -53,6 +55,19 @@ async def language_for(user: User) -> str:
         logger.exception("Could not read the language of user_id=%s", user.id)
         chosen = None
     return i18n.resolve_language(chosen, user.language_code)
+
+
+async def language_of(user_id: int) -> str:
+    """The language to message *user_id* in when they aren't the sender (e.g. the admin).
+
+    Without their Telegram app language at hand, an unchosen language is the default.
+    """
+    try:
+        chosen = await _chosen_language(user_id)
+    except Exception:
+        logger.exception("Could not read the language of user_id=%s", user_id)
+        chosen = None
+    return i18n.resolve_language(chosen)
 
 
 async def apply_user_language(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:

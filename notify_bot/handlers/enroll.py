@@ -37,6 +37,7 @@ from telegram.warnings import PTBUserWarning
 
 from notify_bot import db
 from notify_bot.errors import format_error
+from notify_bot.formatting import align_fields
 from notify_bot.i18n import _
 from notify_bot.middlewares import require_approved
 from notify_bot.updates import require
@@ -123,6 +124,11 @@ def _format_current(raw: str | None, is_saved: bool) -> str:
     if is_saved:
         return f"<code>{raw}</code>"
     return f"<code>{raw}</code> " + _("⚠️ <i>not yet saved</i>")
+
+
+def _code(value: str | None) -> str:
+    """A saved value for display: monospaced, or a dash when it's missing."""
+    return f"<code>{value or '—'}</code>"
 
 
 def _skip_hint_and_keyboard(has_value: bool, has_back: bool) -> tuple[str, InlineKeyboardMarkup]:
@@ -468,22 +474,21 @@ async def _save_and_confirm(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         )
         return ConversationHandler.END
 
+    rows = align_fields(
+        [
+            (_("National ID"), _code(profile.get("national_id"))),
+            (_("Driving Licence"), _code(profile.get("driving_licence"))),
+            (_("Main vehicle"), _code(profile.get("vehicle_plate"))),
+            (_("Talon No"), _code(vehicle["talon_no"] if vehicle else None)),
+        ]
+    )
+    next_steps = _(
+        "Use /driver to check driving licence obligations.\n"
+        "Use /plate to check vehicle obligations.\n"
+        "Use /vehicles to add more vehicles or change the main one."
+    )
     await _reply_target(update).reply_html(
-        _(
-            "✅ <b>Profile saved!</b>\n\n"
-            "National ID:      <code>{national_id}</code>\n"
-            "Driving Licence:  <code>{licence}</code>\n"
-            "Main Vehicle:     <code>{plate}</code>\n"
-            "Talon No:         <code>{talon}</code>\n\n"
-            "Use /driver to check driving licence obligations.\n"
-            "Use /plate to check vehicle obligations.\n"
-            "Use /vehicles to add more vehicles or change the main one."
-        ).format(
-            national_id=profile.get("national_id") or "—",
-            licence=profile.get("driving_licence") or "—",
-            plate=profile.get("vehicle_plate") or "—",
-            talon=(vehicle["talon_no"] if vehicle else None) or "—",
-        )
+        "\n".join([_("✅ <b>Profile saved!</b>"), "", *rows, "", next_steps])
     )
     return ConversationHandler.END
 
@@ -547,11 +552,11 @@ async def myinfo_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     lines = [
         _("👤 <b>Your info</b>"),
         "",
-        _("National ID:      <code>{value}</code>").format(
-            value=(profile and profile["national_id"]) or "—"
-        ),
-        _("Driving Licence:  <code>{value}</code>").format(
-            value=(profile and profile["driving_licence"]) or "—"
+        *align_fields(
+            [
+                (_("National ID"), _code(profile["national_id"] if profile else None)),
+                (_("Driving Licence"), _code(profile["driving_licence"] if profile else None)),
+            ]
         ),
         "",
         _("🚘 <b>Vehicles</b>"),

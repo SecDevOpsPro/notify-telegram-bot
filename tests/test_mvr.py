@@ -8,6 +8,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import httpx
 import pytest
 
+from notify_bot.formatting import text_width
 from notify_bot.labels import law_label
 from notify_bot.services.mvr import (
     MVRApiError,
@@ -186,10 +187,26 @@ def test_format_obligation_full_payment_dict():
     assert "🚗 Vehicle: XH2856" in result
     assert "⚖️ Violation: Art. 21, para. 2, of the Road Traffic Act (22.08.2026)" in result
     assert "<b>🏦 Pay by bank transfer:</b>" in result
-    assert "Bank:   БНБ" in result
-    assert "IBAN:   <code>BG64BNBG96613100147701</code>" in result
-    assert "BIC:    BNBGBGSF" in result
-    assert "Reason: ЕЛ.ФИШ СЕРИЯ K 13247956 24.08.2026" in result
+    bank_rows = result.split("<b>🏦 Pay by bank transfer:</b>\n", 1)[1].splitlines()
+    values = [row.split(":", 1)[1].strip() for row in bank_rows]
+    assert values == [
+        "БНБ",
+        "<code>BG64BNBG96613100147701</code>",
+        "BNBGBGSF",
+        "ЕЛ.ФИШ СЕРИЯ K 13247956 24.08.2026",
+    ]
+    assert _value_columns_match(bank_rows)
+
+
+def _value_columns_match(rows: list[str]) -> bool:
+    """Each value starts at the same x-position in Telegram's proportional font."""
+    space = text_width(" ")
+    starts = []
+    for row in rows:
+        label, rest = row.strip().split(":", 1)
+        padding = len(rest) - len(rest.lstrip(" "))
+        starts.append(text_width(f"{label}:") + padding * space)
+    return max(starts) - min(starts) <= space
 
 
 def test_format_obligation_expired_discount_is_struck_through_and_marked_expired():

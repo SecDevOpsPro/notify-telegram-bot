@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 08:37+0200\n"
+"POT-Creation-Date: 2026-12-20 08:44+0200\n"
 "PO-Revision-Date: 2026-12-19 22:45+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bg\n"
@@ -368,9 +368,8 @@ msgid "Document"
 msgstr "Документ"
 
 #: notify_bot/handlers/enroll.py
-#, python-brace-format
-msgid "Driving Licence:  <code>{value}</code>"
-msgstr "Шофьорска книжка:  <code>{value}</code>"
+msgid "Driving Licence"
+msgstr "Шофьорска книжка"
 
 #: notify_bot/labels.py
 msgid "Electric"
@@ -479,6 +478,10 @@ msgstr "ГО"
 msgid "MVR plate"
 msgstr "МВР по номер"
 
+#: notify_bot/handlers/enroll.py
+msgid "Main vehicle"
+msgstr "Основен автомобил"
+
 #: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "Main vehicle: <code>{plate}</code>"
@@ -489,10 +492,13 @@ msgstr "Основен автомобил: <code>{plate}</code>"
 msgid "Make {plate} main"
 msgstr "Направи {plate} основен"
 
+#: notify_bot/handlers/common.py
+msgid "Name"
+msgstr "Име"
+
 #: notify_bot/handlers/enroll.py
-#, python-brace-format
-msgid "National ID:      <code>{value}</code>"
-msgstr "ЕГН:               <code>{value}</code>"
+msgid "National ID"
+msgstr "ЕГН"
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 msgid "No active policy"
@@ -708,6 +714,10 @@ msgstr "Сребрист"
 msgid "Sticker"
 msgstr "Стикер"
 
+#: notify_bot/handlers/enroll.py
+msgid "Talon No"
+msgstr "Талон №"
+
 #: notify_bot/handlers/common.py
 msgid "Tap a button below to run a check."
 msgstr "Натиснете бутон по-долу, за да направите проверка."
@@ -808,6 +818,24 @@ msgstr "Употреба: /deny <user_id>"
 #: notify_bot/handlers/admin.py
 msgid "Usage: /undebug <user_id>"
 msgstr "Употреба: /undebug <user_id>"
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Use /driver to check driving licence obligations.\n"
+"Use /plate to check vehicle obligations.\n"
+"Use /vehicles to add more vehicles or change the main one."
+msgstr ""
+"Използвайте /driver за задължения по шофьорска книжка.\n"
+"Използвайте /plate за задължения по регистрационен номер.\n"
+"Използвайте /vehicles, за да добавите автомобили или да смените основния."
+
+#: notify_bot/handlers/common.py
+msgid "User ID"
+msgstr "ID"
+
+#: notify_bot/handlers/common.py
+msgid "Username"
+msgstr "Потребител"
 
 #: notify_bot/report_checks.py
 msgid "Vignette"
@@ -1270,29 +1298,8 @@ msgid "✅ <b>Approved users:</b>"
 msgstr "✅ <b>Одобрени потребители:</b>"
 
 #: notify_bot/handlers/enroll.py
-#, python-brace-format
-msgid ""
-"✅ <b>Profile saved!</b>\n"
-"\n"
-"National ID:      <code>{national_id}</code>\n"
-"Driving Licence:  <code>{licence}</code>\n"
-"Main Vehicle:     <code>{plate}</code>\n"
-"Talon No:         <code>{talon}</code>\n"
-"\n"
-"Use /driver to check driving licence obligations.\n"
-"Use /plate to check vehicle obligations.\n"
-"Use /vehicles to add more vehicles or change the main one."
-msgstr ""
-"✅ <b>Профилът е запазен!</b>\n"
-"\n"
-"ЕГН:                <code>{national_id}</code>\n"
-"Шофьорска книжка:   <code>{licence}</code>\n"
-"Основен автомобил:  <code>{plate}</code>\n"
-"Талон №:            <code>{talon}</code>\n"
-"\n"
-"Използвайте /driver за задължения по шофьорска книжка.\n"
-"Използвайте /plate за задължения по регистрационен номер.\n"
-"Използвайте /vehicles, за да добавите автомобили или да смените основния."
+msgid "✅ <b>Profile saved!</b>"
+msgstr "✅ <b>Профилът е запазен!</b>"
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
@@ -1812,19 +1819,8 @@ msgid "🔔 <b>Alerts</b>"
 msgstr "🔔 <b>Известия</b>"
 
 #: notify_bot/handlers/common.py
-#, python-brace-format
-msgid ""
-"🔔 <b>New access request</b>\n"
-"\n"
-"Name:     {name}\n"
-"Username: @{username}\n"
-"User ID:  <code>{user_id}</code>"
-msgstr ""
-"🔔 <b>Нова заявка за достъп</b>\n"
-"\n"
-"Име:            {name}\n"
-"Потребител:  @{username}\n"
-"ID:                <code>{user_id}</code>"
+msgid "🔔 <b>New access request</b>"
+msgstr "🔔 <b>Нова заявка за достъп</b>"
 
 #: notify_bot/handlers/menu.py
 msgid "🔔 Alerts"

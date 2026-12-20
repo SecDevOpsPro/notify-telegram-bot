@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 08:37+0200\n"
+"POT-Creation-Date: 2026-12-20 08:44+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -330,8 +330,7 @@ msgid "Document"
 msgstr ""
 
 #: notify_bot/handlers/enroll.py
-#, python-brace-format
-msgid "Driving Licence:  <code>{value}</code>"
+msgid "Driving Licence"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -441,6 +440,10 @@ msgstr ""
 msgid "MVR plate"
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+msgid "Main vehicle"
+msgstr ""
+
 #: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "Main vehicle: <code>{plate}</code>"
@@ -451,9 +454,12 @@ msgstr ""
 msgid "Make {plate} main"
 msgstr ""
 
+#: notify_bot/handlers/common.py
+msgid "Name"
+msgstr ""
+
 #: notify_bot/handlers/enroll.py
-#, python-brace-format
-msgid "National ID:      <code>{value}</code>"
+msgid "National ID"
 msgstr ""
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
@@ -662,6 +668,10 @@ msgstr ""
 msgid "Sticker"
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+msgid "Talon No"
+msgstr ""
+
 #: notify_bot/handlers/common.py
 msgid "Tap a button below to run a check."
 msgstr ""
@@ -751,6 +761,21 @@ msgstr ""
 
 #: notify_bot/handlers/admin.py
 msgid "Usage: /undebug <user_id>"
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Use /driver to check driving licence obligations.\n"
+"Use /plate to check vehicle obligations.\n"
+"Use /vehicles to add more vehicles or change the main one."
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "User ID"
+msgstr ""
+
+#: notify_bot/handlers/common.py
+msgid "Username"
 msgstr ""
 
 #: notify_bot/report_checks.py
@@ -1162,18 +1187,7 @@ msgid "✅ <b>Approved users:</b>"
 msgstr ""
 
 #: notify_bot/handlers/enroll.py
-#, python-brace-format
-msgid ""
-"✅ <b>Profile saved!</b>\n"
-"\n"
-"National ID:      <code>{national_id}</code>\n"
-"Driving Licence:  <code>{licence}</code>\n"
-"Main Vehicle:     <code>{plate}</code>\n"
-"Talon No:         <code>{talon}</code>\n"
-"\n"
-"Use /driver to check driving licence obligations.\n"
-"Use /plate to check vehicle obligations.\n"
-"Use /vehicles to add more vehicles or change the main one."
+msgid "✅ <b>Profile saved!</b>"
 msgstr ""
 
 #: notify_bot/handlers/vehicles.py
@@ -1667,13 +1681,7 @@ msgid "🔔 <b>Alerts</b>"
 msgstr ""
 
 #: notify_bot/handlers/common.py
-#, python-brace-format
-msgid ""
-"🔔 <b>New access request</b>\n"
-"\n"
-"Name:     {name}\n"
-"Username: @{username}\n"
-"User ID:  <code>{user_id}</code>"
+msgid "🔔 <b>New access request</b>"
 msgstr ""
 
 #: notify_bot/handlers/menu.py

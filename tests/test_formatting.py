@@ -73,3 +73,16 @@ def test_accepts_any_iterable_and_keeps_values_verbatim():
 
 def test_no_fields_gives_no_rows():
     assert align_fields([]) == []
+
+
+def test_cyrillic_labels_align_by_their_real_widths():
+    """Bulgarian labels: "Ш" is far wider than "г", so equal character counts don't line up."""
+    rows = align_fields([("ЕГН", "1"), ("Шофьорска книжка", "2"), ("Талон №", "3")])
+
+    starts = [_value_x(row) for row in rows]
+    assert max(starts) - min(starts) <= _SPACE
+
+
+def test_accented_letters_are_measured_as_their_base_letter():
+    assert text_width("Año") == text_width("Ano")
+    assert text_width("Vehículo") == text_width("Vehiculo")

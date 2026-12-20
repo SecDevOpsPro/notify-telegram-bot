@@ -19,6 +19,7 @@ from jinja2 import Template
 from notify_bot import config
 from notify_bot.dates import parse_datetime
 from notify_bot.errors import ServiceError
+from notify_bot.formatting import align_fields
 from notify_bot.i18n import _, ngettext
 from notify_bot.labels import breach_label, document_type_label, law_label
 from notify_bot.metrics import track_service
@@ -334,9 +335,8 @@ def _obligation_lines(ob: RawObligation) -> list[str]:
         if reason:
             fields.append((_("Reason"), reason))
 
-        label_width = max(len(label) for label, _value in fields) + 2  # ":" + 1 space
         lines.append(_("<b>🏦 Pay by bank transfer:</b>"))
-        lines.extend(f"   {(label + ':').ljust(label_width)}{value}" for label, value in fields)
+        lines.extend(f"   {row}" for row in align_fields(fields, gap=1))
 
     return lines or [str(ob)]
 

@@ -10,6 +10,7 @@ from telegram.ext import ContextTypes
 
 from notify_bot import config, db
 from notify_bot.errors import format_error
+from notify_bot.formatting import align_fields
 from notify_bot.handlers import menu
 from notify_bot.handlers.language import language_of
 from notify_bot.i18n import _, supported_language, use_language
@@ -268,12 +269,14 @@ async def request_access(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
                 ]
             ]
         )
-        admin_text = _(
-            "🔔 <b>New access request</b>\n\n"
-            "Name:     {name}\n"
-            "Username: @{username}\n"
-            "User ID:  <code>{user_id}</code>"
-        ).format(name=safe_name, username=safe_username, user_id=user.id)
+        rows = align_fields(
+            [
+                (_("Name"), safe_name),
+                (_("Username"), f"@{safe_username}"),
+                (_("User ID"), f"<code>{user.id}</code>"),
+            ]
+        )
+        admin_text = "\n".join([_("🔔 <b>New access request</b>"), "", *rows])
 
     try:
         await context.bot.send_message(

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-19 22:51+0200\n"
+"POT-Creation-Date: 2026-12-20 08:22+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -75,6 +75,10 @@ msgstr ""
 
 #: notify_bot/run_bot.py
 msgid "Add another vehicle"
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+msgid "Adding a vehicle cancelled."
 msgstr ""
 
 #: notify_bot/labels.py
@@ -281,12 +285,26 @@ msgstr ""
 msgid "MVR plate"
 msgstr ""
 
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "Main vehicle: <code>{plate}</code>"
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "Make {plate} main"
+msgstr ""
+
 #: notify_bot/handlers/admin.py
 msgid "No approved users yet."
 msgstr ""
 
 #: notify_bot/handlers/admin.py
 msgid "No pending access requests."
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+msgid "No vehicles saved yet."
 msgstr ""
 
 #: notify_bot/labels.py
@@ -389,6 +407,10 @@ msgstr ""
 msgid "This menu has expired. Send /help again."
 msgstr ""
 
+#: notify_bot/handlers/vehicles.py
+msgid "This session has ended — use /addvehicle to start again."
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Ticket"
 msgstr ""
@@ -460,9 +482,24 @@ msgstr ""
 msgid "para. {n}"
 msgstr ""
 
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "talon <code>{talon}</code>"
+msgstr ""
+
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "{color} Metallic"
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "{plate} is no longer one of your vehicles."
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "{plate} is now your main vehicle."
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -473,6 +510,10 @@ msgstr ""
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "ℹ️ User {user_id} wasn't in the debug list."
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+msgid "↩ Keep it"
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -537,8 +578,16 @@ msgstr ""
 msgid "⚠️ Something went wrong while running that report."
 msgstr ""
 
+#: notify_bot/handlers/vehicles.py
+msgid "⚠️ Something went wrong while saving the vehicle. Please try again."
+msgstr ""
+
 #: notify_bot/handlers/alerts.py
 msgid "⚠️ Something went wrong. Please try /alerts again."
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+msgid "⚠️ Something went wrong. Please try /vehicles again."
 msgstr ""
 
 #: notify_bot/handlers/common.py
@@ -549,10 +598,19 @@ msgstr ""
 msgid "⚠️ Unknown action."
 msgstr ""
 
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "⚠️ You already have {n} vehicles — remove one with /vehicles first."
+msgstr ""
+
 #: notify_bot/handlers/common.py
 msgid ""
 "⚠️ Your request reached the admin but we couldn't update your status. "
 "Contact the admin if you don't hear back."
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+msgid "⚠️ no talon"
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -567,6 +625,11 @@ msgstr ""
 
 #: notify_bot/handlers/admin.py
 msgid "✅ <b>Approved users:</b>"
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "✅ <code>{plate}</code> saved."
 msgstr ""
 
 #: notify_bot/handlers/common.py
@@ -595,6 +658,11 @@ msgstr ""
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "✅ User <code>{user_id}</code> approved."
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "✅ Yes, remove {plate}"
 msgstr ""
 
 #: notify_bot/handlers/common.py
@@ -626,6 +694,10 @@ msgid ""
 "licence, plate), then /help to see all available commands."
 msgstr ""
 
+#: notify_bot/handlers/vehicles.py
+msgid "❌ Cancel"
+msgstr ""
+
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "❌ Denied user <code>{user_id}</code>."
@@ -633,6 +705,14 @@ msgstr ""
 
 #: notify_bot/handlers/common.py
 msgid "❌ Deny"
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+msgid "❌ Invalid plate format (e.g. CB1234AB).  Try again, or /cancel."
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+msgid "❌ Invalid talon number (6–12 digits).  Try again, or /cancel."
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -666,7 +746,11 @@ msgstr ""
 msgid "❓ Unknown command. Use /help to see all available commands."
 msgstr ""
 
-#: notify_bot/handlers/alerts.py
+#: notify_bot/handlers/vehicles.py
+msgid "➕ Add vehicle"
+msgstr ""
+
+#: notify_bot/handlers/alerts.py notify_bot/handlers/vehicles.py
 msgid "⬅ Back"
 msgstr ""
 
@@ -774,8 +858,23 @@ msgstr ""
 msgid "🔔 Alerts"
 msgstr ""
 
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "🗑 Remove <code>{plate}</code> and its talon?"
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "🗑 Remove {plate}"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "🗑 Unenroll"
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "🗑 {plate} removed."
 msgstr ""
 
 #: notify_bot/handlers/menu.py
@@ -788,6 +887,29 @@ msgstr ""
 
 #: notify_bot/handlers/menu.py
 msgid "🚗 Vehicle data"
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+msgid ""
+"🚘 <b>Add a vehicle</b> — Step 1 of 2\n"
+"\n"
+"Please enter the <b>vehicle plate</b> (e.g. <code>CB1234AB</code>).\n"
+"Send /cancel to quit — or tap the button below."
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid ""
+"🚘 <b>Add a vehicle</b> — Step 2 of 2\n"
+"\n"
+"Please enter the <b>talon number</b> for <code>{plate}</code> (small "
+"registration card, 6–12 digits).\n"
+"Send /back to change the plate, /cancel to quit — or tap the buttons "
+"below."
+msgstr ""
+
+#: notify_bot/handlers/vehicles.py
+msgid "🚘 <b>Your vehicles</b>"
 msgstr ""
 
 #: notify_bot/handlers/menu.py

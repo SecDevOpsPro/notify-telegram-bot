@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 08:28+0200\n"
+"POT-Creation-Date: 2026-12-20 08:29+0200\n"
 "PO-Revision-Date: 2026-12-19 22:45+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bg\n"
@@ -115,6 +115,7 @@ msgid "<i>Source: cambiocuba.money</i>"
 msgstr ""
 
 #: notify_bot/handlers/obligations.py notify_bot/labels.py
+#: notify_bot/scheduler/jobs.py
 msgid "Active"
 msgstr ""
 
@@ -351,6 +352,10 @@ msgstr ""
 msgid "Euro {n}"
 msgstr ""
 
+#: notify_bot/scheduler/jobs.py
+msgid "Find stations on Google Maps"
+msgstr ""
+
 #: notify_bot/handlers/obligations.py
 msgid "Fine"
 msgstr ""
@@ -400,7 +405,7 @@ msgstr ""
 msgid "Hybrid"
 msgstr ""
 
-#: notify_bot/handlers/obligations.py
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 msgid "Inactive"
 msgstr ""
 
@@ -452,7 +457,7 @@ msgstr ""
 msgid "National ID:      <code>{value}</code>"
 msgstr ""
 
-#: notify_bot/handlers/obligations.py
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 msgid "No active policy"
 msgstr ""
 
@@ -550,6 +555,10 @@ msgstr ""
 msgid "Purple"
 msgstr ""
 
+#: notify_bot/scheduler/jobs.py
+msgid "RTA inspection check"
+msgstr ""
+
 #: notify_bot/handlers/eur.py
 msgid "Rate"
 msgstr ""
@@ -560,6 +569,38 @@ msgstr ""
 
 #: notify_bot/labels.py
 msgid "Red"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry GTP"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry MTPL"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry clamp"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry driver"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry fines"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry plate"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry sticker"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry vignette"
 msgstr ""
 
 #: notify_bot/run_bot.py
@@ -774,6 +815,10 @@ msgstr ""
 msgid "talon <code>{talon}</code>"
 msgstr ""
 
+#: notify_bot/scheduler/jobs.py
+msgid "there"
+msgstr ""
+
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "{color} Metallic"
@@ -784,7 +829,12 @@ msgstr ""
 msgid "{date} (Including)"
 msgstr ""
 
-#: notify_bot/handlers/obligations.py
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "{first} or {last}"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "{icon} Status: {status}"
 msgstr ""
@@ -814,6 +864,23 @@ msgstr ""
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "{plate} is now your main vehicle."
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid ""
+"ℹ️ If the inspection is already done, the data updates at the end of that"
+" day and shows here the next day. For the latest status, check the "
+"{rta_link}."
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid ""
+"ℹ️ If you changed to an EGN recently, book your inspection appointment "
+"early or visit any inspection station to check the car is ready for it: "
+"there may be paperwork to sort out before the inspection can be done. "
+"{maps_link} or search {search_terms}."
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -856,6 +923,11 @@ msgid ""
 "⏳ Your access request is pending approval.\n"
 "You'll be notified here once the admin reviews it — then use /enroll to "
 "save your data."
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "☀️ Good morning, {name}!"
 msgstr ""
 
 #: notify_bot/services/mvr.py
@@ -936,6 +1008,10 @@ msgstr ""
 
 #: notify_bot/handlers/obligations.py
 msgid "⚠️ Check failed — please try again later."
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "⚠️ Check failed — tap its 🔁 button below to retry."
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -1043,6 +1119,10 @@ msgstr ""
 msgid "⚠️ Something went wrong. Please try again."
 msgstr ""
 
+#: notify_bot/scheduler/jobs.py
+msgid "⚠️ Talon number missing — save it with /vehicles."
+msgstr ""
+
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Unknown action."
 msgstr ""
@@ -1120,6 +1200,10 @@ msgstr ""
 msgid "✅ No active parking sticker found."
 msgstr ""
 
+#: notify_bot/scheduler/jobs.py
+msgid "✅ No fines."
+msgstr ""
+
 #: notify_bot/services/mvr.py
 msgid "✅ No obligations found"
 msgstr ""
@@ -1145,6 +1229,11 @@ msgstr ""
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "✅ Valid until: <b>{date}</b>"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "✅ Valid until: {date}"
 msgstr ""
 
 #: notify_bot/handlers/obligations.py
@@ -1235,11 +1324,11 @@ msgstr ""
 msgid "❌ Invalid user ID."
 msgstr ""
 
-#: notify_bot/handlers/obligations.py
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 msgid "❌ No active vignette found."
 msgstr ""
 
-#: notify_bot/handlers/obligations.py
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 msgid "❌ No valid inspection found."
 msgstr ""
 
@@ -1256,7 +1345,7 @@ msgstr ""
 msgid "❌ User <code>{user_id}</code> denied."
 msgstr ""
 
-#: notify_bot/handlers/obligations.py
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 msgid "❌ Vehicle <b>IS wheel-clamped!</b>"
 msgstr ""
 
@@ -1294,6 +1383,13 @@ msgid ""
 "Contact the bot owner if you think this is a mistake."
 msgstr ""
 
+#: notify_bot/scheduler/jobs.py
+#, fuzzy, python-brace-format
+msgid "❌ {n} fine — Total: {total}"
+msgid_plural "❌ {n} fines — Total: {total}"
+msgstr[0] ""
+msgstr[1] ""
+
 #: notify_bot/handlers/common.py
 msgid "❓ Unknown command. Use /help to see all available commands."
 msgstr ""
@@ -1314,6 +1410,10 @@ msgstr ""
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🅿️ <b>Parking sticker for {plate}</b>"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "🅿️ <b>Parking sticker:</b>"
 msgstr ""
 
 #: notify_bot/handlers/language.py
@@ -1383,7 +1483,7 @@ msgstr ""
 msgid "💰 Amount: {amount}"
 msgstr ""
 
-#: notify_bot/handlers/obligations.py
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "💰 Price: {price}"
 msgstr ""
@@ -1409,6 +1509,11 @@ msgstr[1] ""
 msgid "💸 With 30% discount: {amount}"
 msgstr ""
 
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "💸 With discount: {amount}"
+msgstr ""
+
 #: notify_bot/services/bgtoll.py
 #, python-brace-format
 msgid "📅 Ends: {date}"
@@ -1422,6 +1527,11 @@ msgstr ""
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "📅 Valid from: {start} to {end}"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "📅 Valid until: {date}"
 msgstr ""
 
 #: notify_bot/services/bgtoll.py
@@ -1451,17 +1561,17 @@ msgstr ""
 msgid "📋 Brief"
 msgstr ""
 
-#: notify_bot/handlers/obligations.py
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "📋 Type: {type}"
 msgstr ""
 
-#: notify_bot/handlers/obligations.py
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "📍 Location: {location}"
 msgstr ""
 
-#: notify_bot/handlers/obligations.py
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "📍 Zone: {zone}"
 msgstr ""
@@ -1540,6 +1650,10 @@ msgstr ""
 msgid "🔒 <b>Wheel clamp for {plate}</b>"
 msgstr ""
 
+#: notify_bot/scheduler/jobs.py
+msgid "🔒 <b>Wheel clamp:</b>"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "🔒 Clamp"
 msgstr ""
@@ -1567,12 +1681,21 @@ msgstr ""
 msgid "🔔 Alerts"
 msgstr ""
 
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "🔕 Hidden: {checks}. Change with /alerts"
+msgstr ""
+
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔧 <b>Technical Inspection for {plate}</b>"
 msgstr ""
 
-#: notify_bot/handlers/obligations.py
+#: notify_bot/scheduler/jobs.py
+msgid "🔧 <b>Technical Inspection:</b>"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "🕐 Clamped at: {time}"
 msgstr ""
@@ -1604,13 +1727,26 @@ msgid ""
 "Use /enroll to save new data at any time."
 msgstr ""
 
+#: notify_bot/scheduler/jobs.py
+msgid "🚔 <b>Traffic Fines:</b>"
+msgstr ""
+
 #: notify_bot/handlers/obligations.py
 msgid "🚔 <b>Traffic Fines</b>"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "🚗 <b>By vehicle plate (MVR):</b>"
 msgstr ""
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🚗 <b>Obligations by vehicle plate {plate}</b>"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "🚗 <b>Plate: {plate}</b>"
 msgstr ""
 
 #: notify_bot/handlers/obligations.py
@@ -1712,6 +1848,10 @@ msgstr ""
 msgid "🛡️ <b>Civil Liability (MTPL) for {plate}</b>"
 msgstr ""
 
+#: notify_bot/scheduler/jobs.py
+msgid "🛡️ <b>Civil Liability / MTPL:</b>"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "🛣 Vignette"
 msgstr ""
@@ -1719,6 +1859,10 @@ msgstr ""
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🛣️ <b>Vignette for {plate}</b>"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "🛣️ <b>Vignette:</b>"
 msgstr ""
 
 #: notify_bot/handlers/menu.py
@@ -1731,6 +1875,10 @@ msgstr ""
 
 #: notify_bot/handlers/eur.py
 msgid "🪙 Rates + crypto"
+msgstr ""
+
+#: notify_bot/scheduler/jobs.py
+msgid "🪪 <b>By driving licence:</b>"
 msgstr ""
 
 #: notify_bot/handlers/obligations.py

@@ -533,7 +533,7 @@ async def test_fines_present_with_discount():
     with _patched(fines=AsyncMock(return_value=fines)):
         message = await _report_text(_FULL_USER)
     assert "🚔 <b>Traffic Fines:</b>" in message
-    assert "❌ 2 fine(s) — Total: 100.00 €" in message
+    assert "❌ 2 fines — Total: 100.00 €" in message
     assert "💸 With discount: 70.00 €" in message
 
 

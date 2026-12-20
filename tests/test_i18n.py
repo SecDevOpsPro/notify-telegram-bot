@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import ast
+import re
 from pathlib import Path
 
 import pytest
+from babel.messages.pofile import read_po
 
 _PACKAGE = Path(__file__).resolve().parent.parent / "notify_bot"
 
@@ -58,3 +60,43 @@ def test_gettext_is_called_with_a_literal(path: Path) -> None:
         )
     ]
     assert bad == [], f"_() needs one string literal on line(s) {bad}"
+
+
+# ── Catalogs ───────────────────────────────────────────────────────────────────
+
+_LOCALE = _PACKAGE / "locale"
+_PLACEHOLDER = re.compile(r"\{(\w*)\}")
+
+
+def _catalogs() -> list[Path]:
+    return sorted(_LOCALE.glob("*/LC_MESSAGES/notify_bot.po"))
+
+
+def test_every_language_has_a_catalog() -> None:
+    from notify_bot.i18n import LANGUAGES
+
+    have = {path.parent.parent.name for path in _catalogs()}
+    assert have == set(LANGUAGES) - {"en"}
+
+
+@pytest.mark.parametrize("path", _catalogs(), ids=lambda p: p.parent.parent.name)
+def test_translations_keep_the_placeholders(path: Path) -> None:
+    """An unknown {placeholder} makes .format() raise; a dropped one loses data.
+
+    Plural forms may drop one ("one offer" for ``{n} offer``), but never add one.
+    """
+    with path.open("rb") as f:
+        catalog = read_po(f)
+    bad = []
+    for message in catalog:
+        if not message.id or not message.string:
+            continue  # the header, or not translated yet (falls back to English)
+        plural = isinstance(message.id, tuple)
+        ids = message.id if plural else (message.id,)
+        strings = message.string if isinstance(message.string, tuple) else (message.string,)
+        expected = set(_PLACEHOLDER.findall(ids[-1]))
+        for string in strings:
+            found = set(_PLACEHOLDER.findall(string))
+            if string and (found - expected if plural else found != expected):
+                bad.append(ids[0])
+    assert bad == []

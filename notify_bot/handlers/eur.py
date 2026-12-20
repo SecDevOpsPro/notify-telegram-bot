@@ -10,10 +10,12 @@ from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
+from babel.dates import format_date
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import ContextTypes
 
 from notify_bot.errors import format_error
+from notify_bot.i18n import _, current_language, ngettext
 from notify_bot.services.cambiocuba import (
     MAX_CACHE_AGE,
     BankRate,
@@ -32,7 +34,7 @@ logger = logging.getLogger(__name__)
 class _Currency:
     label: str  # shown to users
     code: str  # CambioCuba currency code
-    unit: str = "CUP"  # what one quoted rate buys, after the number
+    unit: str = "CUP"  # what one quoted rate buys, after the number; see _unit_text()
 
 
 #: Shown by plain /change, in display order. CLA is USD on a Clásica card.
@@ -51,11 +53,31 @@ _CRYPTO: tuple[_Currency, ...] = (
     _Currency("TRX", "TRX", "CUP per TRX"),
 )
 _DETAILED_ARG = "detailed"
-#: "cmd:<name>:<arg>" is dispatched by menu.menu_callback as ``/change detailed``.
-_DETAILED_KEYBOARD = InlineKeyboardMarkup(
-    [[InlineKeyboardButton("🪙 Rates + crypto", callback_data=f"cmd:change:{_DETAILED_ARG}")]]
-)
-_USAGE = "Usage:\n/change — exchange rates\n/change detailed — exchange rates and crypto"
+
+
+def _detailed_keyboard() -> InlineKeyboardMarkup:
+    """ "cmd:<name>:<arg>" is dispatched by menu.menu_callback as ``/change detailed``."""
+    return InlineKeyboardMarkup(
+        [
+            [
+                InlineKeyboardButton(
+                    _("🪙 Rates + crypto"), callback_data=f"cmd:change:{_DETAILED_ARG}"
+                )
+            ]
+        ]
+    )
+
+
+def _unit_text(unit: str) -> str:
+    """A ``_Currency.unit`` in the current language."""
+    units = {
+        "CUP per USDT": _("CUP per USDT"),
+        "CUP per USD paid in BTC": _("CUP per USD paid in BTC"),
+        "CUP per TRX": _("CUP per TRX"),
+    }
+    return units.get(unit, unit)
+
+
 #: Currencies with buy/sell detail, offer pressure, CADECA rates and a chart line.
 _MAIN = ("USD", "EUR")
 _CHART_COLORS = {"USD": "#2e7d32", "EUR": "#1565c0"}
@@ -148,24 +170,24 @@ def _change(pct: float | None) -> str:
     if pct is None:
         return "—"
     if round(pct, 1) == 0:
-        return "no change"
+        return _("no change")
     return f"{'▲' if pct > 0 else '▼'} {abs(pct):.1f}%"
 
 
 def _short_date(day: date) -> str:
-    return f"{day.day} {day:%b}"
+    return format_date(day, "d MMM", locale=current_language())
 
 
 def _offers(count: int) -> str:
-    return f"{count} offer" if count == 1 else f"{count} offers"
+    return ngettext("{n} offer", "{n} offers", count).format(n=count)
 
 
 def _pressure_note(s: _Summary) -> str | None:
     """A line when one side of the market clearly outnumbers the other."""
     if s.buy_offers > s.sell_offers * _PRESSURE_RATIO:
-        return "📈 More buyers than sellers"
+        return _("📈 More buyers than sellers")
     if s.sell_offers > s.buy_offers * _PRESSURE_RATIO:
-        return "📉 More sellers than buyers"
+        return _("📉 More sellers than buyers")
     return None
 
 
@@ -183,19 +205,21 @@ def _currency_block(s: _Summary) -> list[str]:
     what you pay buying it.
     """
     fields = [
-        ("Rate", f"<code>{_num(s.rate)}</code> {s.unit}"),
-        ("1 day", _change(s.change_1d)),
-        ("30 days", _change(s.change_30d)),
+        (_("Rate"), f"<code>{_num(s.rate)}</code> {s.unit}"),
+        (_("1 day"), _change(s.change_1d)),
+        (_("30 days"), _change(s.change_30d)),
     ]
-    title = f"<b>{s.label}</b>" + (f" (cached {s.cached_age})" if s.cached_age else "")
+    title = f"<b>{s.label}</b>"
+    if s.cached_age:
+        title += " " + _("(cached {age})").format(age=s.cached_age)
     if s.label not in _MAIN:
-        fields.append(("Offers", str(s.offers)))
+        fields.append((_("Offers"), str(s.offers)))
         return [title, *_fields(fields)]
 
     if s.buy is not None:
-        fields.append(("Buyers pay", f"{_num(s.buy)} ({_offers(s.buy_offers)})"))
+        fields.append((_("Buyers pay"), f"{_num(s.buy)} ({_offers(s.buy_offers)})"))
     if s.sell is not None:
-        fields.append(("Sellers ask", f"{_num(s.sell)} ({_offers(s.sell_offers)})"))
+        fields.append((_("Sellers ask"), f"{_num(s.sell)} ({_offers(s.sell_offers)})"))
     lines = [title, *_fields(fields)]
     if note := _pressure_note(s):
         lines.append(note)
@@ -207,11 +231,12 @@ def _smoothed_block(smoothed: list[_Summary]) -> list[str]:
         (
             s.label,
             f"~<code>{_num(s.rate)}</code> {s.unit} · {_offers(s.offers)}"
-            + (" (cached)" if s.cached_age else ""),
+            + (" " + _("(cached)") if s.cached_age else ""),
         )
         for s in smoothed
     ]
-    return [f"<b>Few offers today</b> ({_EMA_DAYS}-day average)", *_fields(fields)]
+    title = _("<b>Few offers today</b> ({days}-day average)").format(days=_EMA_DAYS)
+    return [title, *_fields(fields)]
 
 
 def _cadeca_block(bank_rates: dict[str, list[BankRate]]) -> list[str]:
@@ -221,7 +246,12 @@ def _cadeca_block(bank_rates: dict[str, list[BankRate]]) -> list[str]:
         cadeca = next((r for r in rates if r.institution.upper() == "CADECA"), None)
         if cadeca is None:
             continue
-        fields.append((label, f"buys {_num(cadeca.buy)} · sells {_num(cadeca.sell)}"))
+        fields.append(
+            (
+                label,
+                _("buys {buy} · sells {sell}").format(buy=_num(cadeca.buy), sell=_num(cadeca.sell)),
+            )
+        )
         latest = max(latest, cadeca.effective) if latest else cadeca.effective
     if latest is None:
         return []
@@ -250,15 +280,15 @@ def render(
     (from :func:`_fetch_warning`) goes right under the title.
     """
     day = max(s.day for s in [*fiat, *(crypto or [])])
-    blocks = [[f"💱 <b>Informal market · {_short_date(day)}</b>"]]
+    blocks = [[_("💱 <b>Informal market · {date}</b>").format(date=_short_date(day))]]
     if warning:
         blocks.append([warning])
     blocks += _section(fiat)
     if cadeca := _cadeca_block(bank_rates):
         blocks.append(cadeca)
     if crypto:
-        blocks += [["🪙 <b>Crypto</b>"], *_section(crypto)]
-    blocks.append(["<i>Source: cambiocuba.money</i>"])
+        blocks += [[_("🪙 <b>Crypto</b>")], *_section(crypto)]
+    blocks.append([_("<i>Source: cambiocuba.money</i>")])
     return "\n\n".join("\n".join(block) for block in blocks)
 
 
@@ -287,7 +317,7 @@ def chart_config(series: dict[str, list[DayStats]]) -> dict[str, Any]:
         "options": {
             "title": {
                 "display": True,
-                "text": f"CUP per unit · daily median, last {_CHART_DAYS} days",
+                "text": _("CUP per unit · daily median, last {days} days").format(days=_CHART_DAYS),
             },
             "scales": {
                 "xAxes": [{"ticks": {"maxTicksLimit": 7, "maxRotation": 0}}],
@@ -305,7 +335,9 @@ def _visible_length(text: str) -> int:
 def _ago(delta: timedelta) -> str:
     """``25 min ago`` / ``3 h ago`` — relative, so it reads right in any timezone."""
     minutes = max(1, int(delta.total_seconds() // 60))
-    return f"{minutes} min ago" if minutes < 60 else f"{minutes // 60} h ago"
+    if minutes < 60:
+        return _("{n} min ago").format(n=minutes)
+    return _("{n} h ago").format(n=minutes // 60)
 
 
 @dataclass(slots=True)
@@ -340,45 +372,56 @@ def _fetch_warning(outcome: _FetchOutcome, *, chart_failed: bool = False) -> str
     and whether the chart is missing. Plain text.
     """
     if not (outcome.failed_requests or outcome.cadeca_failed or outcome.no_data):
-        return "⚠️ Chart not available." if chart_failed else None
+        return _("⚠️ Chart not available.") if chart_failed else None
     if outcome.everything_failed:
-        header = "⚠️ Couldn't reach CambioCuba."
+        header = _("⚠️ Couldn't reach CambioCuba.")
     elif outcome.failed_requests or outcome.cadeca_failed:
-        header = "⚠️ Some CambioCuba requests failed."
+        header = _("⚠️ Some CambioCuba requests failed.")
     else:
-        header = "⚠️ CambioCuba returned no data for some currencies."
+        header = _("⚠️ CambioCuba returned no data for some currencies.")
     lines = [header]
     by_age: dict[str, list[str]] = {}
     for label, age in outcome.cached_ages.items():
         by_age.setdefault(age, []).append(label)
-    lines += [f"Cached data from {age}: {', '.join(labels)}" for age, labels in by_age.items()]
+    lines += [
+        _("Cached data from {age}: {currencies}").format(age=age, currencies=", ".join(labels))
+        for age, labels in by_age.items()
+    ]
     if outcome.too_old:
         max_hours = int(MAX_CACHE_AGE.total_seconds() // 3600)
         lines.append(
-            f"Not shown (cached data over {max_hours} h old): {', '.join(outcome.too_old)}"
+            _("Not shown (cached data over {hours} h old): {currencies}").format(
+                hours=max_hours, currencies=", ".join(outcome.too_old)
+            )
         )
     if outcome.no_cache:
-        lines.append(f"Not loaded: {', '.join(outcome.no_cache)} (no cached data)")
+        lines.append(
+            _("Not loaded: {currencies} (no cached data)").format(
+                currencies=", ".join(outcome.no_cache)
+            )
+        )
     if outcome.no_data:
-        lines.append(f"No data returned: {', '.join(outcome.no_data)}")
+        lines.append(
+            _("No data returned: {currencies}").format(currencies=", ".join(outcome.no_data))
+        )
     if outcome.cadeca_failed:
-        lines.append("Not loaded: CADECA (not cached)")
+        lines.append(_("Not loaded: CADECA (not cached)"))
     if chart_failed:
-        lines.append("Chart not available.")
+        lines.append(_("Chart not available."))
     return "\n".join(lines)
 
 
 def _nothing_to_show(currencies: tuple[_Currency, ...], outcome: _FetchOutcome) -> str:
     """The error when no currency could be shown, fresh or cached."""
     if not outcome.errors:
-        return "⚠️ No exchange rate data available right now."
+        return _("⚠️ No exchange rate data available right now.")
     if fetched := [at for c in currencies if (at := last_fetched(c.code)) is not None]:
         age = _ago(datetime.now(UTC) - max(fetched))
-        return (
+        return _(
             "⚠️ Couldn't reach CambioCuba, and the cached data is too old to show "
-            f"(last updated {age}). Please try again later."
-        )
-    return "⚠️ Couldn't reach CambioCuba and there is no cached data. Please try again later."
+            "(last updated {age}). Please try again later."
+        ).format(age=age)
+    return _("⚠️ Couldn't reach CambioCuba and there is no cached data. Please try again later.")
 
 
 async def _fetch(
@@ -434,7 +477,9 @@ async def eur_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     args = [arg.lower() for arg in context.args or []]
     detailed = args == [_DETAILED_ARG]
     if args and not detailed:
-        await message.reply_text(_USAGE)
+        await message.reply_text(
+            _("Usage:\n/change — exchange rates\n/change detailed — exchange rates and crypto")
+        )
         return
 
     currencies = _FIAT + (_CRYPTO if detailed else ())
@@ -474,7 +519,10 @@ async def eur_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     def summaries(group: tuple[_Currency, ...]) -> list[_Summary]:
         return [
             summarize(
-                c.label, series[c.label], unit=c.unit, cached_age=outcome.cached_ages.get(c.label)
+                c.label,
+                series[c.label],
+                unit=_unit_text(c.unit),
+                cached_age=outcome.cached_ages.get(c.label),
             )
             for c in group
             if c.label in series
@@ -484,7 +532,7 @@ async def eur_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     text = render(summaries(_FIAT), bank_rates, crypto, warning=warning)
 
     # Plain /change offers the detailed view as a button on the rates message itself.
-    markup = None if detailed else _DETAILED_KEYBOARD
+    markup = None if detailed else _detailed_keyboard()
     if png is None:
         await message.reply_html(text, reply_markup=markup)
     elif _visible_length(text) <= _CAPTION_LIMIT:

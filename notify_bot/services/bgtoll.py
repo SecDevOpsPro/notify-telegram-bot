@@ -14,14 +14,16 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 from datetime import datetime
+from enum import StrEnum
 from typing import Any
 
 import httpx
 
 from notify_bot.dates import format_date, parse_datetime
 from notify_bot.errors import ServiceError
+from notify_bot.i18n import _
 from notify_bot.metrics import track_service
-from notify_bot.translation import translate_emission_class
+from notify_bot.services.parsing import codes_of, parse_code, parse_emission_classes
 
 logger = logging.getLogger(__name__)
 
@@ -83,6 +85,18 @@ def _coerce_bool(value: object) -> bool | None:
     return bool(value)
 
 
+# ── Codes ─────────────────────────────────────────────────────────────────────
+
+
+class VignetteType(StrEnum):
+    """The vignette API's ``vignetteType`` codes."""
+
+    ANNUAL = "Annual"
+
+
+_VIGNETTE_TYPES = codes_of(VignetteType)
+
+
 # ── Data class ────────────────────────────────────────────────────────────────
 
 
@@ -103,8 +117,8 @@ class VignetteInfo:
     vignette_series: str | None = None
     validity_date_from: str | None = None
     validity_date_to: str | None = None
-    vignette_type: str | None = None
-    emission_class: str | None = None
+    vignette_type: VignetteType | str | None = None  # a str is a value the bot doesn't know yet
+    emission_classes: tuple[int | str, ...] | None = None  # Euro numbers; unknown ones raw
     vehicle_type: str | None = None
     status: str | None = None
     status_boolean: bool | None = None
@@ -141,7 +155,7 @@ def _format_validity_date(value: str) -> str:
     if clock == (0, 0, 0):
         return format_date(parsed)
     if clock == (23, 59, 59):
-        return f"{format_date(parsed)} (Including)"
+        return _("{date} (Including)").format(date=format_date(parsed))
     return value
 
 
@@ -159,15 +173,16 @@ def format_validity_period(valid_from: str | None, valid_to: str | None) -> list
 
     start_dt = parse_datetime(valid_from)
     if start_dt is not None and start_dt <= datetime.now():
-        lines = [f"📅 Started: {format_date(start_dt)}"]
+        lines = [_("📅 Started: {date}").format(date=format_date(start_dt))]
         if valid_to:
-            lines.append(f"📅 Ends: {_format_validity_date(valid_to)}")
+            lines.append(_("📅 Ends: {date}").format(date=_format_validity_date(valid_to)))
         return lines
 
-    line = f"📅 Validity starting: {_format_validity_date(valid_from)}"
+    start = _format_validity_date(valid_from)
     if valid_to:
-        line += f" until {_format_validity_date(valid_to)}"
-    return [line]
+        end = _format_validity_date(valid_to)
+        return [_("📅 Validity starting: {start} until {end}").format(start=start, end=end)]
+    return [_("📅 Validity starting: {start}").format(start=start)]
 
 
 def _parse(plate: str, country: str, data: dict[str, Any]) -> VignetteInfo:
@@ -214,8 +229,8 @@ def _parse(plate: str, country: str, data: dict[str, Any]) -> VignetteInfo:
         validity_date_to=_get(
             "validityDateToFormated", "validityDateTo", "validTo", "to", "endDate", "dateTo"
         ),
-        vignette_type=_get("vignetteType", "type", "category"),
-        emission_class=translate_emission_class(
+        vignette_type=parse_code(_get("vignetteType", "type", "category"), _VIGNETTE_TYPES),
+        emission_classes=parse_emission_classes(
             _get("emissionsClass", "emissionClass", "emission", "euroClass")
         ),
         vehicle_type=_get("vehicleType", "vehicleTypeCode", "vehicle", "vehicleCategory"),

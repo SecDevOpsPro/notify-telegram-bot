@@ -6,6 +6,7 @@ from collections.abc import Iterable, Mapping
 
 from telegram import CopyTextButton, InlineKeyboardButton, InlineKeyboardMarkup
 
+from notify_bot.i18n import _
 from notify_bot.services.mvr import Obligation, PaymentDetails
 
 # Bot API limit: CopyTextButton.text is 1-256 characters.
@@ -33,9 +34,9 @@ def build_copy_keyboard(details: PaymentDetails | None) -> InlineKeyboardMarkup 
     candidates = [
         _copy_button("IBAN", details.iban),
         _copy_button("BIC", details.bic),
-        _copy_button(f"Amount {amount}", amount),
-        _copy_button(f"Discounted {discount}", discount),
-        _copy_button("Reason", details.reason),
+        _copy_button(_("Amount {amount}").format(amount=amount), amount),
+        _copy_button(_("Discounted {amount}").format(amount=discount), discount),
+        _copy_button(_("Reason"), details.reason),
     ]
     buttons = [button for button in candidates if button]
     rows = [buttons[i : i + _BUTTONS_PER_ROW] for i in range(0, len(buttons), _BUTTONS_PER_ROW)]
@@ -54,11 +55,13 @@ def build_fines_keyboard(
     """
     buttons = []
     if any(unit.has_obligations for unit in licence):
-        buttons.append(InlineKeyboardButton("🚗 Driver fines", callback_data="cmd:driver"))
+        buttons.append(InlineKeyboardButton(_("🚗 Driver fines"), callback_data="cmd:driver"))
     for plate, units in plates.items():
         if any(unit.has_obligations for unit in units):
             buttons.append(
-                InlineKeyboardButton(f"🚙 {plate} fines", callback_data=f"cmd:plate:{plate}")
+                InlineKeyboardButton(
+                    _("🚙 {plate} fines").format(plate=plate), callback_data=f"cmd:plate:{plate}"
+                )
             )
     rows = [buttons[i : i + _BUTTONS_PER_ROW] for i in range(0, len(buttons), _BUTTONS_PER_ROW)]
     return InlineKeyboardMarkup(rows) if rows else None

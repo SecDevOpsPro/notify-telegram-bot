@@ -88,6 +88,35 @@ async def test_list_users_by_status(tmp_db):
     assert len(denied) == 1 and denied[0]["user_id"] == 3
 
 
+@pytest.mark.asyncio
+async def test_upsert_user_stores_language_only_for_a_new_user(tmp_db):
+    await db.init_db()
+    await db.upsert_user(1, "u1", "U1", "es")
+    await db.upsert_user(1, "u1", "U1", "bg")
+
+    assert await db.get_user_language(1) == "es"
+
+
+@pytest.mark.asyncio
+async def test_set_user_language_overwrites_and_stamps_updated_at(tmp_db):
+    await db.init_db()
+    await db.upsert_user(1, "u1", "U1", "es")
+    created = await db.get_user(1)
+
+    await db.set_user_language(1, "bg", username="u1", first_name="U1")
+
+    user = await db.get_user(1)
+    assert user["language"] == "bg"
+    assert user["status"] == "pending"
+    assert user["updated_at"] > created["updated_at"]
+
+
+@pytest.mark.asyncio
+async def test_get_user_language_is_none_for_unknown_users(tmp_db):
+    await db.init_db()
+    assert await db.get_user_language(404) is None
+
+
 # ── Profiles ──────────────────────────────────────────────────────────────────
 
 
@@ -441,6 +470,15 @@ async def test_report_target_carries_opt_outs(tmp_db):
     assert target["disabled_checks"] == {"CB1234AB": {"clamp"}}
     everyone = await db.get_all_approved_with_profiles()
     assert everyone[0]["disabled_checks"] == {"CB1234AB": {"clamp"}}
+
+
+@pytest.mark.asyncio
+async def test_report_target_carries_language(tmp_db):
+    await _approved_with_vehicle()
+    assert (await db.get_report_target(1))["language"] is None
+
+    await db.set_user_language(1, "es", username=None, first_name=None)
+    assert (await db.get_report_target(1))["language"] == "es"
 
 
 @pytest.mark.asyncio

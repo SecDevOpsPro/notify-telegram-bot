@@ -13,6 +13,7 @@ from notify_bot.services.boleron import (
     check_mtpl,
     check_vehicle_data,
 )
+from notify_bot.services.parsing import BaseColor, Color, EngineType, Shade
 
 # ── _clean_date ────────────────────────────────────────────────────────────────
 
@@ -59,8 +60,8 @@ async def test_check_vehicle_data_translates_engine_and_color() -> None:
     with patch("notify_bot.services.boleron._get", AsyncMock(return_value=payload)):
         vehicle = await check_vehicle_data(car_no="CB1234AB", talon_no="123456789")
 
-    assert vehicle.engine == "Diesel"
-    assert vehicle.color == "Dark Gray"
+    assert vehicle.engine is EngineType.DIESEL
+    assert vehicle.color == Color(base=BaseColor.GRAY, shade=Shade.DARK)
 
 
 async def test_check_vehicle_data_keeps_unknown_color_untranslated() -> None:

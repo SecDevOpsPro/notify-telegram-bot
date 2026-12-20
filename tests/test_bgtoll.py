@@ -94,14 +94,14 @@ def test_parse_nested_vignette_key():
     assert result.vignette_type == "Annual"
     assert result.validity_date_from == "2025-01-01"
     assert result.validity_date_to == "2025-12-31"
-    assert result.emission_class == "Euro 5"
+    assert result.emission_classes == (5,)
     assert result.vehicle_type == "Car"
     assert result.vignette_series == "B12345"
 
 
-def test_parse_translates_bulgarian_emission_class():
+def test_parse_reads_bulgarian_emission_classes():
     data = {"vignette": {"emissionsClass": "Клас на емисиите Евро 0, Евро 1, Евро 2"}}
-    assert _parse("XH2856", "BG", data).emission_class == "Euro 0, Euro 1, Euro 2"
+    assert _parse("XH2856", "BG", data).emission_classes == (0, 1, 2)
 
 
 def test_parse_keeps_raw_validity_dates_with_time():

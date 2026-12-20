@@ -20,6 +20,9 @@ RUN apt-get update && \
 # Copy project files
 COPY . .
 
+# Compile the translation catalogs (git-ignored) so the wheel ships them
+RUN uvx --from "babel>=2.18" pybabel compile -d notify_bot/locale -D notify_bot
+
 RUN uv pip install --system --no-cache .
 
 # ── Production stage ──────────────────────────────────────────────────────────

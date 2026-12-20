@@ -1,0 +1,2060 @@
+# Spanish translations for notify_bot.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the notify_bot project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: notify_bot VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-20 09:01+0200\n"
+"PO-Revision-Date: 2026-12-19 22:45+0200\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "(cached {age})"
+msgstr "(en caché, {age})"
+
+#: notify_bot/handlers/eur.py
+msgid "(cached)"
+msgstr "(en caché)"
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "(expired {date})"
+msgstr "(venció el {date})"
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "(if paid by {date})"
+msgstr "(si se paga antes del {date})"
+
+#: notify_bot/handlers/eur.py
+msgid "1 day"
+msgstr "1 día"
+
+#: notify_bot/handlers/eur.py
+msgid "30 days"
+msgstr "30 días"
+
+#: notify_bot/handlers/common.py
+msgid ""
+"<b>Admin only:</b>\n"
+"/approve &lt;id&gt;, /deny &lt;id&gt;, /pending, /users, /myip\n"
+"/debug &lt;id&gt;, /undebug &lt;id&gt;\n"
+"/brief [id]"
+msgstr ""
+"<b>Solo administrador:</b>\n"
+"/approve &lt;id&gt;, /deny &lt;id&gt;, /pending, /users, /myip\n"
+"/debug &lt;id&gt;, /undebug &lt;id&gt;\n"
+"/brief [id]"
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "<b>Few offers today</b> ({days}-day average)"
+msgstr "<b>Pocas ofertas hoy</b> (promedio de {days} días)"
+
+#: notify_bot/handlers/common.py
+msgid ""
+"<b>Public commands</b> (no approval needed):\n"
+"/start   — Welcome message\n"
+"/help    — Phase-appropriate command menu\n"
+"/help list-commands — This full command reference\n"
+"/request — Ask the admin for access\n"
+"/language — Choose the bot's language\n"
+"/change  — Cuban exchange rates\n"
+"/change detailed — Exchange rates plus crypto (USDT, BTC, TRX)\n"
+"\n"
+"<b>After approval:</b>\n"
+"/enroll   — Save your personal data (ID, licence, main vehicle)\n"
+"/myinfo   — Show your saved data and vehicles\n"
+"/unenroll — Delete your saved profile data and vehicles\n"
+"/vehicles — List your vehicles, choose the main one, remove one\n"
+"/addvehicle — Add another vehicle (up to a maximum)\n"
+"/alerts   — Choose what your daily report includes\n"
+"/driver   — Check driving licence obligations (MVR)\n"
+"/plate    — Check vehicle obligations (MVR) — also: /plate &lt;plate&gt;\n"
+"/vignette — Check road e-vignette (bgtoll.bg) — also: /vignette "
+"&lt;plate&gt;\n"
+"/sticker  — Check Sofia parking sticker (sofiatraffic.bg) — also: "
+"/sticker &lt;plate&gt;\n"
+"/clamp    — Check wheel-clamp status (sofiatraffic.bg) — also: /clamp "
+"&lt;plate&gt;\n"
+"/gtp      — Check technical inspection (plate + talon) — also: /gtp "
+"&lt;plate&gt; &lt;talon&gt;\n"
+"/mtpl     — Check civil liability insurance — also: /mtpl &lt;plate&gt;\n"
+"/fines    — Check traffic fines (KAT)\n"
+"/vehicle  — Show vehicle registration data (plate + talon required) — "
+"also: /vehicle &lt;plate&gt;\n"
+"\n"
+"Plate commands without a plate use your main vehicle."
+msgstr ""
+"<b>Comandos públicos</b> (sin aprobación):\n"
+"/start   — Mensaje de bienvenida\n"
+"/help    — Menú de comandos según tu etapa\n"
+"/help list-commands — Esta lista completa de comandos\n"
+"/request — Pedir acceso al administrador\n"
+"/language — Elegir el idioma del bot\n"
+"/change  — Tasas de cambio en Cuba\n"
+"/change detailed — Tasas de cambio más cripto (USDT, BTC, TRX)\n"
+"\n"
+"<b>Tras la aprobación:</b>\n"
+"/enroll   — Guardar tus datos personales (EGN, licencia, vehículo "
+"principal)\n"
+"/myinfo   — Ver tus datos y vehículos guardados\n"
+"/unenroll — Borrar tus datos y vehículos guardados\n"
+"/vehicles — Ver tus vehículos, elegir el principal, quitar uno\n"
+"/addvehicle — Añadir otro vehículo (hasta un máximo)\n"
+"/alerts   — Elegir qué incluye tu informe diario\n"
+"/driver   — Obligaciones por licencia de conducir (MVR)\n"
+"/plate    — Obligaciones por matrícula (MVR) — también: /plate "
+"&lt;matrícula&gt;\n"
+"/vignette — Viñeta electrónica (bgtoll.bg) — también: /vignette "
+"&lt;matrícula&gt;\n"
+"/sticker  — Pegatina de parqueo de Sofía (sofiatraffic.bg) — también: "
+"/sticker &lt;matrícula&gt;\n"
+"/clamp    — Comprobar si tiene cepo (sofiatraffic.bg) — también: /clamp "
+"&lt;matrícula&gt;\n"
+"/gtp      — Inspección técnica (matrícula + talón) — también: /gtp "
+"&lt;matrícula&gt; &lt;talón&gt;\n"
+"/mtpl     — Seguro de responsabilidad civil — también: /mtpl "
+"&lt;matrícula&gt;\n"
+"/fines    — Multas de tráfico (KAT)\n"
+"/vehicle  — Datos de registro del vehículo (requiere matrícula + talón) —"
+" también: /vehicle &lt;matrícula&gt;\n"
+"\n"
+"Los comandos de matrícula sin matrícula usan tu vehículo principal."
+
+#: notify_bot/services/mvr.py
+msgid "<b>🏦 Pay by bank transfer:</b>"
+msgstr "<b>🏦 Pago por transferencia bancaria:</b>"
+
+#: notify_bot/handlers/common.py
+msgid "<b>📖 All Commands</b>"
+msgstr "<b>📖 Todos los comandos</b>"
+
+#: notify_bot/handlers/common.py
+msgid "<b>📖 Help</b>"
+msgstr "<b>📖 Ayuda</b>"
+
+#: notify_bot/services/mvr.py
+msgid "<b>🔎 Obligations check</b>"
+msgstr "<b>🔎 Consulta de obligaciones</b>"
+
+#: notify_bot/handlers/eur.py
+msgid "<i>Source: cambiocuba.money</i>"
+msgstr "<i>Fuente: cambiocuba.money</i>"
+
+#: notify_bot/handlers/obligations.py notify_bot/labels.py
+#: notify_bot/scheduler/jobs.py
+msgid "Active"
+msgstr "Activo"
+
+#: notify_bot/run_bot.py
+msgid "Add another vehicle"
+msgstr "Añadir otro vehículo"
+
+#: notify_bot/handlers/vehicles.py
+msgid "Adding a vehicle cancelled."
+msgstr "Se canceló la adición del vehículo."
+
+#: notify_bot/payment_buttons.py
+#, python-brace-format
+msgid "Amount {amount}"
+msgstr "Importe {amount}"
+
+#: notify_bot/labels.py
+msgid "Annual"
+msgstr "Anual"
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Art. {n}"
+msgstr "art. {n}"
+
+#: notify_bot/run_bot.py
+msgid "Ask the admin for access"
+msgstr "Pedir acceso al administrador"
+
+#: notify_bot/services/mvr.py
+msgid "Bank"
+msgstr "Banco"
+
+#: notify_bot/labels.py
+msgid "Beige"
+msgstr "Beige"
+
+#: notify_bot/labels.py
+msgid "Black"
+msgstr "Negro"
+
+#: notify_bot/labels.py
+msgid "Blue"
+msgstr "Azul"
+
+#: notify_bot/labels.py
+msgid "Blue zone"
+msgstr "Zona azul"
+
+#: notify_bot/labels.py
+msgid "Bronze"
+msgstr "Bronce"
+
+#: notify_bot/labels.py
+msgid "Brown"
+msgstr "Marrón"
+
+#: notify_bot/labels.py
+msgid "Burgundy"
+msgstr "Burdeos"
+
+#: notify_bot/handlers/eur.py
+msgid "Buyers pay"
+msgstr "Los compradores pagan"
+
+#: notify_bot/labels.py
+msgid "CNG"
+msgstr "GNC"
+
+#: notify_bot/handlers/eur.py
+msgid "CUP per TRX"
+msgstr "CUP por TRX"
+
+#: notify_bot/handlers/eur.py
+msgid "CUP per USD paid in BTC"
+msgstr "CUP por USD pagado en BTC"
+
+#: notify_bot/handlers/eur.py
+msgid "CUP per USDT"
+msgstr "CUP por USDT"
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "CUP per unit · daily median, last {days} days"
+msgstr "CUP por unidad · mediana diaria, últimos {days} días"
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "Cached data from {age}: {currencies}"
+msgstr "Datos en caché de {age}: {currencies}"
+
+#: notify_bot/labels.py
+msgid "Champagne"
+msgstr "Champán"
+
+#: notify_bot/handlers/eur.py
+msgid "Chart not available."
+msgstr "Gráfico no disponible."
+
+#: notify_bot/run_bot.py
+msgid "Check Sofia parking sticker"
+msgstr "Pegatina de parqueo de Sofía"
+
+#: notify_bot/run_bot.py
+msgid "Check civil liability (MTPL) insurance"
+msgstr "Seguro de responsabilidad civil (MTPL)"
+
+#: notify_bot/run_bot.py
+msgid "Check driving licence obligations (MVR)"
+msgstr "Obligaciones por licencia de conducir (MVR)"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "Check manually: {link}"
+msgstr "Consúltalo manualmente: {link}"
+
+#: notify_bot/run_bot.py
+msgid "Check road e-vignette (bgtoll.bg)"
+msgstr "Viñeta electrónica (bgtoll.bg)"
+
+#: notify_bot/run_bot.py
+msgid "Check technical inspection validity"
+msgstr "Validez de la inspección técnica"
+
+#: notify_bot/run_bot.py
+msgid "Check traffic fines (KAT)"
+msgstr "Multas de tráfico (KAT)"
+
+#: notify_bot/run_bot.py
+msgid "Check vehicle obligations (MVR)"
+msgstr "Obligaciones por matrícula (MVR)"
+
+#: notify_bot/run_bot.py
+msgid "Check wheel-clamp status"
+msgstr "Comprobar si tiene cepo"
+
+#: notify_bot/labels.py
+msgid "Cherry"
+msgstr "Cereza"
+
+#: notify_bot/run_bot.py
+msgid "Choose the bot's language"
+msgstr "Elegir el idioma del bot"
+
+#: notify_bot/handlers/alerts.py
+msgid "Choose what to include in your daily report:"
+msgstr "Elige qué incluir en tu informe diario:"
+
+#: notify_bot/run_bot.py
+msgid "Choose what your daily report includes"
+msgstr "Elegir qué incluye tu informe diario"
+
+#: notify_bot/report_checks.py
+msgid "Clamp"
+msgstr "Cepo"
+
+#: notify_bot/handlers/obligations.py
+msgid "Class"
+msgstr "Clase"
+
+#: notify_bot/handlers/obligations.py
+msgid "Color"
+msgstr "Color"
+
+#: notify_bot/labels.py
+msgid "Cream"
+msgstr "Crema"
+
+#: notify_bot/run_bot.py
+msgid "Cuban exchange rates (add 'detailed' for crypto)"
+msgstr "Tasas de cambio en Cuba (añade 'detailed' para cripto)"
+
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "Current Driving Licence: {value}"
+msgstr "Licencia de conducir actual: {value}"
+
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "Current National ID: {value}"
+msgstr "EGN actual: {value}"
+
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "Current Talon No: {value}"
+msgstr "N.º de talón actual: {value}"
+
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "Current Vehicle Plate: {value}"
+msgstr "Matrícula actual: {value}"
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Dark {color}"
+msgstr "{color} oscuro"
+
+#: notify_bot/run_bot.py
+msgid "Delete your saved profile data"
+msgstr "Borrar tus datos guardados"
+
+#: notify_bot/labels.py
+msgid "Diesel"
+msgstr "Diésel"
+
+#: notify_bot/payment_buttons.py
+#, python-brace-format
+msgid "Discounted {amount}"
+msgstr "Con descuento {amount}"
+
+#: notify_bot/labels.py
+msgid "Document"
+msgstr "Documento"
+
+#: notify_bot/handlers/enroll.py
+msgid "Driving Licence"
+msgstr "Licencia de conducir"
+
+#: notify_bot/labels.py
+msgid "Electric"
+msgstr "Eléctrico"
+
+#: notify_bot/handlers/obligations.py
+msgid "Engine"
+msgstr "Motor"
+
+#: notify_bot/handlers/enroll.py
+msgid "Enrollment cancelled.  Your existing data is unchanged."
+msgstr "Registro cancelado.  Tus datos existentes no han cambiado."
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Euro {n}"
+msgstr "Euro {n}"
+
+#: notify_bot/scheduler/jobs.py
+msgid "Find stations on Google Maps"
+msgstr "Busca estaciones en Google Maps"
+
+#: notify_bot/handlers/obligations.py
+msgid "Fine"
+msgstr "Multa"
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "Fine {n} of {total}"
+msgstr "Multa {n} de {total}"
+
+#: notify_bot/report_checks.py
+msgid "Fines"
+msgstr "Multas"
+
+#: notify_bot/handlers/obligations.py
+msgid "First reg"
+msgstr "Primera matr."
+
+#: notify_bot/labels.py
+msgid "Gas/LPG"
+msgstr "Gas/GLP"
+
+#: notify_bot/labels.py
+msgid "Gold"
+msgstr "Dorado"
+
+#: notify_bot/run_bot.py
+msgid "Grant a user verbose error detail (admin only)"
+msgstr "Dar a un usuario detalle completo de errores (solo admin)"
+
+#: notify_bot/labels.py
+msgid "Graphite"
+msgstr "Grafito"
+
+#: notify_bot/labels.py
+msgid "Gray"
+msgstr "Gris"
+
+#: notify_bot/labels.py
+msgid "Green"
+msgstr "Verde"
+
+#: notify_bot/labels.py
+msgid "Green zone"
+msgstr "Zona verde"
+
+#: notify_bot/labels.py
+msgid "Hybrid"
+msgstr "Híbrido"
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
+msgid "Inactive"
+msgstr "Inactivo"
+
+#: notify_bot/report_checks.py
+msgid "Inspection"
+msgstr "Inspección"
+
+#: notify_bot/labels.py
+msgid "Khaki"
+msgstr "Caqui"
+
+#: notify_bot/labels.py
+msgid "Law for Bulgarian Personal Documents"
+msgstr "Ley de documentos personales búlgaros"
+
+#: notify_bot/report_checks.py
+msgid "Licence"
+msgstr "Licencia"
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Light {color}"
+msgstr "{color} claro"
+
+#: notify_bot/run_bot.py
+msgid "List and manage your vehicles"
+msgstr "Ver y gestionar tus vehículos"
+
+#: notify_bot/report_checks.py
+msgid "MTPL"
+msgstr "RC (MTPL)"
+
+#: notify_bot/report_checks.py
+msgid "MVR plate"
+msgstr "MVR por matrícula"
+
+#: notify_bot/handlers/enroll.py
+msgid "Main vehicle"
+msgstr "Vehículo principal"
+
+#: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "Main vehicle: <code>{plate}</code>"
+msgstr "Vehículo principal: <code>{plate}</code>"
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "Make {plate} main"
+msgstr "Hacer principal {plate}"
+
+#: notify_bot/handlers/common.py
+msgid "Name"
+msgstr "Nombre"
+
+#: notify_bot/handlers/enroll.py
+msgid "National ID"
+msgstr "EGN"
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
+msgid "No active policy"
+msgstr "Sin póliza activa"
+
+#: notify_bot/handlers/admin.py
+msgid "No approved users yet."
+msgstr "Aún no hay usuarios aprobados."
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "No data returned: {currencies}"
+msgstr "Sin datos: {currencies}"
+
+#: notify_bot/handlers/admin.py
+msgid "No pending access requests."
+msgstr "No hay solicitudes de acceso pendientes."
+
+#: notify_bot/handlers/vehicles.py
+msgid "No vehicles saved yet."
+msgstr "Aún no hay vehículos guardados."
+
+#: notify_bot/labels.py
+msgid "No zone reported"
+msgstr "No se indicó zona"
+
+#: notify_bot/handlers/eur.py
+msgid "Not loaded: CADECA (not cached)"
+msgstr "No cargado: CADECA (sin caché)"
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "Not loaded: {currencies} (no cached data)"
+msgstr "No cargado: {currencies} (sin datos en caché)"
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "Not shown (cached data over {hours} h old): {currencies}"
+msgstr "No se muestran (datos en caché de más de {hours} h): {currencies}"
+
+#: notify_bot/handlers/alerts.py
+msgid "Nothing to configure yet — save your data with /enroll first."
+msgstr "Aún no hay nada que configurar — primero guarda tus datos con /enroll."
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Obligation group {n}"
+msgstr "Grupo de obligaciones {n}"
+
+#: notify_bot/handlers/eur.py
+msgid "Offers"
+msgstr "Ofertas"
+
+#: notify_bot/labels.py
+msgid "Orange"
+msgstr "Naranja"
+
+#: notify_bot/handlers/obligations.py
+msgid "Pay online at boleron.bg"
+msgstr "Paga en línea en boleron.bg"
+
+#: notify_bot/labels.py
+msgid "Pearl"
+msgstr "Perla"
+
+#: notify_bot/labels.py
+msgid "Petrol"
+msgstr "Gasolina"
+
+#: notify_bot/labels.py
+msgid "Pink"
+msgstr "Rosa"
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Please enter your <b>Driving Licence number</b> (digits only, or 2 "
+"letters + 7 digits e.g. <code>DA2123456</code>)."
+msgstr ""
+"Introduce el <b>número de tu licencia de conducir</b> (solo dígitos, o 2 "
+"letras + 7 dígitos, p. ej. <code>DA2123456</code>)."
+
+#: notify_bot/handlers/enroll.py
+msgid "Please enter your <b>National ID (EGN)</b> — 10 digits."
+msgstr "Introduce tu <b>número de identidad (EGN)</b> — 10 dígitos."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Please enter your <b>Talon number</b> (small registration card, 6–12 "
+"digits)."
+msgstr ""
+"Introduce el <b>número de talón</b> (tarjeta de circulación pequeña, 6–12"
+" dígitos)."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Please enter your <b>vehicle plate</b> (e.g. <code>CB1234AB</code>). You "
+"can add more vehicles later with /vehicles."
+msgstr ""
+"Introduce la <b>matrícula del vehículo</b> (p. ej. "
+"<code>CB1234AB</code>). Puedes añadir más vehículos luego con /vehicles."
+
+#: notify_bot/labels.py
+msgid "Purple"
+msgstr "Morado"
+
+#: notify_bot/scheduler/jobs.py
+msgid "RTA inspection check"
+msgstr "consulta de inspección de la RTA"
+
+#: notify_bot/handlers/eur.py
+msgid "Rate"
+msgstr "Tasa"
+
+#: notify_bot/payment_buttons.py notify_bot/services/mvr.py
+msgid "Reason"
+msgstr "Concepto"
+
+#: notify_bot/labels.py
+msgid "Red"
+msgstr "Rojo"
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry GTP"
+msgstr "Reintentar GTP"
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry MTPL"
+msgstr "Reintentar RC"
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry clamp"
+msgstr "Reintentar cepo"
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry driver"
+msgstr "Reintentar licencia"
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry fines"
+msgstr "Reintentar multas"
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry plate"
+msgstr "Reintentar matrícula"
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry sticker"
+msgstr "Reintentar pegatina"
+
+#: notify_bot/scheduler/jobs.py
+msgid "Retry vignette"
+msgstr "Reintentar viñeta"
+
+#: notify_bot/run_bot.py
+msgid "Revoke a user's verbose error detail (admin only)"
+msgstr "Quitar a un usuario el detalle de errores (solo admin)"
+
+#: notify_bot/labels.py
+msgid "Road Traffic Act and/or Insurance Code"
+msgstr "Ley de Tráfico y/o Código de Seguros"
+
+#: notify_bot/run_bot.py
+msgid "Run the daily report for a user now (admin only)"
+msgstr "Ejecutar ahora el informe diario de un usuario (solo admin)"
+
+#: notify_bot/run_bot.py
+msgid "Save your personal data"
+msgstr "Guardar tus datos personales"
+
+#: notify_bot/handlers/obligations.py
+msgid "Seats"
+msgstr "Plazas"
+
+#: notify_bot/handlers/eur.py
+msgid "Sellers ask"
+msgstr "Los vendedores piden"
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Send /skip to keep the current value, /back to go to the previous step, "
+"/cancel to quit — or tap the buttons below."
+msgstr ""
+"Envía /skip para conservar el valor actual, /back para volver al paso "
+"anterior, /cancel para salir — o toca los botones de abajo."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Send /skip to keep the current value, /cancel to quit — or tap the "
+"buttons below."
+msgstr ""
+"Envía /skip para conservar el valor actual, /cancel para salir — o toca "
+"los botones de abajo."
+
+#: notify_bot/run_bot.py
+msgid "Show all available commands"
+msgstr "Mostrar todos los comandos"
+
+#: notify_bot/run_bot.py
+msgid "Show bot's public IP (admin only)"
+msgstr "IP pública del bot (solo admin)"
+
+#: notify_bot/run_bot.py
+msgid "Show vehicle registration data"
+msgstr "Datos de registro del vehículo"
+
+#: notify_bot/run_bot.py
+msgid "Show your saved data and vehicles"
+msgstr "Ver tus datos y vehículos guardados"
+
+#: notify_bot/labels.py
+msgid "Silver"
+msgstr "Plateado"
+
+#: notify_bot/report_checks.py
+msgid "Sticker"
+msgstr "Pegatina"
+
+#: notify_bot/handlers/enroll.py
+msgid "Talon No"
+msgstr "N.º de talón"
+
+#: notify_bot/handlers/common.py
+msgid "Tap a button below to run a check."
+msgstr "Toca un botón de abajo para hacer una consulta."
+
+#: notify_bot/handlers/alerts.py
+msgid "That's no longer available."
+msgstr "Eso ya no está disponible."
+
+#: notify_bot/handlers/enroll.py
+msgid "This enrollment session has ended — use /enroll to start again."
+msgstr "Esta sesión de registro terminó — usa /enroll para empezar de nuevo."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"This field has no saved value yet — please enter one, /back to go to the "
+"previous step, /cancel to quit — or tap the buttons below."
+msgstr ""
+"Este campo aún no tiene un valor guardado — introduce uno, /back para "
+"volver al paso anterior, /cancel para salir — o toca los botones de "
+"abajo."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"This field has no saved value yet — please enter one, /cancel to quit — "
+"or tap the buttons below."
+msgstr ""
+"Este campo aún no tiene un valor guardado — introduce uno, /cancel para "
+"salir — o toca los botones de abajo."
+
+#: notify_bot/handlers/common.py
+msgid "This is a private bot — tap below to request access."
+msgstr "Este es un bot privado — toca abajo para pedir acceso."
+
+#: notify_bot/handlers/common.py
+msgid ""
+"This is a private bot.\n"
+"1️⃣ Use /request to ask the admin for access.\n"
+"2️⃣ Once approved, use /enroll to save your data."
+msgstr ""
+"Este es un bot privado.\n"
+"1️⃣ Usa /request para pedir acceso al administrador.\n"
+"2️⃣ Una vez aprobado, usa /enroll para guardar tus datos."
+
+#: notify_bot/handlers/menu.py
+msgid "This menu has expired. Send /help again."
+msgstr "Este menú caducó. Envía /help de nuevo."
+
+#: notify_bot/handlers/vehicles.py
+msgid "This session has ended — use /addvehicle to start again."
+msgstr "Esta sesión terminó — usa /addvehicle para empezar de nuevo."
+
+#: notify_bot/labels.py
+msgid "Ticket"
+msgstr "Boleta"
+
+#: notify_bot/handlers/enroll.py
+msgid "Try again or /skip."
+msgstr "Inténtalo de nuevo o /skip."
+
+#: notify_bot/handlers/enroll.py
+msgid "Try again, or /cancel to quit."
+msgstr "Inténtalo de nuevo, o /cancel para salir."
+
+#: notify_bot/labels.py
+msgid "Turquoise"
+msgstr "Turquesa"
+
+#: notify_bot/labels.py
+msgid "Unknown"
+msgstr "Desconocido"
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "Unknown zone. Please report this value {value} to the admins"
+msgstr ""
+"Zona desconocida. Por favor, informa este valor {value} a los "
+"administradores"
+
+#: notify_bot/handlers/eur.py
+msgid ""
+"Usage:\n"
+"/change — exchange rates\n"
+"/change detailed — exchange rates and crypto"
+msgstr ""
+"Uso:\n"
+"/change — tasas de cambio\n"
+"/change detailed — tasas de cambio y cripto"
+
+#: notify_bot/handlers/admin.py
+msgid "Usage: /approve <user_id>"
+msgstr "Uso: /approve <user_id>"
+
+#: notify_bot/handlers/admin.py
+msgid "Usage: /debug <user_id>"
+msgstr "Uso: /debug <user_id>"
+
+#: notify_bot/handlers/admin.py
+msgid "Usage: /deny <user_id>"
+msgstr "Uso: /deny <user_id>"
+
+#: notify_bot/handlers/admin.py
+msgid "Usage: /undebug <user_id>"
+msgstr "Uso: /undebug <user_id>"
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Use /driver to check driving licence obligations.\n"
+"Use /plate to check vehicle obligations.\n"
+"Use /vehicles to add more vehicles or change the main one."
+msgstr ""
+"Usa /driver para ver obligaciones por licencia de conducir.\n"
+"Usa /plate para ver obligaciones por matrícula.\n"
+"Usa /vehicles para añadir vehículos o cambiar el principal."
+
+#: notify_bot/handlers/common.py
+msgid "User ID"
+msgstr "ID de usuario"
+
+#: notify_bot/handlers/common.py
+msgid "Username"
+msgstr "Usuario"
+
+#: notify_bot/report_checks.py
+msgid "Vignette"
+msgstr "Viñeta"
+
+#: notify_bot/labels.py
+msgid "Violet"
+msgstr "Violeta"
+
+#: notify_bot/run_bot.py
+msgid "Welcome message"
+msgstr "Mensaje de bienvenida"
+
+#: notify_bot/handlers/alerts.py
+msgid "What do you want to configure in your daily report?"
+msgstr "¿Qué quieres configurar en tu informe diario?"
+
+#: notify_bot/labels.py
+msgid "White"
+msgstr "Blanco"
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "With discount: {amount}"
+msgstr "Con descuento: {amount}"
+
+#: notify_bot/handlers/obligations.py
+msgid "Year"
+msgstr "Año"
+
+#: notify_bot/labels.py
+msgid "Yellow"
+msgstr "Amarillo"
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "buys {buy} · sells {sell}"
+msgstr "compra {buy} · vende {sell}"
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "item {n}"
+msgstr "inciso {n}"
+
+#: notify_bot/handlers/eur.py
+msgid "no change"
+msgstr "sin cambio"
+
+#: notify_bot/labels.py
+msgid "of the Road Traffic Act"
+msgstr "de la Ley de Tráfico"
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "para. {n}"
+msgstr "párr. {n}"
+
+#: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "talon <code>{talon}</code>"
+msgstr "talón <code>{talon}</code>"
+
+#: notify_bot/scheduler/jobs.py
+msgid "there"
+msgstr "amigo"
+
+#: notify_bot/labels.py
+#, python-brace-format
+msgid "{color} Metallic"
+msgstr "{color} metalizado"
+
+#: notify_bot/services/bgtoll.py
+#, python-brace-format
+msgid "{date} (Including)"
+msgstr "{date} (inclusivo)"
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "{first} or {last}"
+msgstr "{first} o {last}"
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "{icon} Status: {status}"
+msgstr "{icon} Estado: {status}"
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "{n} h ago"
+msgstr "hace {n} h"
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "{n} min ago"
+msgstr "hace {n} min"
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "{n} offer"
+msgid_plural "{n} offers"
+msgstr[0] "{n} oferta"
+msgstr[1] "{n} ofertas"
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "{plate} is no longer one of your vehicles."
+msgstr "{plate} ya no es uno de tus vehículos."
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "{plate} is now your main vehicle."
+msgstr "{plate} es ahora tu vehículo principal."
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid ""
+"ℹ️ If the inspection is already done, the data updates at the end of that"
+" day and shows here the next day. For the latest status, check the "
+"{rta_link}."
+msgstr ""
+"ℹ️ Si la inspección ya se hizo, los datos se actualizan al final de ese "
+"día y aparecen aquí al día siguiente. Para el estado más reciente, mira "
+"la {rta_link}."
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid ""
+"ℹ️ If you changed to an EGN recently, book your inspection appointment "
+"early or visit any inspection station to check the car is ready for it: "
+"there may be paperwork to sort out before the inspection can be done. "
+"{maps_link} or search {search_terms}."
+msgstr ""
+"ℹ️ Si hace poco pasaste a tener EGN, reserva tu cita de inspección con "
+"antelación o visita cualquier estación para comprobar que el coche está "
+"listo: puede haber trámites pendientes antes de poder hacer la "
+"inspección. {maps_link} o busca {search_terms}."
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "ℹ️ Nothing to report for <code>{user_id}</code> right now."
+msgstr "ℹ️ No hay nada que informar para <code>{user_id}</code> por ahora."
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "ℹ️ User {user_id} wasn't in the debug list."
+msgstr "ℹ️ El usuario {user_id} no estaba en la lista de depuración."
+
+#: notify_bot/handlers/enroll.py
+msgid "ℹ️ You don't have any saved data yet — use /enroll to add it."
+msgstr "ℹ️ Aún no tienes datos guardados — usa /enroll para añadirlos."
+
+#: notify_bot/handlers/enroll.py
+msgid "ℹ️ You don't have any saved profile data to remove."
+msgstr "ℹ️ No tienes datos de perfil guardados que borrar."
+
+#: notify_bot/handlers/vehicles.py
+msgid "↩ Keep it"
+msgstr "↩ Conservarlo"
+
+#: notify_bot/handlers/enroll.py
+msgid "⏭ Skip"
+msgstr "⏭ Omitir"
+
+#: notify_bot/handlers/admin.py
+msgid "⏳ <b>Pending requests</b> (/approve &lt;id&gt; to approve):"
+msgstr "⏳ <b>Solicitudes pendientes</b> (/approve &lt;id&gt; para aprobar):"
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "⏳ Running report for <code>{user_id}</code>…"
+msgstr "⏳ Generando informe para <code>{user_id}</code>…"
+
+#: notify_bot/handlers/common.py
+msgid ""
+"⏳ Your access request is pending approval.\n"
+"You'll be notified here once the admin reviews it — then use /enroll to "
+"save your data."
+msgstr ""
+"⏳ Tu solicitud de acceso está pendiente de aprobación.\n"
+"Recibirás un aviso aquí cuando el administrador la revise — entonces usa "
+"/enroll para guardar tus datos."
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "☀️ Good morning, {name}!"
+msgstr "☀️ ¡Buenos días, {name}!"
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "⚖️ Violation: {breach}"
+msgstr "⚖️ Infracción: {breach}"
+
+#: notify_bot/handlers/menu.py
+msgid "⚙️ Account"
+msgstr "⚙️ Cuenta"
+
+#: notify_bot/handlers/obligations.py
+msgid ""
+"⚠️ <b>Missing data.</b>\n"
+"\n"
+"Use /enroll to save your National ID and Driving Licence first."
+msgstr ""
+"⚠️ <b>Faltan datos.</b>\n"
+"\n"
+"Primero guarda tu EGN y tu licencia de conducir con /enroll."
+
+#: notify_bot/handlers/obligations.py
+msgid ""
+"⚠️ <b>Missing data.</b>\n"
+"\n"
+"Use /enroll to save your National ID and Driving Licence number first."
+msgstr ""
+"⚠️ <b>Faltan datos.</b>\n"
+"\n"
+"Primero guarda tu EGN y el número de tu licencia de conducir con /enroll."
+
+#: notify_bot/handlers/obligations.py
+msgid ""
+"⚠️ <b>Missing data.</b>\n"
+"\n"
+"Use /enroll to save your National ID and Vehicle Plate first."
+msgstr ""
+"⚠️ <b>Faltan datos.</b>\n"
+"\n"
+"Primero guarda tu EGN y la matrícula con /enroll."
+
+#: notify_bot/handlers/obligations.py
+msgid ""
+"⚠️ <b>Missing data.</b>\n"
+"\n"
+"Use /vehicles to save the vehicle with its plate and talon number first."
+msgstr ""
+"⚠️ <b>Faltan datos.</b>\n"
+"\n"
+"Primero guarda el vehículo con su matrícula y número de talón con "
+"/vehicles."
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid ""
+"⚠️ <b>No plate found.</b>\n"
+"\n"
+"Use <code>/{command} CB1234AB</code> or save your plate with /enroll."
+msgstr ""
+"⚠️ <b>No se encontró matrícula.</b>\n"
+"\n"
+"Usa <code>/{command} CB1234AB</code> o guarda tu matrícula con /enroll."
+
+#: notify_bot/handlers/obligations.py
+msgid ""
+"⚠️ <b>Plate and talon number needed.</b>\n"
+"\n"
+"The technical inspection check requires both. Use <code>/gtp CB1234AB "
+"009999999</code> or save them with /vehicles."
+msgstr ""
+"⚠️ <b>Se necesitan matrícula y número de talón.</b>\n"
+"\n"
+"La consulta de inspección técnica requiere ambos. Usa <code>/gtp CB1234AB"
+" 009999999</code> o guárdalos con /vehicles."
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid ""
+"⚠️ <b>Vehicle not found.</b>\n"
+"\n"
+"No data found for plate <code>{plate}</code> / talon <code>{talon}</code>"
+" in the boleron.bg database.\n"
+"\n"
+"This vehicle may not be registered in their system yet."
+msgstr ""
+"⚠️ <b>Vehículo no encontrado.</b>\n"
+"\n"
+"No hay datos para la matrícula <code>{plate}</code> / talón "
+"<code>{talon}</code> en la base de datos de boleron.bg.\n"
+"\n"
+"Puede que este vehículo aún no esté registrado en su sistema."
+
+#: notify_bot/handlers/enroll.py
+msgid "⚠️ <i>not yet saved</i>"
+msgstr "⚠️ <i>aún no guardado</i>"
+
+#: notify_bot/handlers/eur.py
+msgid "⚠️ CambioCuba returned no data for some currencies."
+msgstr "⚠️ CambioCuba no devolvió datos para algunas monedas."
+
+#: notify_bot/handlers/eur.py
+msgid "⚠️ Chart not available."
+msgstr "⚠️ Gráfico no disponible."
+
+#: notify_bot/handlers/obligations.py
+msgid "⚠️ Check failed — please try again later."
+msgstr "⚠️ La consulta falló — inténtalo más tarde."
+
+#: notify_bot/scheduler/jobs.py
+msgid "⚠️ Check failed — tap its 🔁 button below to retry."
+msgstr "⚠️ La consulta falló — toca su botón 🔁 de abajo para reintentar."
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Could not determine public IP."
+msgstr "⚠️ No se pudo determinar la IP pública."
+
+#: notify_bot/handlers/common.py
+msgid "⚠️ Could not reach the admin right now.  Please try again later."
+msgstr "⚠️ No se pudo contactar con el administrador ahora.  Inténtalo más tarde."
+
+#: notify_bot/handlers/language.py
+msgid "⚠️ Could not save your language. Please try again."
+msgstr "⚠️ No se pudo guardar tu idioma. Inténtalo de nuevo."
+
+#: notify_bot/handlers/eur.py
+msgid ""
+"⚠️ Couldn't reach CambioCuba and there is no cached data. Please try "
+"again later."
+msgstr ""
+"⚠️ No se pudo conectar con CambioCuba y no hay datos en caché. Inténtalo "
+"más tarde."
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid ""
+"⚠️ Couldn't reach CambioCuba, and the cached data is too old to show "
+"(last updated {age}). Please try again later."
+msgstr ""
+"⚠️ No se pudo conectar con CambioCuba y los datos en caché son demasiado "
+"antiguos (última actualización {age}). Inténtalo más tarde."
+
+#: notify_bot/handlers/eur.py
+msgid "⚠️ Couldn't reach CambioCuba."
+msgstr "⚠️ No se pudo conectar con CambioCuba."
+
+#: notify_bot/dates.py
+msgid "⚠️ Expires today!"
+msgstr "⚠️ ¡Vence hoy!"
+
+#. Translators: {when} is Babel's relative date, e.g. "in 4 days".
+#: notify_bot/dates.py
+#, python-brace-format
+msgid "⚠️ Expires {when}!"
+msgstr "⚠️ ¡Vence {when}!"
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Malformed callback data."
+msgstr "⚠️ Datos del botón no válidos."
+
+#: notify_bot/handlers/common.py
+msgid ""
+"⚠️ No admin is configured for this bot.  Please contact the owner "
+"directly."
+msgstr ""
+"⚠️ Este bot no tiene administrador configurado.  Contacta directamente "
+"con el dueño."
+
+#: notify_bot/handlers/eur.py
+msgid "⚠️ No exchange rate data available right now."
+msgstr "⚠️ No hay datos de tasas de cambio ahora mismo."
+
+#: notify_bot/handlers/eur.py
+msgid "⚠️ Some CambioCuba requests failed."
+msgstr "⚠️ Algunas consultas a CambioCuba fallaron."
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Something went wrong processing that action."
+msgstr "⚠️ Algo salió mal al procesar esa acción."
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Something went wrong while approving that user."
+msgstr "⚠️ Algo salió mal al aprobar a ese usuario."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"⚠️ Something went wrong while deleting your data. Please try /unenroll "
+"again, or contact the admin if this keeps happening."
+msgstr ""
+"⚠️ Algo salió mal al borrar tus datos. Prueba /unenroll de nuevo, o "
+"contacta con el administrador si sigue pasando."
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Something went wrong while denying that user."
+msgstr "⚠️ Algo salió mal al rechazar a ese usuario."
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Something went wrong while loading that user's data."
+msgstr "⚠️ Algo salió mal al cargar los datos de ese usuario."
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Something went wrong while running that report."
+msgstr "⚠️ Algo salió mal al generar ese informe."
+
+#: notify_bot/handlers/vehicles.py
+msgid "⚠️ Something went wrong while saving the vehicle. Please try again."
+msgstr "⚠️ Algo salió mal al guardar el vehículo. Inténtalo de nuevo."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"⚠️ Something went wrong while saving your data. Please try /enroll again,"
+" or contact the admin if this keeps happening."
+msgstr ""
+"⚠️ Algo salió mal al guardar tus datos. Prueba /enroll de nuevo, o "
+"contacta con el administrador si sigue pasando."
+
+#: notify_bot/handlers/alerts.py
+msgid "⚠️ Something went wrong. Please try /alerts again."
+msgstr "⚠️ Algo salió mal. Prueba /alerts de nuevo."
+
+#: notify_bot/handlers/vehicles.py
+msgid "⚠️ Something went wrong. Please try /vehicles again."
+msgstr "⚠️ Algo salió mal. Prueba /vehicles de nuevo."
+
+#: notify_bot/handlers/common.py
+msgid "⚠️ Something went wrong. Please try again."
+msgstr "⚠️ Algo salió mal. Inténtalo de nuevo."
+
+#: notify_bot/scheduler/jobs.py
+msgid "⚠️ Talon number missing — save it with /vehicles."
+msgstr "⚠️ Falta el número de talón — guárdalo con /vehicles."
+
+#: notify_bot/handlers/admin.py
+msgid "⚠️ Unknown action."
+msgstr "⚠️ Acción desconocida."
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "⚠️ You already have {n} vehicles — remove one with /vehicles first."
+msgstr "⚠️ Ya tienes {n} vehículos — primero quita uno con /vehicles."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"⚠️ Your data was saved, but we couldn't confirm the details. Use /enroll "
+"to review them."
+msgstr ""
+"⚠️ Tus datos se guardaron, pero no pudimos confirmar los detalles. Usa "
+"/enroll para revisarlos."
+
+#: notify_bot/handlers/common.py
+msgid ""
+"⚠️ Your request reached the admin but we couldn't update your status. "
+"Contact the admin if you don't hear back."
+msgstr ""
+"⚠️ Tu solicitud llegó al administrador, pero no pudimos actualizar tu "
+"estado. Contacta con el administrador si no recibes respuesta."
+
+#: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
+msgid "⚠️ no talon"
+msgstr "⚠️ sin talón"
+
+#: notify_bot/handlers/admin.py
+msgid "⛔ Not authorised."
+msgstr "⛔ No autorizado."
+
+#: notify_bot/middlewares.py
+msgid ""
+"⛔ You don't have access to this command.\n"
+"Use /request to ask the admin for access."
+msgstr ""
+"⛔ No tienes acceso a este comando.\n"
+"Usa /request para pedir acceso al administrador."
+
+#: notify_bot/handlers/admin.py
+msgid "✅ <b>Approved users:</b>"
+msgstr "✅ <b>Usuarios aprobados:</b>"
+
+#: notify_bot/handlers/enroll.py
+msgid "✅ <b>Profile saved!</b>"
+msgstr "✅ <b>¡Perfil guardado!</b>"
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "✅ <code>{plate}</code> saved."
+msgstr "✅ <code>{plate}</code> guardado."
+
+#: notify_bot/handlers/common.py
+msgid "✅ Approve"
+msgstr "✅ Aprobar"
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "✅ Approved user <code>{user_id}</code>."
+msgstr "✅ Usuario <code>{user_id}</code> aprobado."
+
+#: notify_bot/handlers/language.py
+#, python-brace-format
+msgid "✅ Language set to {language}."
+msgstr "✅ Idioma cambiado a {language}."
+
+#: notify_bot/handlers/obligations.py
+msgid "✅ No active parking sticker found."
+msgstr "✅ No se encontró una pegatina de parqueo activa."
+
+#: notify_bot/scheduler/jobs.py
+msgid "✅ No fines."
+msgstr "✅ Sin multas."
+
+#: notify_bot/services/mvr.py
+msgid "✅ No obligations found"
+msgstr "✅ No hay obligaciones"
+
+#: notify_bot/handlers/obligations.py
+msgid "✅ No unpaid traffic fines found."
+msgstr "✅ No hay multas de tráfico pendientes."
+
+#: notify_bot/handlers/menu.py
+msgid "✅ Pending"
+msgstr "✅ Pendientes"
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "✅ Report sent to <code>{user_id}</code>."
+msgstr "✅ Informe enviado a <code>{user_id}</code>."
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "✅ User <code>{user_id}</code> approved."
+msgstr "✅ Usuario <code>{user_id}</code> aprobado."
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "✅ Valid until: <b>{date}</b>"
+msgstr "✅ Válida hasta: <b>{date}</b>"
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "✅ Valid until: {date}"
+msgstr "✅ Válida hasta: {date}"
+
+#: notify_bot/handlers/obligations.py
+msgid "✅ Vehicle is <b>not</b> wheel-clamped."
+msgstr "✅ El vehículo <b>no</b> tiene cepo."
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "✅ Yes, remove {plate}"
+msgstr "✅ Sí, quitar {plate}"
+
+#: notify_bot/handlers/common.py
+msgid "✅ You already have access!  Use /help to get started."
+msgstr "✅ ¡Ya tienes acceso!  Usa /help para empezar."
+
+#: notify_bot/handlers/common.py
+msgid "✅ You're approved — enroll your data to unlock vehicle checks."
+msgstr ""
+"✅ Estás aprobado — guarda tus datos para activar las consultas del "
+"vehículo."
+
+#: notify_bot/handlers/common.py
+msgid ""
+"✅ You're approved!\n"
+"Use /enroll (or tap the button below) to save your personal data (ID, "
+"licence, plate), then /help to see all available commands."
+msgstr ""
+"✅ ¡Estás aprobado!\n"
+"Usa /enroll (o toca el botón de abajo) para guardar tus datos personales "
+"(EGN, licencia, matrícula) y luego /help para ver todos los comandos."
+
+#: notify_bot/handlers/common.py
+msgid ""
+"✅ You're approved.\n"
+"Tap a button below to run a check, or use /help to see all available "
+"commands."
+msgstr ""
+"✅ Estás aprobado.\n"
+"Toca un botón de abajo para hacer una consulta, o usa /help para ver "
+"todos los comandos."
+
+#: notify_bot/handlers/admin.py
+msgid ""
+"✅ Your access has been approved!\n"
+"Use /enroll (or tap the button below) to save your personal data (ID, "
+"licence, plate), then /help to see all available commands."
+msgstr ""
+"✅ ¡Tu acceso fue aprobado!\n"
+"Usa /enroll (o toca el botón de abajo) para guardar tus datos personales "
+"(EGN, licencia, matrícula) y luego /help para ver todos los comandos."
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "❌ <b>{n}</b> fine — Total: <b>{total}</b>"
+msgid_plural "❌ <b>{n}</b> fines — Total: <b>{total}</b>"
+msgstr[0] "❌ <b>{n}</b> multa — Total: <b>{total}</b>"
+msgstr[1] "❌ <b>{n}</b> multas — Total: <b>{total}</b>"
+
+#: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
+msgid "❌ Cancel"
+msgstr "❌ Cancelar"
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "❌ Denied user <code>{user_id}</code>."
+msgstr "❌ Usuario <code>{user_id}</code> rechazado."
+
+#: notify_bot/handlers/common.py
+msgid "❌ Deny"
+msgstr "❌ Rechazar"
+
+#: notify_bot/handlers/enroll.py
+msgid "❌ Invalid EGN — must be exactly 10 digits."
+msgstr "❌ EGN no válido — debe tener exactamente 10 dígitos."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"❌ Invalid licence number (5–12 digits, or 2 letters + 7 digits e.g. "
+"DA2123456)."
+msgstr ""
+"❌ Número de licencia no válido (5–12 dígitos, o 2 letras + 7 dígitos, p. "
+"ej. DA2123456)."
+
+#: notify_bot/handlers/enroll.py notify_bot/handlers/obligations.py
+msgid "❌ Invalid plate format (e.g. CB1234AB)."
+msgstr "❌ Formato de matrícula no válido (p. ej. CB1234AB)."
+
+#: notify_bot/handlers/vehicles.py
+msgid "❌ Invalid plate format (e.g. CB1234AB).  Try again, or /cancel."
+msgstr ""
+"❌ Formato de matrícula no válido (p. ej. CB1234AB).  Inténtalo de nuevo, "
+"o /cancel."
+
+#: notify_bot/handlers/enroll.py
+msgid "❌ Invalid talon number (6–12 digits)."
+msgstr "❌ Número de talón no válido (6–12 dígitos)."
+
+#: notify_bot/handlers/vehicles.py
+msgid "❌ Invalid talon number (6–12 digits).  Try again, or /cancel."
+msgstr ""
+"❌ Número de talón no válido (6–12 dígitos).  Inténtalo de nuevo, o "
+"/cancel."
+
+#: notify_bot/handlers/admin.py
+msgid "❌ Invalid user ID."
+msgstr "❌ ID de usuario no válido."
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
+msgid "❌ No active vignette found."
+msgstr "❌ No se encontró una viñeta activa."
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
+msgid "❌ No valid inspection found."
+msgstr "❌ No se encontró una inspección válida."
+
+#: notify_bot/handlers/admin.py
+msgid "❌ That user has no profile data saved."
+msgstr "❌ Ese usuario no tiene datos de perfil guardados."
+
+#: notify_bot/handlers/admin.py
+msgid "❌ That user is not approved."
+msgstr "❌ Ese usuario no está aprobado."
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "❌ User <code>{user_id}</code> denied."
+msgstr "❌ Usuario <code>{user_id}</code> rechazado."
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
+msgid "❌ Vehicle <b>IS wheel-clamped!</b>"
+msgstr "❌ ¡El vehículo <b>TIENE CEPO!</b>"
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"❌ You don't have a saved Driving Licence to skip — please enter one, or "
+"/cancel to quit."
+msgstr ""
+"❌ No tienes una licencia de conducir guardada que omitir — introduce una,"
+" o /cancel para salir."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"❌ You don't have a saved National ID to skip — please enter one, or "
+"/cancel to quit."
+msgstr ""
+"❌ No tienes un EGN guardado que omitir — introduce uno, o /cancel para "
+"salir."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"❌ You don't have a saved Talon No to skip — please enter one, or /cancel "
+"to quit."
+msgstr ""
+"❌ No tienes un número de talón guardado que omitir — introduce uno, o "
+"/cancel para salir."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"❌ You don't have a saved Vehicle Plate to skip — please enter one, or "
+"/cancel to quit."
+msgstr ""
+"❌ No tienes una matrícula guardada que omitir — introduce una, o /cancel "
+"para salir."
+
+#: notify_bot/handlers/admin.py
+msgid "❌ Your access request was denied."
+msgstr "❌ Tu solicitud de acceso fue rechazada."
+
+#: notify_bot/handlers/common.py
+msgid ""
+"❌ Your access request was denied.\n"
+"Contact the bot owner if you think this is a mistake."
+msgstr ""
+"❌ Tu solicitud de acceso fue rechazada.\n"
+"Contacta con el dueño del bot si crees que es un error."
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "❌ {n} fine — Total: {total}"
+msgid_plural "❌ {n} fines — Total: {total}"
+msgstr[0] "❌ {n} multa — Total: {total}"
+msgstr[1] "❌ {n} multas — Total: {total}"
+
+#: notify_bot/handlers/common.py
+msgid "❓ Unknown command. Use /help to see all available commands."
+msgstr "❓ Comando desconocido. Usa /help para ver todos los comandos."
+
+#: notify_bot/handlers/vehicles.py
+msgid "➕ Add vehicle"
+msgstr "➕ Añadir vehículo"
+
+#: notify_bot/handlers/alerts.py notify_bot/handlers/enroll.py
+#: notify_bot/handlers/vehicles.py
+msgid "⬅ Back"
+msgstr "⬅ Atrás"
+
+#: notify_bot/handlers/menu.py
+msgid "🅿 Sticker"
+msgstr "🅿 Pegatina"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🅿️ <b>Parking sticker for {plate}</b>"
+msgstr "🅿️ <b>Pegatina de parqueo de {plate}</b>"
+
+#: notify_bot/scheduler/jobs.py
+msgid "🅿️ <b>Parking sticker:</b>"
+msgstr "🅿️ <b>Pegatina de parqueo:</b>"
+
+#: notify_bot/handlers/language.py
+msgid "🌐 Choose your language:"
+msgstr "🌐 Elige tu idioma:"
+
+#: notify_bot/handlers/menu.py
+msgid "🌐 Language"
+msgstr "🌐 Idioma"
+
+#: notify_bot/handlers/menu.py
+msgid "🌐 My IP"
+msgstr "🌐 Mi IP"
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "🌐 Public IP: <code>{ip}</code>"
+msgstr "🌐 IP pública: <code>{ip}</code>"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🌿 Emission class: {classes}"
+msgstr "🌿 Clase de emisiones: {classes}"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🏢 Insurer: {insurer}"
+msgstr "🏢 Aseguradora: {insurer}"
+
+#: notify_bot/handlers/obligations.py
+msgid "🏦 Leasing vehicle"
+msgstr "🏦 Vehículo en leasing"
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "🐛 User {user_id} no longer gets verbose error detail."
+msgstr "🐛 El usuario {user_id} ya no recibe el detalle de errores."
+
+#: notify_bot/handlers/admin.py
+#, python-brace-format
+msgid "🐛 User {user_id} now gets verbose error detail."
+msgstr "🐛 El usuario {user_id} ahora recibe el detalle de errores."
+
+#: notify_bot/handlers/common.py
+#, python-brace-format
+msgid "👋 Hello, {name}!"
+msgstr "👋 ¡Hola, {name}!"
+
+#: notify_bot/handlers/enroll.py
+msgid "👤 <b>Your info</b>"
+msgstr "👤 <b>Tus datos</b>"
+
+#: notify_bot/handlers/menu.py
+msgid "👤 My info"
+msgstr "👤 Mis datos"
+
+#: notify_bot/handlers/alerts.py
+msgid "👤 Personal"
+msgstr "👤 Personales"
+
+#: notify_bot/handlers/menu.py
+msgid "👥 Users"
+msgstr "👥 Usuarios"
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "💰 Amount: {amount}"
+msgstr "💰 Importe: {amount}"
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "💰 Price: {price}"
+msgstr "💰 Precio: {price}"
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "💱 <b>Informal market · {date}</b>"
+msgstr "💱 <b>Mercado informal · {date}</b>"
+
+#: notify_bot/handlers/menu.py
+msgid "💱 Exchange rates"
+msgstr "💱 Tasas de cambio"
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "💳 {n} unpaid fine — sent below"
+msgid_plural "💳 {n} unpaid fines — sent below"
+msgstr[0] "💳 {n} multa pendiente — enviada abajo"
+msgstr[1] "💳 {n} multas pendientes — enviadas abajo"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format, python-format
+msgid "💸 With 30% discount: {amount}"
+msgstr "💸 Con 30% de descuento: {amount}"
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "💸 With discount: {amount}"
+msgstr "💸 Con descuento: {amount}"
+
+#: notify_bot/services/bgtoll.py
+#, python-brace-format
+msgid "📅 Ends: {date}"
+msgstr "📅 Termina: {date}"
+
+#: notify_bot/services/bgtoll.py
+#, python-brace-format
+msgid "📅 Started: {date}"
+msgstr "📅 Comenzó: {date}"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "📅 Valid from: {start} to {end}"
+msgstr "📅 Válida del {start} al {end}"
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "📅 Valid until: {date}"
+msgstr "📅 Válida hasta: {date}"
+
+#: notify_bot/services/bgtoll.py
+#, python-brace-format
+msgid "📅 Validity starting: {start}"
+msgstr "📅 Válida desde: {start}"
+
+#: notify_bot/services/bgtoll.py
+#, python-brace-format
+msgid "📅 Validity starting: {start} until {end}"
+msgstr "📅 Válida desde el {start} hasta el {end}"
+
+#: notify_bot/handlers/eur.py
+msgid "📈 More buyers than sellers"
+msgstr "📈 Más compradores que vendedores"
+
+#: notify_bot/handlers/eur.py
+msgid "📉 More sellers than buyers"
+msgstr "📉 Más vendedores que compradores"
+
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "📋 <b>Enrollment Wizard</b> — Step {step} of {total}"
+msgstr "📋 <b>Asistente de registro</b> — Paso {step} de {total}"
+
+#: notify_bot/handlers/menu.py
+msgid "📋 Brief"
+msgstr "📋 Informe"
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "📋 Type: {type}"
+msgstr "📋 Tipo: {type}"
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "📍 Location: {location}"
+msgstr "📍 Ubicación: {location}"
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "📍 Zone: {zone}"
+msgstr "📍 Zona: {zone}"
+
+#: notify_bot/handlers/menu.py
+msgid "📜 All commands"
+msgstr "📜 Todos los comandos"
+
+#: notify_bot/handlers/enroll.py notify_bot/handlers/menu.py
+msgid "📝 Enroll"
+msgstr "📝 Registrarse"
+
+#: notify_bot/handlers/admin.py notify_bot/handlers/common.py
+msgid "📝 Enroll your data"
+msgstr "📝 Guarda tus datos"
+
+#: notify_bot/handlers/menu.py
+msgid "📝 Update info"
+msgstr "📝 Actualizar datos"
+
+#: notify_bot/handlers/menu.py
+msgid "📨 Request access"
+msgstr "📨 Pedir acceso"
+
+#: notify_bot/handlers/common.py
+msgid ""
+"📨 Your request has been sent to the admin.\n"
+"You'll receive a message here once it's reviewed."
+msgstr ""
+"📨 Tu solicitud se envió al administrador.\n"
+"Recibirás un mensaje aquí cuando la revise."
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking civil liability insurance for {plate}…"
+msgstr "🔍 Consultando el seguro de responsabilidad civil de {plate}…"
+
+#: notify_bot/handlers/obligations.py
+msgid "🔍 Checking obligations by driving licence…"
+msgstr "🔍 Consultando obligaciones por licencia de conducir…"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking obligations by vehicle plate {plate}…"
+msgstr "🔍 Consultando obligaciones por la matrícula {plate}…"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking parking sticker for {plate}…"
+msgstr "🔍 Consultando la pegatina de parqueo de {plate}…"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking technical inspection for {plate}…"
+msgstr "🔍 Consultando la inspección técnica de {plate}…"
+
+#: notify_bot/handlers/obligations.py
+msgid "🔍 Checking traffic fines…"
+msgstr "🔍 Consultando multas de tráfico…"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking vignette for {plate}…"
+msgstr "🔍 Consultando la viñeta de {plate}…"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking wheel-clamp status for {plate}…"
+msgstr "🔍 Comprobando si {plate} tiene cepo…"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Looking up vehicle data for {plate}…"
+msgstr "🔍 Buscando datos del vehículo {plate}…"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔒 <b>Wheel clamp for {plate}</b>"
+msgstr "🔒 <b>Cepo para {plate}</b>"
+
+#: notify_bot/scheduler/jobs.py
+msgid "🔒 <b>Wheel clamp:</b>"
+msgstr "🔒 <b>Cepo:</b>"
+
+#: notify_bot/handlers/menu.py
+msgid "🔒 Clamp"
+msgstr "🔒 Cepo"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔓 <b>Wheel clamp for {plate}</b>"
+msgstr "🔓 <b>Cepo para {plate}</b>"
+
+#: notify_bot/handlers/alerts.py
+msgid "🔔 <b>Alerts</b>"
+msgstr "🔔 <b>Alertas</b>"
+
+#: notify_bot/handlers/common.py
+msgid "🔔 <b>New access request</b>"
+msgstr "🔔 <b>Nueva solicitud de acceso</b>"
+
+#: notify_bot/handlers/menu.py
+msgid "🔔 Alerts"
+msgstr "🔔 Alertas"
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "🔕 Hidden: {checks}. Change with /alerts"
+msgstr "🔕 Ocultas: {checks}. Cámbialo con /alerts"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔧 <b>Technical Inspection for {plate}</b>"
+msgstr "🔧 <b>Inspección técnica de {plate}</b>"
+
+#: notify_bot/scheduler/jobs.py
+msgid "🔧 <b>Technical Inspection:</b>"
+msgstr "🔧 <b>Inspección técnica:</b>"
+
+#: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "🕐 Clamped at: {time}"
+msgstr "🕐 Cepo puesto a las: {time}"
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "🗑 Remove <code>{plate}</code> and its talon?"
+msgstr "🗑 ¿Quitar <code>{plate}</code> y su talón?"
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "🗑 Remove {plate}"
+msgstr "🗑 Quitar {plate}"
+
+#: notify_bot/handlers/menu.py
+msgid "🗑 Unenroll"
+msgstr "🗑 Borrar datos"
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid "🗑 {plate} removed."
+msgstr "🗑 {plate} quitado."
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"🗑️ Your profile data has been deleted.\n"
+"National ID, driving licence and all your vehicles have been removed.\n"
+"\n"
+"Use /enroll to save new data at any time."
+msgstr ""
+"🗑️ Tus datos de perfil se borraron.\n"
+"Se eliminaron el EGN, la licencia de conducir y todos tus vehículos.\n"
+"\n"
+"Usa /enroll para guardar datos nuevos cuando quieras."
+
+#: notify_bot/scheduler/jobs.py
+msgid "🚔 <b>Traffic Fines:</b>"
+msgstr "🚔 <b>Multas de tráfico:</b>"
+
+#: notify_bot/handlers/obligations.py
+msgid "🚔 <b>Traffic Fines</b>"
+msgstr "🚔 <b>Multas de tráfico</b>"
+
+#: notify_bot/scheduler/jobs.py
+msgid "🚗 <b>By vehicle plate (MVR):</b>"
+msgstr "🚗 <b>Por matrícula (MVR):</b>"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🚗 <b>Obligations by vehicle plate {plate}</b>"
+msgstr "🚗 <b>Obligaciones por la matrícula {plate}</b>"
+
+#: notify_bot/scheduler/jobs.py
+#, python-brace-format
+msgid "🚗 <b>Plate: {plate}</b>"
+msgstr "🚗 <b>Matrícula: {plate}</b>"
+
+#: notify_bot/handlers/obligations.py
+msgid "🚗 <b>Vehicle data</b>"
+msgstr "🚗 <b>Datos del vehículo</b>"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🚗 <b>Vehicle: {name}</b>"
+msgstr "🚗 <b>Vehículo: {name}</b>"
+
+#: notify_bot/handlers/menu.py
+msgid "🚗 Driver"
+msgstr "🚗 Conductor"
+
+#: notify_bot/payment_buttons.py
+msgid "🚗 Driver fines"
+msgstr "🚗 Multas del conductor"
+
+#: notify_bot/handlers/menu.py
+msgid "🚗 Vehicle checks"
+msgstr "🚗 Consultas del vehículo"
+
+#: notify_bot/handlers/menu.py
+msgid "🚗 Vehicle data"
+msgstr "🚗 Datos del vehículo"
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "🚗 Vehicle: {plate}"
+msgstr "🚗 Vehículo: {plate}"
+
+#: notify_bot/handlers/vehicles.py
+msgid ""
+"🚘 <b>Add a vehicle</b> — Step 1 of 2\n"
+"\n"
+"Please enter the <b>vehicle plate</b> (e.g. <code>CB1234AB</code>).\n"
+"Send /cancel to quit — or tap the button below."
+msgstr ""
+"🚘 <b>Añadir un vehículo</b> — Paso 1 de 2\n"
+"\n"
+"Introduce la <b>matrícula del vehículo</b> (p. ej. "
+"<code>CB1234AB</code>).\n"
+"Envía /cancel para salir — o toca el botón de abajo."
+
+#: notify_bot/handlers/vehicles.py
+#, python-brace-format
+msgid ""
+"🚘 <b>Add a vehicle</b> — Step 2 of 2\n"
+"\n"
+"Please enter the <b>talon number</b> for <code>{plate}</code> (small "
+"registration card, 6–12 digits).\n"
+"Send /back to change the plate, /cancel to quit — or tap the buttons "
+"below."
+msgstr ""
+"🚘 <b>Añadir un vehículo</b> — Paso 2 de 2\n"
+"\n"
+"Introduce el <b>número de talón</b> de <code>{plate}</code> (tarjeta de "
+"circulación pequeña, 6–12 dígitos).\n"
+"Envía /back para cambiar la matrícula, /cancel para salir — o toca los "
+"botones de abajo."
+
+#: notify_bot/handlers/enroll.py
+msgid "🚘 <b>Vehicles</b>"
+msgstr "🚘 <b>Vehículos</b>"
+
+#: notify_bot/handlers/vehicles.py
+msgid "🚘 <b>Your vehicles</b>"
+msgstr "🚘 <b>Tus vehículos</b>"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🚘 Lookup {plate}"
+msgstr "🚘 Consultar {plate}"
+
+#: notify_bot/handlers/menu.py
+msgid "🚘 My vehicles"
+msgstr "🚘 Mis vehículos"
+
+#: notify_bot/handlers/menu.py
+msgid "🚙 Plate"
+msgstr "🚙 Matrícula"
+
+#: notify_bot/payment_buttons.py
+#, python-brace-format
+msgid "🚙 {plate} fines"
+msgstr "🚙 Multas de {plate}"
+
+#: notify_bot/handlers/menu.py
+msgid "🚨 Fines"
+msgstr "🚨 Multas"
+
+#: notify_bot/handlers/common.py
+msgid ""
+"🛠 <b>Admin tools</b> are available below, regardless of your own status.\n"
+"<i>Commands that take an ID argument stay text-only: /approve &lt;id&gt;,"
+" /deny &lt;id&gt;, /debug &lt;id&gt;, /undebug &lt;id&gt;.</i>"
+msgstr ""
+"🛠 Las <b>herramientas de administración</b> están abajo, sea cual sea tu "
+"propio estado.\n"
+"<i>Los comandos que llevan un ID siguen siendo solo de texto: /approve "
+"&lt;id&gt;, /deny &lt;id&gt;, /debug &lt;id&gt;, /undebug &lt;id&gt;.</i>"
+
+#: notify_bot/handlers/menu.py
+msgid "🛠 Admin"
+msgstr "🛠 Administración"
+
+#: notify_bot/handlers/menu.py
+msgid "🛡 MTPL"
+msgstr "🛡 RC"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🛡️ <b>Civil Liability (MTPL) for {plate}</b>"
+msgstr "🛡️ <b>Responsabilidad civil (MTPL) de {plate}</b>"
+
+#: notify_bot/scheduler/jobs.py
+msgid "🛡️ <b>Civil Liability / MTPL:</b>"
+msgstr "🛡️ <b>Responsabilidad civil / MTPL:</b>"
+
+#: notify_bot/handlers/menu.py
+msgid "🛣 Vignette"
+msgstr "🛣 Viñeta"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🛣️ <b>Vignette for {plate}</b>"
+msgstr "🛣️ <b>Viñeta de {plate}</b>"
+
+#: notify_bot/scheduler/jobs.py
+msgid "🛣️ <b>Vignette:</b>"
+msgstr "🛣️ <b>Viñeta:</b>"
+
+#: notify_bot/handlers/menu.py
+msgid "🧾 GTP"
+msgstr "🧾 GTP"
+
+#: notify_bot/handlers/eur.py
+msgid "🪙 <b>Crypto</b>"
+msgstr "🪙 <b>Cripto</b>"
+
+#: notify_bot/handlers/eur.py
+msgid "🪙 Rates + crypto"
+msgstr "🪙 Tasas + cripto"
+
+#: notify_bot/scheduler/jobs.py
+msgid "🪪 <b>By driving licence:</b>"
+msgstr "🪪 <b>Por licencia de conducir:</b>"
+
+#: notify_bot/handlers/obligations.py
+msgid "🪪 <b>Obligations by driving licence</b>"
+msgstr "🪪 <b>Obligaciones por licencia de conducir</b>"
+

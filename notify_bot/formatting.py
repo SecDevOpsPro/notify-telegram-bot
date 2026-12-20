@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import unicodedata
 from collections.abc import Iterable
 
 # Approximate advance widths (per 1000 em) in Roboto, Telegram's Android font. Other
 # platforms use different fonts but keep the same proportions, which is all alignment
-# needs. Anything not listed (accents, Cyrillic, symbols) falls back to a mid width.
+# needs. Latin, digits, label punctuation and Cyrillic are listed; an accented letter
+# ("á", "ñ") is measured as its base letter, anything else falls back to a mid width.
 _GLYPH_WIDTHS: dict[str, int] = {
     " ": 247, ":": 251, ".": 268, ",": 200, "-": 266, "/": 400, "(": 340, ")": 340,
     "&": 630, "'": 130, "%": 730, "#": 640,
@@ -19,15 +21,33 @@ _GLYPH_WIDTHS: dict[str, int] = {
     "q": 568, "r": 338, "s": 516, "t": 327, "u": 551, "v": 493, "w": 762, "x": 498,
     "y": 479, "z": 501,
     "0": 561, "1": 561, "2": 561, "3": 561, "4": 561, "5": 561, "6": 561, "7": 561,
-    "8": 561, "9": 561,
+    "8": 561, "9": 561, "º": 380, "№": 1100,
+    # Cyrillic (Bulgarian alphabet plus the Russian-only letters).
+    "А": 651, "Б": 640, "В": 651, "Г": 538, "Д": 702, "Е": 570, "Ж": 895, "З": 598,
+    "И": 719, "Й": 719, "К": 650, "Л": 715, "М": 875, "Н": 719, "О": 687, "П": 719,
+    "Р": 639, "С": 655, "Т": 613, "У": 611, "Ф": 777, "Х": 641, "Ц": 732, "Ч": 675,
+    "Ш": 958, "Щ": 990, "Ъ": 760, "Ы": 870, "Ь": 640, "Э": 655, "Ю": 941, "Я": 655,
+    "а": 544, "б": 559, "в": 541, "г": 397, "д": 584, "е": 530, "ж": 754, "з": 512,
+    "и": 559, "й": 559, "к": 527, "л": 557, "м": 708, "н": 551, "о": 570, "п": 551,
+    "р": 561, "с": 523, "т": 501, "у": 479, "ф": 735, "х": 498, "ц": 568, "ч": 528,
+    "ш": 803, "щ": 822, "ъ": 642, "ы": 730, "ь": 534, "э": 523, "ю": 761, "я": 532,
 }  # fmt: skip
 _DEFAULT_GLYPH_WIDTH = 540
 _SPACE_WIDTH = _GLYPH_WIDTHS[" "]
 
 
+def _glyph_width(ch: str) -> int:
+    width = _GLYPH_WIDTHS.get(ch)
+    if width is None:
+        # "á" decomposes to "a" + a combining accent, which adds no width.
+        base = unicodedata.normalize("NFD", ch)[0]
+        width = _GLYPH_WIDTHS.get(base, _DEFAULT_GLYPH_WIDTH)
+    return width
+
+
 def text_width(text: str) -> int:
     """Estimated rendered width of *text*, in 1/1000 em."""
-    return sum(_GLYPH_WIDTHS.get(ch, _DEFAULT_GLYPH_WIDTH) for ch in text)
+    return sum(_glyph_width(ch) for ch in text)
 
 
 def align_fields(fields: Iterable[tuple[str, str]], *, gap: int = 2) -> list[str]:

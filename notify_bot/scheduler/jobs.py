@@ -23,13 +23,14 @@ from urllib.parse import quote_plus
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ContextTypes
 
-from notify_bot import db, metrics
+from notify_bot import db, labels, metrics
 from notify_bot.dates import EXPIRY_WARN_DAYS, days_until, expiry_warning
 from notify_bot.db import ReportTarget
 from notify_bot.egn import is_egn
 from notify_bot.errors import format_error
+from notify_bot.i18n import _, ngettext, resolve_language, use_language
 from notify_bot.payment_buttons import build_fines_keyboard
-from notify_bot.report_checks import LABELS, PERSONAL_SCOPE, personal_checks, vehicle_checks
+from notify_bot.report_checks import PERSONAL_SCOPE, label, personal_checks, vehicle_checks
 from notify_bot.services.bgtoll import (
     BgtollError,
     CloudflareBlockedError,
@@ -75,16 +76,21 @@ _GTP_STATIONS_MAP_URL = "https://www.google.com/maps/search/?api=1&query=" + quo
     _GTP_STATIONS_KEYWORDS[0]
 )
 
-_GTP_STATIONS_SEARCH = ", ".join(f'"<code>{kw}</code>"' for kw in _GTP_STATIONS_KEYWORDS[:-1])
-_GTP_STATIONS_SEARCH += f' or "<code>{_GTP_STATIONS_KEYWORDS[-1]}</code>"'
+_GTP_STATIONS_QUOTED = [f'"<code>{kw}</code>"' for kw in _GTP_STATIONS_KEYWORDS]
 
-_EGN_CHANGE_NOTICE = (
-    "ℹ️ If you changed to an EGN recently, book your inspection appointment early "
-    "or visit any inspection station to check the car is ready for it: there may be "
-    "paperwork to sort out before the inspection can be done. "
-    f'<a href="{_GTP_STATIONS_MAP_URL}">Find stations on Google Maps</a> '
-    f"or search {_GTP_STATIONS_SEARCH}."
-)
+
+def _egn_change_notice() -> str:
+    # The search terms stay Bulgarian in every language: station listings are in Bulgarian.
+    link = f'<a href="{_GTP_STATIONS_MAP_URL}">' + _("Find stations on Google Maps") + "</a>"
+    terms = _("{first} or {last}").format(
+        first=", ".join(_GTP_STATIONS_QUOTED[:-1]), last=_GTP_STATIONS_QUOTED[-1]
+    )
+    return _(
+        "ℹ️ If you changed to an EGN recently, book your inspection appointment early "
+        "or visit any inspection station to check the car is ready for it: there may be "
+        "paperwork to sort out before the inspection can be done. "
+        "{maps_link} or search {search_terms}."
+    ).format(maps_link=link, search_terms=terms)
 
 
 def _egn_change_notice_due(national_id: str | None, valid_to: str | None) -> bool:
@@ -102,11 +108,13 @@ GTP_UPDATE_NOTICE_DAYS = 15
 
 _RTA_CHECK_URL = "https://rta.government.bg/services/check-inspection/index.html"
 
-_GTP_UPDATE_NOTICE = (
-    "ℹ️ If the inspection is already done, the data updates at the end of that day "
-    "and shows here the next day. For the latest status, check the "
-    f'<a href="{_RTA_CHECK_URL}">RTA inspection check</a>.'
-)
+
+def _gtp_update_notice() -> str:
+    link = f'<a href="{_RTA_CHECK_URL}">' + _("RTA inspection check") + "</a>"
+    return _(
+        "ℹ️ If the inspection is already done, the data updates at the end of that day "
+        "and shows here the next day. For the latest status, check the {rta_link}."
+    ).format(rta_link=link)
 
 
 def _gtp_update_notice_due(valid_to: str | None) -> bool:
@@ -116,6 +124,15 @@ def _gtp_update_notice_due(valid_to: str | None) -> bool:
 
 
 logger = logging.getLogger(__name__)
+
+
+def _status(icon: str, status: str) -> str:
+    return _("{icon} Status: {status}").format(icon=icon, status=status)
+
+
+def _type_line(type_label: str) -> str:
+    return _("📋 Type: {type}").format(type=type_label)
+
 
 # ── Tuning knobs ──────────────────────────────────────────────────────────────
 
@@ -141,7 +158,8 @@ def _check_failed(uid: int, title: str, exc: Exception) -> str:
     hint like "/plate CB1234AB" isn't enough, since tapping a command in a
     message sends it without its argument.
     """
-    return format_error(uid, f"{title}\n⚠️ Check failed — tap its 🔁 button below to retry.", exc)
+    failed = _("⚠️ Check failed — tap its 🔁 button below to retry.")
+    return format_error(uid, f"{title}\n{failed}", exc)
 
 
 def _retry_button(label: str, command: str, plate: str | None = None) -> InlineKeyboardButton:
@@ -165,8 +183,10 @@ def _hidden_footer(user: ReportTarget, group: list[str | None]) -> list[str]:
         else:
             scope, checks = key, vehicle_checks(national_id)
         off = disabled.get(scope, set())
-        hidden.extend(LABELS[check] for check in checks if check in off)
-    return [f"🔕 Hidden: {', '.join(hidden)}. Change with /alerts"] if hidden else []
+        hidden.extend(label(check) for check in checks if check in off)
+    if not hidden:
+        return []
+    return [_("🔕 Hidden: {checks}. Change with /alerts").format(checks=", ".join(hidden))]
 
 
 def _report_keyboard(
@@ -254,6 +274,12 @@ async def _send_report(context: ContextTypes.DEFAULT_TYPE, chat_id: int, report:
 
 
 async def _build_report(user: ReportTarget) -> _Report | None:
+    """Compose *user*'s report (see :func:`_compose_report`) in their language."""
+    with use_language(resolve_language(user.get("language"))):
+        return await _compose_report(user)
+
+
+async def _compose_report(user: ReportTarget) -> _Report | None:
     """
     Run all obligation checks for one user and compose their report.
 
@@ -271,7 +297,7 @@ async def _build_report(user: ReportTarget) -> _Report | None:
     do are all switched off or have nothing to show.
     """
     uid: int = user["user_id"]
-    name: str = user.get("first_name") or "there"
+    name: str = user.get("first_name") or _("there")
     national_id: str | None = user.get("national_id")
     licence: str | None = user.get("driving_licence")
     disabled = user.get("disabled_checks", {})
@@ -299,18 +325,24 @@ async def _build_report(user: ReportTarget) -> _Report | None:
             if fines.has_fines:
                 sym = fines.currency_symbol
                 fines_lines = [
-                    "🚔 <b>Traffic Fines:</b>",
-                    f"❌ {fines.count} fine(s) — Total: {fines.total:.2f} {sym}",
+                    _("🚔 <b>Traffic Fines:</b>"),
+                    ngettext(
+                        "❌ {n} fine — Total: {total}", "❌ {n} fines — Total: {total}", fines.count
+                    ).format(n=fines.count, total=f"{fines.total:.2f} {sym}"),
                 ]
                 if fines.total_discount > 0:
-                    fines_lines.append(f"💸 With discount: {fines.total_discount:.2f} {sym}")
+                    fines_lines.append(
+                        _("💸 With discount: {amount}").format(
+                            amount=f"{fines.total_discount:.2f} {sym}"
+                        )
+                    )
                 fines_section = "\n".join(fines_lines)
             else:
-                fines_section = "🚔 <b>Traffic Fines:</b>\n✅ No fines."
+                fines_section = _("🚔 <b>Traffic Fines:</b>") + "\n" + _("✅ No fines.")
         except BoleronError as exc:
             logger.warning("Fines check failed for user %s: %s", uid, exc)
-            fines_section = _check_failed(uid, "🚔 <b>Traffic Fines:</b>", exc)
-            retries.setdefault(None, []).append(_retry_button("Retry fines", "fines"))
+            fines_section = _check_failed(uid, _("🚔 <b>Traffic Fines:</b>"), exc)
+            retries.setdefault(None, []).append(_retry_button(_("Retry fines"), "fines"))
         sections.append(fines_section)
 
     if national_id and licence and "licence" not in personal_off:
@@ -318,12 +350,14 @@ async def _build_report(user: ReportTarget) -> _Report | None:
             await pause()
             units = await _retry(check_by_licence, national_id=national_id, licence_number=licence)
             if any(unit.has_obligations for unit in units):
-                sections.append("🪪 <b>By driving licence:</b>\n" + render_obligations(units))
+                sections.append(
+                    _("🪪 <b>By driving licence:</b>") + "\n" + render_obligations(units)
+                )
             licence_units = units
         except MVRApiError as exc:
             logger.warning("Licence check failed for user %s: %s", uid, exc)
-            sections.append(_check_failed(uid, "🪪 <b>By driving licence:</b>", exc))
-            retries.setdefault(None, []).append(_retry_button("Retry driver", "driver"))
+            sections.append(_check_failed(uid, _("🪪 <b>By driving licence:</b>"), exc))
+            retries.setdefault(None, []).append(_retry_button(_("Retry driver"), "driver"))
 
     vehicle_starts: list[int] = []  # where each vehicle's sections begin
     for vehicle in user["vehicles"]:
@@ -333,7 +367,7 @@ async def _build_report(user: ReportTarget) -> _Report | None:
         vehicle_off = disabled.get(plate, set())
 
         if national_id and "plate" not in vehicle_off:
-            plate_title = "🚗 <b>By vehicle plate (MVR):</b>"
+            plate_title = _("🚗 <b>By vehicle plate (MVR):</b>")
             try:
                 await pause()
                 units = await _retry(check_by_plate, national_id=national_id, plate_number=plate)
@@ -343,75 +377,85 @@ async def _build_report(user: ReportTarget) -> _Report | None:
             except MVRApiError as exc:
                 logger.warning("Plate check failed for user %s (%s): %s", uid, plate, exc)
                 sections.append(_check_failed(uid, plate_title, exc))
-                retries.setdefault(plate, []).append(_retry_button("Retry plate", "plate", plate))
+                retries.setdefault(plate, []).append(
+                    _retry_button(_("Retry plate"), "plate", plate)
+                )
 
         if "gtp" not in vehicle_off:
-            gtp_title = "🔧 <b>Technical Inspection:</b>"
+            gtp_title = _("🔧 <b>Technical Inspection:</b>")
             if not talon:
-                sections.append(f"{gtp_title}\n⚠️ Talon number missing — save it with /vehicles.")
+                missing = _("⚠️ Talon number missing — save it with /vehicles.")
+                sections.append(f"{gtp_title}\n{missing}")
             else:
                 try:
                     await pause()
                     gtp = await _retry(check_gtp, car_no=plate, talon_no=talon)
                     if gtp.found:
-                        gtp_lines = [gtp_title, f"✅ Valid until: {gtp.valid_to}"]
+                        gtp_lines = [
+                            gtp_title,
+                            _("✅ Valid until: {date}").format(date=gtp.valid_to),
+                        ]
                         if warning := expiry_warning(gtp.valid_to):
                             gtp_lines.append(warning)
                             if _egn_change_notice_due(national_id, gtp.valid_to):
-                                gtp_lines.append(_EGN_CHANGE_NOTICE)
+                                gtp_lines.append(_egn_change_notice())
                             if _gtp_update_notice_due(gtp.valid_to):
-                                gtp_lines.append(_GTP_UPDATE_NOTICE)
+                                gtp_lines.append(_gtp_update_notice())
                         sections.append("\n".join(gtp_lines))
                     else:
-                        sections.append(f"{gtp_title}\n❌ No valid inspection found.")
+                        sections.append(f"{gtp_title}\n" + _("❌ No valid inspection found."))
                 except BoleronError as exc:
                     logger.warning("GTP check failed for user %s (%s): %s", uid, plate, exc)
                     sections.append(_check_failed(uid, gtp_title, exc))
-                    retries.setdefault(plate, []).append(_retry_button("Retry GTP", "gtp", plate))
+                    retries.setdefault(plate, []).append(
+                        _retry_button(_("Retry GTP"), "gtp", plate)
+                    )
 
         if "mtpl" not in vehicle_off:
-            mtpl_title = "🛡️ <b>Civil Liability / MTPL:</b>"
+            mtpl_title = _("🛡️ <b>Civil Liability / MTPL:</b>")
             try:
                 await pause()
                 mtpl = await _retry(check_mtpl, plate)
                 status_icon = "✅" if mtpl.active else "❌"
                 mtpl_lines = [
                     mtpl_title,
-                    f"{status_icon} {'Active' if mtpl.active else 'No active policy'}",
+                    f"{status_icon} " + (_("Active") if mtpl.active else _("No active policy")),
                 ]
                 if mtpl.insurer:
                     mtpl_lines.append(f"🏢 {mtpl.insurer}")
                 if mtpl.valid_to:
-                    mtpl_lines.append(f"📅 Valid until: {mtpl.valid_to}")
+                    mtpl_lines.append(_("📅 Valid until: {date}").format(date=mtpl.valid_to))
                 if warning := expiry_warning(mtpl.valid_to):
                     mtpl_lines.append(warning)
                 sections.append("\n".join(mtpl_lines))
             except BoleronError as exc:
                 logger.warning("MTPL check failed for user %s (%s): %s", uid, plate, exc)
                 sections.append(_check_failed(uid, mtpl_title, exc))
-                retries.setdefault(plate, []).append(_retry_button("Retry MTPL", "mtpl", plate))
+                retries.setdefault(plate, []).append(_retry_button(_("Retry MTPL"), "mtpl", plate))
 
         if "vignette" not in vehicle_off:
-            vignette_title = "🛣️ <b>Vignette:</b>"
+            vignette_title = _("🛣️ <b>Vignette:</b>")
             try:
                 await pause()
                 vignette = await _retry(check_vignette, plate, skip_on=(CloudflareBlockedError,))
                 if vignette.found:
                     status_icon = "✅" if vignette.is_valid else "❌"
-                    status_label = "Active" if vignette.is_valid else "Inactive"
-                    vignette_lines = [vignette_title, f"{status_icon} Status: {status_label}"]
+                    status_label = _("Active") if vignette.is_valid else _("Inactive")
+                    vignette_lines = [vignette_title, _status(status_icon, status_label)]
                     vignette_lines.extend(
                         format_validity_period(
                             vignette.validity_date_from, vignette.validity_date_to
                         )
                     )
                     if vignette.vignette_type:
-                        vignette_lines.append(f"📋 Type: {vignette.vignette_type}")
+                        vignette_lines.append(
+                            _type_line(labels.vignette_type_label(vignette.vignette_type))
+                        )
                     if warning := expiry_warning(vignette.validity_date_to):
                         vignette_lines.append(warning)
                     sections.append("\n".join(vignette_lines))
                 else:
-                    sections.append(f"{vignette_title}\n❌ No active vignette found.")
+                    sections.append(f"{vignette_title}\n" + _("❌ No active vignette found."))
             except (CloudflareBlockedError, BgtollError) as exc:
                 logger.debug(
                     "Vignette check failed for user %s (%s) — falling back to boleron", uid, exc
@@ -420,27 +464,29 @@ async def _build_report(user: ReportTarget) -> _Report | None:
                     bv: BoleronVignetteInfo = await _retry(check_vignette_boleron, plate)
                     if bv.found:
                         status_icon = "✅" if bv.active else "❌"
-                        status_label = "Active" if bv.active else "Inactive"
-                        bv_lines = [vignette_title, f"{status_icon} Status: {status_label}"]
+                        status_label = _("Active") if bv.active else _("Inactive")
+                        bv_lines = [vignette_title, _status(status_icon, status_label)]
                         bv_lines.extend(format_validity_period(bv.valid_from, bv.valid_to))
                         if bv.validity_type:
-                            bv_lines.append(f"📋 Type: {bv.validity_type.capitalize()}")
+                            bv_lines.append(
+                                _type_line(labels.validity_type_label(bv.validity_type))
+                            )
                         if bv.price:
-                            bv_lines.append(f"💰 Price: {bv.price}")
+                            bv_lines.append(_("💰 Price: {price}").format(price=bv.price))
                         if warning := expiry_warning(bv.valid_to):
                             bv_lines.append(warning)
                         sections.append("\n".join(bv_lines))
                     else:
-                        sections.append(f"{vignette_title}\n❌ No active vignette found.")
+                        sections.append(f"{vignette_title}\n" + _("❌ No active vignette found."))
                 except BoleronError as exc:
                     logger.warning("Boleron vignette fallback failed for user %s: %s", uid, exc)
                     sections.append(_check_failed(uid, vignette_title, exc))
                     retries.setdefault(plate, []).append(
-                        _retry_button("Retry vignette", "vignette", plate)
+                        _retry_button(_("Retry vignette"), "vignette", plate)
                     )
 
         if "sticker" not in vehicle_off:
-            sticker_title = "🅿️ <b>Parking sticker:</b>"
+            sticker_title = _("🅿️ <b>Parking sticker:</b>")
             try:
                 await pause()
                 sticker = await _retry(check_sticker, plate, skip_on=(SofiaCloudflareError,))
@@ -448,45 +494,52 @@ async def _build_report(user: ReportTarget) -> _Report | None:
                     status_icon = "✅" if sticker.is_valid else "❌"
                     sticker_lines = [
                         sticker_title,
-                        f"{status_icon} Status: {sticker.status or 'Unknown'}",
+                        _status(status_icon, labels.sticker_status_label(sticker.status)),
                     ]
                     sticker_lines.extend(
                         format_validity_period(sticker.valid_from, sticker.valid_to)
                     )
                     if warning := expiry_warning(sticker.valid_to):
                         sticker_lines.append(warning)
-                    if sticker.zone:
-                        sticker_lines.append(f"📍 Zone: {sticker.zone}")
+                    sticker_lines.append(
+                        _("📍 Zone: {zone}").format(zone=labels.zone_label(sticker.zone))
+                    )
                     if sticker.sticker_type:
-                        sticker_lines.append(f"📋 Type: {sticker.sticker_type}")
+                        sticker_lines.append(
+                            _type_line(labels.sticker_type_label(sticker.sticker_type))
+                        )
                     sections.append("\n".join(sticker_lines))
             except (SofiaCloudflareError, SofiaTrafficError) as exc:
                 logger.warning("Sticker check failed for user %s (%s): %s", uid, plate, exc)
                 sections.append(_check_failed(uid, sticker_title, exc))
                 retries.setdefault(plate, []).append(
-                    _retry_button("Retry sticker", "sticker", plate)
+                    _retry_button(_("Retry sticker"), "sticker", plate)
                 )
 
         if "clamp" not in vehicle_off:
-            clamp_title = "🔒 <b>Wheel clamp:</b>"
+            clamp_title = _("🔒 <b>Wheel clamp:</b>")
             try:
                 await pause()
                 clamp = await _retry(check_clamp, plate, skip_on=(SofiaCloudflareError,))
                 if clamp.found and clamp.clamped:
-                    clamp_lines = [clamp_title, "❌ Vehicle <b>IS wheel-clamped!</b>"]
+                    clamp_lines = [clamp_title, _("❌ Vehicle <b>IS wheel-clamped!</b>")]
                     if clamp.clamped_at:
-                        clamp_lines.append(f"🕐 Clamped at: {clamp.clamped_at}")
+                        clamp_lines.append(_("🕐 Clamped at: {time}").format(time=clamp.clamped_at))
                     if clamp.location:
-                        clamp_lines.append(f"📍 Location: {clamp.location}")
+                        clamp_lines.append(
+                            _("📍 Location: {location}").format(location=clamp.location)
+                        )
                     sections.append("\n".join(clamp_lines))
             except (SofiaCloudflareError, SofiaTrafficError) as exc:
                 logger.warning("Clamp check failed for user %s (%s): %s", uid, plate, exc)
                 sections.append(_check_failed(uid, clamp_title, exc))
-                retries.setdefault(plate, []).append(_retry_button("Retry clamp", "clamp", plate))
+                retries.setdefault(plate, []).append(
+                    _retry_button(_("Retry clamp"), "clamp", plate)
+                )
 
         # One header per vehicle instead of the plate in every section title.
         if len(sections) > vehicle_starts[-1]:
-            sections.insert(vehicle_starts[-1], f"🚗 <b>Plate: {plate}</b>")
+            sections.insert(vehicle_starts[-1], _("🚗 <b>Plate: {plate}</b>").format(plate=plate))
 
     if not sections:
         return None
@@ -513,7 +566,8 @@ async def _build_report(user: ReportTarget) -> _Report | None:
                 [b for key in group for b in retries.get(key, [])],
             )
         )
-    entries[0] = f"☀️ Good morning, {name}!\n\n{entries[0]}"
+    greeting = _("☀️ Good morning, {name}!").format(name=name)
+    entries[0] = f"{greeting}\n\n{entries[0]}"
     return _Report(entries=tuple(entries), keyboards=tuple(keyboards))
 
 

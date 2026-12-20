@@ -25,6 +25,7 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Message, Update
 from telegram.ext import Application, CallbackQueryHandler, ContextTypes
 
 from notify_bot import config, db
+from notify_bot.i18n import _
 from notify_bot.updates import HandlerCallback, require
 
 logger = logging.getLogger(__name__)
@@ -54,6 +55,7 @@ def _dispatch_table() -> dict[str, HandlerCallback[None]]:
     from notify_bot.handlers.common import list_commands_command, request_access
     from notify_bot.handlers.enroll import myinfo_command, unenroll_command
     from notify_bot.handlers.eur import eur_command
+    from notify_bot.handlers.language import language_command
     from notify_bot.handlers.obligations import (
         clamp_command,
         driver_command,
@@ -84,6 +86,7 @@ def _dispatch_table() -> dict[str, HandlerCallback[None]]:
         "vehicle": vehicle_command,
         "vehicles": vehicles_command,
         "alerts": alerts_command,
+        "language": language_command,
         "pending": pending_cmd,
         "users": users_cmd,
         "myip": myip_cmd,
@@ -133,7 +136,7 @@ def all_commands_row() -> list[InlineKeyboardButton]:
     """The "📜 All commands" button — shared by /help's own keyboard and by
     /start, so every entry point offers a way to reach the full static
     command reference (see handlers/common.py's list_commands_command)."""
-    return [InlineKeyboardButton("📜 All commands", callback_data="cmd:list_commands")]
+    return [InlineKeyboardButton(_("📜 All commands"), callback_data="cmd:list_commands")]
 
 
 def build_help_keyboard(phase: MenuPhase) -> InlineKeyboardMarkup:
@@ -147,28 +150,29 @@ def build_help_keyboard(phase: MenuPhase) -> InlineKeyboardMarkup:
     rows: list[list[InlineKeyboardButton]] = []
 
     if not phase["is_approved"]:
-        rows.append(_row(("📨 Request access", "request"), ("💱 Exchange rates", "change")))
+        rows.append(_row((_("📨 Request access"), "request"), (_("💱 Exchange rates"), "change")))
+        rows.append(_row((_("🌐 Language"), "language")))
     elif not phase["has_profile"]:
-        rows.append(_row(("📝 Enroll", "enroll"), ("🗑 Unenroll", "unenroll")))
-        rows.append(_row(("💱 Exchange rates", "change")))
+        rows.append(_row((_("📝 Enroll"), "enroll"), (_("🗑 Unenroll"), "unenroll")))
+        rows.append(_row((_("💱 Exchange rates"), "change"), (_("🌐 Language"), "language")))
     else:
-        rows.append(_header("🚗 Vehicle checks"))
+        rows.append(_header(_("🚗 Vehicle checks")))
         # Roughly the order of the daily report's sections (scheduler.jobs._build_report).
-        rows.append(_row(("🚨 Fines", "fines"), ("🚗 Driver", "driver")))
-        rows.append(_row(("🚙 Plate", "plate"), ("🧾 GTP", "gtp")))
-        rows.append(_row(("🛡 MTPL", "mtpl"), ("🛣 Vignette", "vignette")))
-        rows.append(_row(("🔒 Clamp", "clamp"), ("🅿 Sticker", "sticker")))
-        rows.append(_header("⚙️ Account"))
-        rows.append(_row(("🚘 My vehicles", "vehicles"), ("🚗 Vehicle data", "vehicle")))
+        rows.append(_row((_("🚨 Fines"), "fines"), (_("🚗 Driver"), "driver")))
+        rows.append(_row((_("🚙 Plate"), "plate"), (_("🧾 GTP"), "gtp")))
+        rows.append(_row((_("🛡 MTPL"), "mtpl"), (_("🛣 Vignette"), "vignette")))
+        rows.append(_row((_("🔒 Clamp"), "clamp"), (_("🅿 Sticker"), "sticker")))
+        rows.append(_header(_("⚙️ Account")))
+        rows.append(_row((_("🚘 My vehicles"), "vehicles"), (_("🚗 Vehicle data"), "vehicle")))
         # "cmd:enroll" re-runs the /enroll wizard, which then only updates personal data.
-        rows.append(_row(("📝 Update info", "enroll"), ("🗑 Unenroll", "unenroll")))
-        rows.append(_row(("👤 My info", "myinfo"), ("💱 Exchange rates", "change")))
-        rows.append(_row(("🔔 Alerts", "alerts")))
+        rows.append(_row((_("📝 Update info"), "enroll"), (_("🗑 Unenroll"), "unenroll")))
+        rows.append(_row((_("👤 My info"), "myinfo"), (_("💱 Exchange rates"), "change")))
+        rows.append(_row((_("🔔 Alerts"), "alerts"), (_("🌐 Language"), "language")))
 
     if phase["is_admin"]:
-        rows.append(_header("🛠 Admin"))
-        rows.append(_row(("✅ Pending", "pending"), ("👥 Users", "users")))
-        rows.append(_row(("🌐 My IP", "myip"), ("📋 Brief", "brief")))
+        rows.append(_header(_("🛠 Admin")))
+        rows.append(_row((_("✅ Pending"), "pending"), (_("👥 Users"), "users")))
+        rows.append(_row((_("🌐 My IP"), "myip"), (_("📋 Brief"), "brief")))
 
     rows.append(all_commands_row())
 
@@ -202,8 +206,8 @@ async def menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     query = require(update.callback_query, "callback_query")
 
     # "cmd:<name>" or "cmd:<name>:<arg>" — the optional arg becomes the command's argument.
-    _, _, rest = (query.data or "").partition(":")
-    action, _, arg = rest.partition(":")
+    rest = (query.data or "").partition(":")[2]
+    action, _sep, arg = rest.partition(":")
     handler = _dispatch_table().get(action)
     if handler is None:
         logger.warning("Unknown menu button callback_data=%s", query.data)
@@ -216,7 +220,7 @@ async def menu_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     message = query.message
     if not isinstance(message, Message):
         logger.warning("Menu button tapped on an inaccessible message: %s", query.data)
-        await query.answer("This menu has expired. Send /help again.", show_alert=True)
+        await query.answer(_("This menu has expired. Send /help again."), show_alert=True)
         return
 
     await query.answer()

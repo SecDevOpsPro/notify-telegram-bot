@@ -16,6 +16,7 @@ from __future__ import annotations
 import logging
 import time
 from dataclasses import dataclass, field
+from enum import StrEnum
 from typing import Any
 
 import httpx
@@ -24,7 +25,14 @@ from notify_bot import config
 from notify_bot.dates import format_date, parse_datetime
 from notify_bot.errors import ServiceError
 from notify_bot.metrics import track_service
-from notify_bot.translation import ENGINE_TYPES, translate, translate_color
+from notify_bot.services.parsing import (
+    Color,
+    EngineType,
+    codes_of,
+    parse_code,
+    parse_color,
+    parse_engine,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -145,6 +153,18 @@ def _clean_date(value: str | None) -> str | None:
     return value.strip() or None
 
 
+# ── Codes ─────────────────────────────────────────────────────────────────────
+
+
+class ValidityType(StrEnum):
+    """The vignette API's ``validityType`` codes."""
+
+    ANNUAL = "annual"
+
+
+_VALIDITY_TYPES = codes_of(ValidityType)
+
+
 # ── Data classes ──────────────────────────────────────────────────────────────
 
 
@@ -176,7 +196,7 @@ class BoleronVignetteInfo:
     valid_from: str | None = None
     valid_to: str | None = None
     price: str | None = None
-    validity_type: str | None = None
+    validity_type: ValidityType | str | None = None  # a str is a value the bot doesn't know yet
 
 
 @dataclass(frozen=True, slots=True)
@@ -202,10 +222,10 @@ class VehicleData:
     first_reg_date: str | None = None
     build_year: int | None = None
     vin: str | None = None
-    engine: str | None = None  # translated to Latin
+    engine: EngineType | str | None = None  # a str is an engine type the bot doesn't know
     engine_cc: int | None = None
     power_kw: int | None = None
-    color: str | None = None  # translated to Latin
+    color: Color | str | None = None  # a str is a color the bot doesn't know
     vehicle_class: str | None = None
     seats: int | None = None
     leasing: bool = False
@@ -266,7 +286,7 @@ async def check_vignette_boleron(car_no: str) -> BoleronVignetteInfo:
         valid_from=_clean_date(data.get("validityStartFormatted")),
         valid_to=_clean_date(data.get("validityEndFormatted")),
         price=data.get("vignettePrice"),
-        validity_type=data.get("validityType"),
+        validity_type=parse_code(data.get("validityType"), _VALIDITY_TYPES),
     )
 
 
@@ -287,10 +307,10 @@ async def check_vehicle_data(*, car_no: str, talon_no: str) -> VehicleData:
         first_reg_date=data.get("firstRegDate"),
         build_year=data.get("buildYear"),
         vin=data.get("vin"),
-        engine=translate(data.get("engine"), ENGINE_TYPES),
+        engine=parse_engine(data.get("engine")),
         engine_cc=data.get("engineDisplacement") or data.get("engineVolume"),
         power_kw=data.get("power"),
-        color=translate_color(data.get("vehicleColorName")),
+        color=parse_color(data.get("vehicleColorName")),
         vehicle_class=data.get("vehicleClass"),
         seats=data.get("seatsDetail"),
         leasing=bool(data.get("leasing")),

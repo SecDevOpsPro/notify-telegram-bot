@@ -9,6 +9,7 @@ from urllib.parse import quote_plus
 
 import pytest
 
+from notify_bot.i18n import current_language
 from notify_bot.scheduler.jobs import (
     _build_report,
     _Report,
@@ -26,7 +27,13 @@ from notify_bot.services.boleron import (
     MtplInfo,
 )
 from notify_bot.services.mvr import MVRApiError, Obligation
-from notify_bot.services.sofiatraffic import ClampInfo, SofiaTrafficError, StickerInfo
+from notify_bot.services.sofiatraffic import (
+    ClampInfo,
+    SofiaTrafficError,
+    StickerInfo,
+    StickerType,
+    Zone,
+)
 
 PLATE = "XH2856"
 OTHER_PLATE = "CB1234AB"
@@ -190,7 +197,6 @@ async def test_licence_obligations_section_included_when_obligations_found():
     units = [
         Obligation(
             unit_group=1,
-            unit_group_label="Road Traffic Act and/or Insurance Code",
             obligations=["Unpaid fine"],
         )
     ]
@@ -201,11 +207,7 @@ async def test_licence_obligations_section_included_when_obligations_found():
 
 @pytest.mark.asyncio
 async def test_licence_obligations_section_hidden_when_clean():
-    units = [
-        Obligation(
-            unit_group=1, unit_group_label="Road Traffic Act and/or Insurance Code", obligations=[]
-        )
-    ]
+    units = [Obligation(unit_group=1, obligations=[])]
     with _patched(licence=AsyncMock(return_value=units)):
         message = await _report_text(_FULL_USER)
     assert "🪪 <b>By driving licence:</b>" not in message
@@ -226,7 +228,6 @@ async def test_plate_obligations_section_included_when_obligations_found():
     units = [
         Obligation(
             unit_group=1,
-            unit_group_label="Road Traffic Act and/or Insurance Code",
             obligations=["Unpaid fine"],
         )
     ]
@@ -237,11 +238,7 @@ async def test_plate_obligations_section_included_when_obligations_found():
 
 @pytest.mark.asyncio
 async def test_plate_obligations_section_hidden_when_clean():
-    units = [
-        Obligation(
-            unit_group=1, unit_group_label="Road Traffic Act and/or Insurance Code", obligations=[]
-        )
-    ]
+    units = [Obligation(unit_group=1, obligations=[])]
     with _patched(plate=AsyncMock(return_value=units)):
         message = await _report_text(_FULL_USER)
     assert "🚗 <b>By vehicle plate" not in message
@@ -320,14 +317,14 @@ async def test_report_includes_active_parking_sticker():
         status="ACTIVE",
         valid_from="2026-01-30T00:00:00+02:00",
         valid_to="2999-01-30T00:00:00+02:00",
-        zone="Синя зона",
-        sticker_type="Annual",
+        zone=Zone.BLUE,
+        sticker_type=StickerType.ANNUAL,
     )
     with _patched(sticker=AsyncMock(return_value=sticker)):
         message = await _report_text(_FULL_USER)
-    assert "🅿️ <b>Parking sticker:</b>\n✅ Status: ACTIVE" in message
+    assert "🅿️ <b>Parking sticker:</b>\n✅ Status: Active" in message
     assert "📅 Ends: 30.01.2999" in message
-    assert "📍 Zone: Синя зона" in message
+    assert "📍 Zone: Blue zone" in message
     assert "📋 Type: Annual" in message
 
 
@@ -505,7 +502,7 @@ async def test_traffic_fines_section_leads_the_report():
 
 @pytest.mark.asyncio
 async def test_report_sections_in_order():
-    units = [Obligation(unit_group=1, unit_group_label="KAT", obligations=["Unpaid fine"])]
+    units = [Obligation(unit_group=1, obligations=["Unpaid fine"])]
     clamp = ClampInfo(plate=PLATE, found=True, clamped=True)
     with _patched(
         licence=AsyncMock(return_value=units),
@@ -536,7 +533,7 @@ async def test_fines_present_with_discount():
     with _patched(fines=AsyncMock(return_value=fines)):
         message = await _report_text(_FULL_USER)
     assert "🚔 <b>Traffic Fines:</b>" in message
-    assert "❌ 2 fine(s) — Total: 100.00 €" in message
+    assert "❌ 2 fines — Total: 100.00 €" in message
     assert "💸 With discount: 70.00 €" in message
 
 
@@ -558,7 +555,6 @@ async def test_fines_error_still_shows_section():
 
 _FINE_GROUP = Obligation(
     unit_group=1,
-    unit_group_label="Road Traffic Act and/or Insurance Code",
     obligations=[{"amount": 51.13, "iban": "BG64BNBG96613100147701", "currency": "EUR"}],
 )
 
@@ -947,3 +943,20 @@ async def test_retry_button_keeps_the_plate_without_it_in_the_title():
         report = await _build_report(_FULL_USER)
     assert "🛡️ <b>Civil Liability / MTPL:</b>" in report.text
     assert any(b.callback_data == f"cmd:mtpl:{PLATE}" for b in report.buttons)
+
+
+# ── Language ─────────────────────────────────────────────────────────────────
+
+
+@pytest.mark.parametrize(("language", "expected"), [("bg", "bg"), (None, "en")])
+async def test_report_is_composed_in_the_users_language(language, expected):
+    seen: list[str] = []
+
+    async def compose(user):
+        seen.append(current_language())
+
+    with patch("notify_bot.scheduler.jobs._compose_report", compose):
+        await _build_report({**_FULL_USER, "language": language})
+
+    assert seen == [expected]
+    assert current_language() == "en"

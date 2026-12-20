@@ -20,6 +20,7 @@ graph TD
 
         subgraph handlers["handlers/"]
             HC["common.py<br/>/start /help /request"]
+            HLA["language.py<br/>/language, per-update language"]
             HA["admin.py<br/>/approve /deny /pending /users"]
             HE["enroll.py<br/>/enroll wizard /myinfo /unenroll"]
             HV["vehicles.py<br/>/vehicles /addvehicle"]
@@ -49,6 +50,7 @@ graph TD
     RB --> JQ
     handlers --> MW
     handlers --> DB
+    HLA --> I18N["i18n.py<br/>gettext _()"]
     MW --> DB
     HO --> SMVR
     HO --> SBG
@@ -89,11 +91,14 @@ graph LR
     root --> pb["payment_buttons.py — copy and fines-shortcut keyboards"]
     root --> upd["updates.py — require(), HandlerCallback"]
     root --> dt["dates.py — API date parsing and formatting"]
-    root --> tr["translation.py — offline Bulgarian to English"]
+    root --> i18n["i18n.py — gettext _() and per-request language"]
+    root --> lb["labels.py — translated labels for API codes"]
+    root --> loc["locale/ — gettext .pot and per-language .po catalogs"]
     root --> rc["report_checks.py — daily report checks and applicability"]
 
     root --> h["handlers/"]
     h --> hc["common.py — /start /help /request"]
+    h --> hla["language.py — /language, per-update language"]
     h --> ha["admin.py — /approve /deny /pending /users"]
     h --> he["enroll.py — /enroll wizard /myinfo /unenroll"]
     h --> hv["vehicles.py — /vehicles /addvehicle"]
@@ -109,6 +114,7 @@ graph LR
     s --> sb["bgtoll.py — e-Vignette async client"]
     s --> sb2["sofiatraffic.py — Sofia Parking async client"]
     s --> sbo["boleron.py — GTP / MTPL / fines / vehicle data async client"]
+    s --> sp["parsing.py — API values to language-neutral codes"]
 
     root --> sk["scheduler/"]
     sk --> sj["jobs.py — daily_obligations_report"]
@@ -138,6 +144,7 @@ erDiagram
         TEXT    username
         TEXT    first_name
         TEXT    status
+        TEXT    language
         TEXT    created_at
         TEXT    updated_at
     }
@@ -176,6 +183,11 @@ erDiagram
 every other check is on. `plate` is the vehicle, or `''` for the personal checks.
 
 `status` values: `pending` · `approved` · `denied`
+
+`users.language` is the language picked with `/language` (`en`, `bg`, `es`), or
+`NULL` if the user hasn't picked one: the bot then uses their Telegram app
+language when supported, else `DEFAULT_LANGUAGE`. A new user's Telegram language
+is stored on `/start` / `/request` if the bot supports it.
 
 Profile and vehicle fields are **nullable** in the schema, but the wizards require
 each value unless one is already saved.
@@ -325,6 +337,7 @@ See [api-sofiatraffic.md](api-sofiatraffic.md) for full API reference.
 | `LOG_FILE_MAX_BYTES` | | `100000` | Size at which the error log rotates |
 | `LOG_FILE_BACKUP_COUNT` | | `1` | Rotated error logs to keep |
 | `DAILY_REPORT_TIME` | | `08:00` | Daily report time in `HH:MM` UTC |
+| `DEFAULT_LANGUAGE` | | `en` | Language (`en`, `bg`, `es`) for users who haven't picked one with `/language` and whose Telegram app language isn't supported |
 | `LOGLEVEL` | | `INFO` | Python logging level |
 | `METRICS_PORT` | | `8000` | Prometheus `/metrics` port (`0` disables it) |
 | `METRICS_ADDR` | | `0.0.0.0` | Interface the metrics endpoint binds to |
@@ -344,6 +357,7 @@ See [api-sofiatraffic.md](api-sofiatraffic.md) for full API reference.
 | `/start` | `common.py` | Welcome message; shows approval status |
 | `/help` | `common.py` | List all commands |
 | `/request` | `common.py` | Request access from the admin |
+| `/language` | `language.py` | Choose the bot's language |
 | `/change` | `eur.py` | Cuban informal exchange rates with spread, trend, CADECA and a 90-day chart — public data |
 | `/change detailed` | `eur.py` | The same, plus a separate crypto section (USDT, BTC, TRX) |
 

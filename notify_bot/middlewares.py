@@ -8,6 +8,7 @@ from telegram import CallbackQuery, Update
 from telegram.ext import ContextTypes
 
 from notify_bot import db
+from notify_bot.i18n import _
 from notify_bot.updates import HandlerCallback
 
 
@@ -48,8 +49,10 @@ def require_approved[T](handler: HandlerCallback[T]) -> HandlerCallback[T | None
             if query is not None:
                 await query.answer()
             await message.reply_text(
-                "⛔ You don't have access to this command.\n"
-                "Use /request to ask the admin for access."
+                _(
+                    "⛔ You don't have access to this command.\n"
+                    "Use /request to ask the admin for access."
+                )
             )
             return None
 

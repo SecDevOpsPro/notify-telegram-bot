@@ -70,7 +70,7 @@ def _fine(number: str) -> dict:
 
 
 def _units(*obligations) -> list[Obligation]:
-    return [Obligation(unit_group=1, unit_group_label="x", obligations=list(obligations))]
+    return [Obligation(unit_group=1, obligations=list(obligations))]
 
 
 def _update() -> MagicMock:

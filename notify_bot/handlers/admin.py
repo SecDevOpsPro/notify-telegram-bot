@@ -25,22 +25,20 @@ from telegram.ext import ContextTypes
 
 from notify_bot import config, db
 from notify_bot.errors import format_error
+from notify_bot.handlers.language import language_of
+from notify_bot.i18n import _, use_language
 from notify_bot.scheduler.jobs import send_user_report_now
 from notify_bot.updates import HandlerCallback, require
 
 logger = logging.getLogger(__name__)
 
-_APPROVED_MSG = (
-    "✅ Your access has been approved!\n"
-    "Use /enroll (or tap the button below) to save your personal data "
-    "(ID, licence, plate), then /help to see all available commands."
-)
 
-_ENROLL_KEYBOARD = InlineKeyboardMarkup(
-    [[InlineKeyboardButton("📝 Enroll your data", callback_data="cmd:enroll")]]
-)
+def _not_authorised() -> str:
+    return _("⛔ Not authorised.")
 
-_NOT_AUTHORISED_MSG = "⛔ Not authorised."
+
+def _invalid_user_id() -> str:
+    return _("❌ Invalid user ID.")
 
 
 def _is_admin(user_id: int) -> bool:
@@ -54,24 +52,40 @@ def admin(handler: HandlerCallback[None]) -> HandlerCallback[None]:
     async def wrapper(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         user = require(update.effective_user, "effective_user")
         if not _is_admin(user.id):
-            await require(update.message, "message").reply_text(_NOT_AUTHORISED_MSG)
+            await require(update.message, "message").reply_text(_not_authorised())
             return
         await handler(update, context)
 
     return wrapper
 
 
-async def _notify_user(
-    context: ContextTypes.DEFAULT_TYPE,
-    user_id: int,
-    text: str,
-    reply_markup: InlineKeyboardMarkup | None = None,
-) -> None:
-    """Best-effort DM to a user; logs and ignores any error."""
+async def _notify_user(context: ContextTypes.DEFAULT_TYPE, user_id: int, *, approved: bool) -> None:
+    """Best-effort DM telling a user their request's outcome, in their language."""
+    with use_language(await language_of(user_id)):
+        if approved:
+            text = _(
+                "✅ Your access has been approved!\n"
+                "Use /enroll (or tap the button below) to save your personal data "
+                "(ID, licence, plate), then /help to see all available commands."
+            )
+            reply_markup: InlineKeyboardMarkup | None = InlineKeyboardMarkup(
+                [[InlineKeyboardButton(_("📝 Enroll your data"), callback_data="cmd:enroll")]]
+            )
+        else:
+            text = _("❌ Your access request was denied.")
+            reply_markup = None
     try:
         await context.bot.send_message(chat_id=user_id, text=text, reply_markup=reply_markup)
     except Exception:
         logger.warning("Could not DM user %s", user_id)
+
+
+def _user_lines(users: list[db.UserRow]) -> str:
+    return "\n".join(
+        f"• {html.escape(u['first_name'] or '')} "
+        f"(@{html.escape(u.get('username') or 'N/A')}) — <code>{u['user_id']}</code>"
+        for u in users
+    )
 
 
 # ── Text commands ─────────────────────────────────────────────────────────────
@@ -83,13 +97,13 @@ async def approve_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     message = require(update.message, "message")
     caller = require(update.effective_user, "effective_user")
     if not context.args:
-        await message.reply_text("Usage: /approve <user_id>")
+        await message.reply_text(_("Usage: /approve <user_id>"))
         return
 
     try:
         target_id = int(context.args[0])
     except ValueError:
-        await message.reply_text("❌ Invalid user ID.")
+        await message.reply_text(_invalid_user_id())
         return
 
     try:
@@ -97,16 +111,14 @@ async def approve_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     except Exception as exc:
         logger.exception("Failed to approve user_id=%s", target_id)
         await message.reply_html(
-            format_error(
-                caller.id,
-                "⚠️ Something went wrong while approving that user.",
-                exc,
-            )
+            format_error(caller.id, _("⚠️ Something went wrong while approving that user."), exc)
         )
         return
 
-    await message.reply_text(f"✅ User <code>{target_id}</code> approved.", parse_mode="HTML")
-    await _notify_user(context, target_id, _APPROVED_MSG, reply_markup=_ENROLL_KEYBOARD)
+    await message.reply_text(
+        _("✅ User <code>{user_id}</code> approved.").format(user_id=target_id), parse_mode="HTML"
+    )
+    await _notify_user(context, target_id, approved=True)
 
 
 @admin
@@ -115,13 +127,13 @@ async def deny_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     message = require(update.message, "message")
     caller = require(update.effective_user, "effective_user")
     if not context.args:
-        await message.reply_text("Usage: /deny <user_id>")
+        await message.reply_text(_("Usage: /deny <user_id>"))
         return
 
     try:
         target_id = int(context.args[0])
     except ValueError:
-        await message.reply_text("❌ Invalid user ID.")
+        await message.reply_text(_invalid_user_id())
         return
 
     try:
@@ -129,16 +141,14 @@ async def deny_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     except Exception as exc:
         logger.exception("Failed to deny user_id=%s", target_id)
         await message.reply_html(
-            format_error(
-                caller.id,
-                "⚠️ Something went wrong while denying that user.",
-                exc,
-            )
+            format_error(caller.id, _("⚠️ Something went wrong while denying that user."), exc)
         )
         return
 
-    await message.reply_text(f"❌ User <code>{target_id}</code> denied.", parse_mode="HTML")
-    await _notify_user(context, target_id, "❌ Your access request was denied.")
+    await message.reply_text(
+        _("❌ User <code>{user_id}</code> denied.").format(user_id=target_id), parse_mode="HTML"
+    )
+    await _notify_user(context, target_id, approved=False)
 
 
 @admin
@@ -147,16 +157,13 @@ async def pending_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     message = require(update.message, "message")
     users = await db.list_users_by_status("pending")
     if not users:
-        await message.reply_text("No pending access requests.")
+        await message.reply_text(_("No pending access requests."))
         return
 
-    lines = [
-        f"• {html.escape(u['first_name'] or '')} "
-        f"(@{html.escape(u.get('username') or 'N/A')}) — <code>{u['user_id']}</code>"
-        for u in users
-    ]
     await message.reply_html(
-        "⏳ <b>Pending requests</b> (/approve &lt;id&gt; to approve):\n\n" + "\n".join(lines)
+        _("⏳ <b>Pending requests</b> (/approve &lt;id&gt; to approve):")
+        + "\n\n"
+        + _user_lines(users)
     )
 
 
@@ -166,15 +173,10 @@ async def users_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     message = require(update.message, "message")
     users = await db.list_users_by_status("approved")
     if not users:
-        await message.reply_text("No approved users yet.")
+        await message.reply_text(_("No approved users yet."))
         return
 
-    lines = [
-        f"• {html.escape(u['first_name'] or '')} "
-        f"(@{html.escape(u.get('username') or 'N/A')}) — <code>{u['user_id']}</code>"
-        for u in users
-    ]
-    await message.reply_html("✅ <b>Approved users:</b>\n\n" + "\n".join(lines))
+    await message.reply_html(_("✅ <b>Approved users:</b>") + "\n\n" + _user_lines(users))
 
 
 @admin
@@ -182,17 +184,19 @@ async def debug_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """/debug <user_id> — grant a user admin-level verbose error detail."""
     message = require(update.message, "message")
     if not context.args:
-        await message.reply_text("Usage: /debug <user_id>")
+        await message.reply_text(_("Usage: /debug <user_id>"))
         return
 
     try:
         target_id = int(context.args[0])
     except ValueError:
-        await message.reply_text("❌ Invalid user ID.")
+        await message.reply_text(_invalid_user_id())
         return
 
     config.add_debug_user(target_id)
-    await message.reply_text(f"🐛 User {target_id} now gets verbose error detail.")
+    await message.reply_text(
+        _("🐛 User {user_id} now gets verbose error detail.").format(user_id=target_id)
+    )
 
 
 @admin
@@ -200,19 +204,23 @@ async def undebug_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
     """/undebug <user_id> — revoke verbose error detail from a user."""
     message = require(update.message, "message")
     if not context.args:
-        await message.reply_text("Usage: /undebug <user_id>")
+        await message.reply_text(_("Usage: /undebug <user_id>"))
         return
 
     try:
         target_id = int(context.args[0])
     except ValueError:
-        await message.reply_text("❌ Invalid user ID.")
+        await message.reply_text(_invalid_user_id())
         return
 
     if config.remove_debug_user(target_id):
-        await message.reply_text(f"🐛 User {target_id} no longer gets verbose error detail.")
+        await message.reply_text(
+            _("🐛 User {user_id} no longer gets verbose error detail.").format(user_id=target_id)
+        )
     else:
-        await message.reply_text(f"ℹ️ User {target_id} wasn't in the debug list.")
+        await message.reply_text(
+            _("ℹ️ User {user_id} wasn't in the debug list.").format(user_id=target_id)
+        )
 
 
 @admin
@@ -230,7 +238,7 @@ async def brief_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         try:
             target_id = int(context.args[0])
         except ValueError:
-            await message.reply_text("❌ Invalid user ID.")
+            await message.reply_text(_invalid_user_id())
             return
     else:
         target_id = caller.id
@@ -242,39 +250,42 @@ async def brief_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         logger.exception("Failed to load user/profile for user_id=%s", target_id)
         await message.reply_html(
             format_error(
-                caller.id,
-                "⚠️ Something went wrong while loading that user's data.",
-                exc,
+                caller.id, _("⚠️ Something went wrong while loading that user's data."), exc
             )
         )
         return
 
     if not user or user["status"] != "approved":
-        await message.reply_text("❌ That user is not approved.")
+        await message.reply_text(_("❌ That user is not approved."))
         return
     if data is None:
-        await message.reply_text("❌ That user has no profile data saved.")
+        await message.reply_text(_("❌ That user has no profile data saved."))
         return
 
-    await message.reply_text(f"⏳ Running report for <code>{target_id}</code>…", parse_mode="HTML")
+    await message.reply_text(
+        _("⏳ Running report for <code>{user_id}</code>…").format(user_id=target_id),
+        parse_mode="HTML",
+    )
     try:
         sent = await send_user_report_now(context, data)
     except Exception as exc:
         logger.exception("Failed to run report for user_id=%s", target_id)
         await message.reply_html(
-            format_error(
-                caller.id,
-                "⚠️ Something went wrong while running that report.",
-                exc,
-            )
+            format_error(caller.id, _("⚠️ Something went wrong while running that report."), exc)
         )
         return
 
     if sent:
-        await message.reply_text(f"✅ Report sent to <code>{target_id}</code>.", parse_mode="HTML")
+        await message.reply_text(
+            _("✅ Report sent to <code>{user_id}</code>.").format(user_id=target_id),
+            parse_mode="HTML",
+        )
     else:
         await message.reply_text(
-            f"ℹ️ Nothing to report for <code>{target_id}</code> right now.", parse_mode="HTML"
+            _("ℹ️ Nothing to report for <code>{user_id}</code> right now.").format(
+                user_id=target_id
+            ),
+            parse_mode="HTML",
         )
 
 
@@ -287,10 +298,12 @@ async def myip_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
             resp = await client.get("https://api.ipify.org")
             resp.raise_for_status()
             ip = resp.text.strip()
-        await message.reply_text(f"🌐 Public IP: <code>{ip}</code>", parse_mode="HTML")
+        await message.reply_text(
+            _("🌐 Public IP: <code>{ip}</code>").format(ip=ip), parse_mode="HTML"
+        )
     except Exception as exc:
         logger.warning("Failed to fetch public IP: %s", exc)
-        await message.reply_text("⚠️ Could not determine public IP.")
+        await message.reply_text(_("⚠️ Could not determine public IP."))
 
 
 # ── Inline callback ───────────────────────────────────────────────────────────
@@ -303,14 +316,14 @@ async def approval_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) 
 
     caller = require(update.effective_user, "effective_user")
     if not _is_admin(caller.id):
-        await query.edit_message_text(_NOT_AUTHORISED_MSG)
+        await query.edit_message_text(_not_authorised())
         return
 
     try:
         action, target_id_str = (query.data or "").split(":", 1)
         target_id = int(target_id_str)
     except ValueError:
-        await query.edit_message_text("⚠️ Malformed callback data.")
+        await query.edit_message_text(_("⚠️ Malformed callback data."))
         return
 
     try:
@@ -319,24 +332,22 @@ async def approval_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     except Exception as exc:
         logger.exception("Failed to set status via callback for user_id=%s", target_id)
         await query.edit_message_text(
-            format_error(
-                caller.id,
-                "⚠️ Something went wrong processing that action.",
-                exc,
-            ),
+            format_error(caller.id, _("⚠️ Something went wrong processing that action."), exc),
             parse_mode="HTML",
         )
         return
 
     if action == "approve":
         await query.edit_message_text(
-            f"✅ Approved user <code>{target_id}</code>.", parse_mode="HTML"
+            _("✅ Approved user <code>{user_id}</code>.").format(user_id=target_id),
+            parse_mode="HTML",
         )
-        await _notify_user(context, target_id, _APPROVED_MSG, reply_markup=_ENROLL_KEYBOARD)
+        await _notify_user(context, target_id, approved=True)
     elif action == "deny":
         await query.edit_message_text(
-            f"❌ Denied user <code>{target_id}</code>.", parse_mode="HTML"
+            _("❌ Denied user <code>{user_id}</code>.").format(user_id=target_id),
+            parse_mode="HTML",
         )
-        await _notify_user(context, target_id, "❌ Your access request was denied.")
+        await _notify_user(context, target_id, approved=False)
     else:
-        await query.edit_message_text("⚠️ Unknown action.")
+        await query.edit_message_text(_("⚠️ Unknown action."))

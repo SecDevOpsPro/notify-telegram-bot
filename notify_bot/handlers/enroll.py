@@ -37,6 +37,8 @@ from telegram.warnings import PTBUserWarning
 
 from notify_bot import db
 from notify_bot.errors import format_error
+from notify_bot.formatting import align_fields
+from notify_bot.i18n import _
 from notify_bot.middlewares import require_approved
 from notify_bot.updates import require
 
@@ -111,7 +113,7 @@ async def _current_talon(
     user_data = _user_data(context)
     if "enroll_talon" in user_data:
         return user_data["enroll_talon"], False
-    plate, _ = await _current_value(context, user_id, "enroll_plate", "vehicle_plate")
+    plate, _saved = await _current_value(context, user_id, "enroll_plate", "vehicle_plate")
     vehicle = await db.get_vehicle(user_id, plate) if plate else None
     return (vehicle["talon_no"] if vehicle else None), True
 
@@ -121,7 +123,12 @@ def _format_current(raw: str | None, is_saved: bool) -> str:
         return "—"
     if is_saved:
         return f"<code>{raw}</code>"
-    return f"<code>{raw}</code> ⚠️ <i>not yet saved</i>"
+    return f"<code>{raw}</code> " + _("⚠️ <i>not yet saved</i>")
+
+
+def _code(value: str | None) -> str:
+    """A saved value for display: monospaced, or a dash when it's missing."""
+    return f"<code>{value or '—'}</code>"
 
 
 def _skip_hint_and_keyboard(has_value: bool, has_back: bool) -> tuple[str, InlineKeyboardMarkup]:
@@ -129,21 +136,38 @@ def _skip_hint_and_keyboard(has_value: bool, has_back: bool) -> tuple[str, Inlin
     so skipping isn't offered — only Back (if not on step 1) and Cancel are."""
     row: list[InlineKeyboardButton] = []
     if has_back:
-        row.append(InlineKeyboardButton("⬅ Back", callback_data="enroll:back"))
+        row.append(InlineKeyboardButton(_("⬅ Back"), callback_data="enroll:back"))
     if has_value:
-        row.append(InlineKeyboardButton("⏭ Skip", callback_data="enroll:skip"))
-    row.append(InlineKeyboardButton("❌ Cancel", callback_data="enroll:cancel"))
+        row.append(InlineKeyboardButton(_("⏭ Skip"), callback_data="enroll:skip"))
+    row.append(InlineKeyboardButton(_("❌ Cancel"), callback_data="enroll:cancel"))
 
-    lead = (
-        "Send /skip to keep the current value"
-        if has_value
-        else "This field has no saved value yet — please enter one"
-    )
-    options = ["/back to go to the previous step"] if has_back else []
-    options.append("/cancel to quit")
-    hint = f"{lead}, " + ", ".join(options) + " — or tap the buttons below."
+    # Whole sentences, not joined fragments, so each translates naturally.
+    if has_value and has_back:
+        hint = _(
+            "Send /skip to keep the current value, /back to go to the previous step, "
+            "/cancel to quit — or tap the buttons below."
+        )
+    elif has_value:
+        hint = _(
+            "Send /skip to keep the current value, /cancel to quit — or tap the buttons below."
+        )
+    elif has_back:
+        hint = _(
+            "This field has no saved value yet — please enter one, /back to go to the "
+            "previous step, /cancel to quit — or tap the buttons below."
+        )
+    else:
+        hint = _(
+            "This field has no saved value yet — please enter one, /cancel to quit — "
+            "or tap the buttons below."
+        )
 
     return hint, InlineKeyboardMarkup([row])
+
+
+def _retry_hint(can_skip: object) -> str:
+    """What to do after invalid input: skip, when there's a value to keep, else cancel."""
+    return _("Try again or /skip.") if can_skip else _("Try again, or /cancel to quit.")
 
 
 # ── Entry point ───────────────────────────────────────────────────────────────
@@ -174,7 +198,7 @@ def _has_vehicles(context: ContextTypes.DEFAULT_TYPE) -> bool:
 def _step(context: ContextTypes.DEFAULT_TYPE, step: int) -> str:
     """The "Step n of N" heading — only 2 steps once the user has a vehicle."""
     total = 2 if _has_vehicles(context) else 4
-    return f"📋 <b>Enrollment Wizard</b> — Step {step} of {total}"
+    return _("📋 <b>Enrollment Wizard</b> — Step {step} of {total}").format(step=step, total=total)
 
 
 async def _ask_national_id(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
@@ -182,9 +206,13 @@ async def _ask_national_id(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     hint, keyboard = _skip_hint_and_keyboard(bool(raw), has_back=False)
 
     await _reply_target(update).reply_html(
-        f"{_step(context, 1)}\n\n"
-        f"Current National ID: {_format_current(raw, is_saved)}\n\n"
-        f"Please enter your <b>National ID (EGN)</b> — 10 digits.\n{hint}",
+        _step(context, 1)
+        + "\n\n"
+        + _("Current National ID: {value}").format(value=_format_current(raw, is_saved))
+        + "\n\n"
+        + _("Please enter your <b>National ID (EGN)</b> — 10 digits.")
+        + "\n"
+        + hint,
         reply_markup=keyboard,
     )
     return ASK_NATIONAL_ID
@@ -197,11 +225,12 @@ async def received_national_id(update: Update, context: ContextTypes.DEFAULT_TYP
     message = require(update.message, "message")
     text = require(message.text, "text").strip()
     if not _EGN_RE.match(text):
-        can_skip, _ = await _current_value(
+        can_skip, _saved = await _current_value(
             context, _uid(update), "enroll_national_id", "national_id"
         )
-        retry_hint = "Try again or /skip." if can_skip else "Try again, or /cancel to quit."
-        await message.reply_text(f"❌ Invalid EGN — must be exactly 10 digits.  {retry_hint}")
+        await message.reply_text(
+            _("❌ Invalid EGN — must be exactly 10 digits.") + "  " + _retry_hint(can_skip)
+        )
         return ASK_NATIONAL_ID
 
     _user_data(context)["enroll_national_id"] = text
@@ -210,10 +239,13 @@ async def received_national_id(update: Update, context: ContextTypes.DEFAULT_TYP
 
 async def skip_national_id(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     await _ack_callback(update)
-    raw, _ = await _current_value(context, _uid(update), "enroll_national_id", "national_id")
+    raw, _saved = await _current_value(context, _uid(update), "enroll_national_id", "national_id")
     if not raw:
         await _reply_target(update).reply_text(
-            "❌ You don't have a saved National ID to skip — please enter one, or /cancel to quit."
+            _(
+                "❌ You don't have a saved National ID to skip — "
+                "please enter one, or /cancel to quit."
+            )
         )
         return ASK_NATIONAL_ID
     return await _ask_licence(update, context)
@@ -229,10 +261,16 @@ async def _ask_licence(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
     hint, keyboard = _skip_hint_and_keyboard(bool(raw), has_back=True)
 
     await _reply_target(update).reply_html(
-        f"{_step(context, 2)}\n\n"
-        f"Current Driving Licence: {_format_current(raw, is_saved)}\n\n"
-        "Please enter your <b>Driving Licence number</b> (digits only, or 2 letters + 7 digits "
-        f"e.g. <code>DA2123456</code>).\n{hint}",
+        _step(context, 2)
+        + "\n\n"
+        + _("Current Driving Licence: {value}").format(value=_format_current(raw, is_saved))
+        + "\n\n"
+        + _(
+            "Please enter your <b>Driving Licence number</b> (digits only, or 2 letters + "
+            "7 digits e.g. <code>DA2123456</code>)."
+        )
+        + "\n"
+        + hint,
         reply_markup=keyboard,
     )
     return ASK_LICENCE
@@ -245,13 +283,13 @@ async def received_licence(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     message = require(update.message, "message")
     text = require(message.text, "text").strip().upper()
     if not _LICENCE_RE.match(text):
-        can_skip, _ = await _current_value(
+        can_skip, _saved = await _current_value(
             context, _uid(update), "enroll_licence", "driving_licence"
         )
-        retry_hint = "Try again or /skip." if can_skip else "Try again, or /cancel to quit."
         await message.reply_text(
-            "❌ Invalid licence number (5–12 digits, or 2 letters + 7 digits e.g. DA2123456).  "
-            f"{retry_hint}"
+            _("❌ Invalid licence number (5–12 digits, or 2 letters + 7 digits e.g. DA2123456).")
+            + "  "
+            + _retry_hint(can_skip)
         )
         return ASK_LICENCE
 
@@ -261,11 +299,13 @@ async def received_licence(update: Update, context: ContextTypes.DEFAULT_TYPE) -
 
 async def skip_licence(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     await _ack_callback(update)
-    raw, _ = await _current_value(context, _uid(update), "enroll_licence", "driving_licence")
+    raw, _saved = await _current_value(context, _uid(update), "enroll_licence", "driving_licence")
     if not raw:
         await _reply_target(update).reply_text(
-            "❌ You don't have a saved Driving Licence to skip — "
-            "please enter one, or /cancel to quit."
+            _(
+                "❌ You don't have a saved Driving Licence to skip — "
+                "please enter one, or /cancel to quit."
+            )
         )
         return ASK_LICENCE
     return await _after_licence(update, context)
@@ -288,10 +328,16 @@ async def _ask_plate(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     hint, keyboard = _skip_hint_and_keyboard(bool(raw), has_back=True)
 
     await _reply_target(update).reply_html(
-        "📋 <b>Enrollment Wizard</b> — Step 3 of 4\n\n"
-        f"Current Vehicle Plate: {_format_current(raw, is_saved)}\n\n"
-        f"Please enter your <b>vehicle plate</b> (e.g. <code>CB1234AB</code>). "
-        f"You can add more vehicles later with /vehicles.\n{hint}",
+        _step(context, 3)
+        + "\n\n"
+        + _("Current Vehicle Plate: {value}").format(value=_format_current(raw, is_saved))
+        + "\n\n"
+        + _(
+            "Please enter your <b>vehicle plate</b> (e.g. <code>CB1234AB</code>). "
+            "You can add more vehicles later with /vehicles."
+        )
+        + "\n"
+        + hint,
         reply_markup=keyboard,
     )
     return ASK_PLATE
@@ -304,9 +350,12 @@ async def received_plate(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     message = require(update.message, "message")
     text = require(message.text, "text").strip().upper()
     if not PLATE_RE.match(text):
-        can_skip, _ = await _current_value(context, _uid(update), "enroll_plate", "vehicle_plate")
-        retry_hint = "Try again or /skip." if can_skip else "Try again, or /cancel to quit."
-        await message.reply_text(f"❌ Invalid plate format (e.g. CB1234AB).  {retry_hint}")
+        can_skip, _saved = await _current_value(
+            context, _uid(update), "enroll_plate", "vehicle_plate"
+        )
+        await message.reply_text(
+            _("❌ Invalid plate format (e.g. CB1234AB).") + "  " + _retry_hint(can_skip)
+        )
         return ASK_PLATE
 
     _user_data(context)["enroll_plate"] = text
@@ -315,11 +364,13 @@ async def received_plate(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
 
 async def skip_plate(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     await _ack_callback(update)
-    raw, _ = await _current_value(context, _uid(update), "enroll_plate", "vehicle_plate")
+    raw, _saved = await _current_value(context, _uid(update), "enroll_plate", "vehicle_plate")
     if not raw:
         await _reply_target(update).reply_text(
-            "❌ You don't have a saved Vehicle Plate to skip — "
-            "please enter one, or /cancel to quit."
+            _(
+                "❌ You don't have a saved Vehicle Plate to skip — "
+                "please enter one, or /cancel to quit."
+            )
         )
         return ASK_PLATE
     return await _ask_talon(update, context)
@@ -335,9 +386,13 @@ async def _ask_talon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     hint, keyboard = _skip_hint_and_keyboard(bool(raw), has_back=True)
 
     await _reply_target(update).reply_html(
-        "📋 <b>Enrollment Wizard</b> — Step 4 of 4\n\n"
-        f"Current Talon No: {_format_current(raw, is_saved)}\n\n"
-        f"Please enter your <b>Talon number</b> (small registration card, 6–12 digits).\n{hint}",
+        _step(context, 4)
+        + "\n\n"
+        + _("Current Talon No: {value}").format(value=_format_current(raw, is_saved))
+        + "\n\n"
+        + _("Please enter your <b>Talon number</b> (small registration card, 6–12 digits).")
+        + "\n"
+        + hint,
         reply_markup=keyboard,
     )
     return ASK_TALON
@@ -350,9 +405,10 @@ async def received_talon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     message = require(update.message, "message")
     text = require(message.text, "text").strip()
     if not TALON_RE.match(text):
-        can_skip, _ = await _current_talon(context, _uid(update))
-        retry_hint = "Try again or /skip." if can_skip else "Try again, or /cancel to quit."
-        await message.reply_text(f"❌ Invalid talon number (6–12 digits).  {retry_hint}")
+        can_skip, _saved = await _current_talon(context, _uid(update))
+        await message.reply_text(
+            _("❌ Invalid talon number (6–12 digits).") + "  " + _retry_hint(can_skip)
+        )
         return ASK_TALON
 
     _user_data(context)["enroll_talon"] = text
@@ -361,10 +417,10 @@ async def received_talon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
 
 async def skip_talon(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     await _ack_callback(update)
-    raw, _ = await _current_talon(context, _uid(update))
+    raw, _saved = await _current_talon(context, _uid(update))
     if not raw:
         await _reply_target(update).reply_text(
-            "❌ You don't have a saved Talon No to skip — please enter one, or /cancel to quit."
+            _("❌ You don't have a saved Talon No to skip — please enter one, or /cancel to quit.")
         )
         return ASK_TALON
     return await _save_and_confirm(update, context)
@@ -398,8 +454,10 @@ async def _save_and_confirm(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         await _reply_target(update).reply_html(
             format_error(
                 uid,
-                "⚠️ Something went wrong while saving your data. Please try /enroll again, "
-                "or contact the admin if this keeps happening.",
+                _(
+                    "⚠️ Something went wrong while saving your data. Please try /enroll again, "
+                    "or contact the admin if this keeps happening."
+                ),
                 exc,
             )
         )
@@ -409,20 +467,28 @@ async def _save_and_confirm(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         # concurrent /unenroll raced us) — don't crash on profile.get(...).
         logger.warning("Profile fetch returned no row right after save for user_id=%s", uid)
         await _reply_target(update).reply_text(
-            "⚠️ Your data was saved, but we couldn't confirm the details. "
-            "Use /enroll to review them."
+            _(
+                "⚠️ Your data was saved, but we couldn't confirm the details. "
+                "Use /enroll to review them."
+            )
         )
         return ConversationHandler.END
 
-    await _reply_target(update).reply_html(
-        "✅ <b>Profile saved!</b>\n\n"
-        f"National ID:      <code>{profile.get('national_id') or '—'}</code>\n"
-        f"Driving Licence:  <code>{profile.get('driving_licence') or '—'}</code>\n"
-        f"Main Vehicle:     <code>{profile.get('vehicle_plate') or '—'}</code>\n"
-        f"Talon No:         <code>{(vehicle['talon_no'] if vehicle else None) or '—'}</code>\n\n"
+    rows = align_fields(
+        [
+            (_("National ID"), _code(profile.get("national_id"))),
+            (_("Driving Licence"), _code(profile.get("driving_licence"))),
+            (_("Main vehicle"), _code(profile.get("vehicle_plate"))),
+            (_("Talon No"), _code(vehicle["talon_no"] if vehicle else None)),
+        ]
+    )
+    next_steps = _(
         "Use /driver to check driving licence obligations.\n"
         "Use /plate to check vehicle obligations.\n"
         "Use /vehicles to add more vehicles or change the main one."
+    )
+    await _reply_target(update).reply_html(
+        "\n".join([_("✅ <b>Profile saved!</b>"), "", *rows, "", next_steps])
     )
     return ConversationHandler.END
 
@@ -442,7 +508,7 @@ async def cancel(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     ):
         user_data.pop(key, None)
     await _reply_target(update).reply_text(
-        "Enrollment cancelled.  Your existing data is unchanged."
+        _("Enrollment cancelled.  Your existing data is unchanged.")
     )
     return ConversationHandler.END
 
@@ -456,7 +522,7 @@ async def stale_enroll_button(update: Update, context: ContextTypes.DEFAULT_TYPE
     on its loading spinner. Answer it, and strip the dead keyboard.
     """
     query = require(update.callback_query, "callback_query")
-    await query.answer("This enrollment session has ended — use /enroll to start again.")
+    await query.answer(_("This enrollment session has ended — use /enroll to start again."))
     try:
         await query.edit_message_reply_markup(reply_markup=None)
     except BadRequest:
@@ -476,29 +542,36 @@ async def myinfo_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     vehicles = await db.list_vehicles(uid)
     if not profile and not vehicles:
         await message.reply_text(
-            "ℹ️ You don't have any saved data yet — use /enroll to add it.",
+            _("ℹ️ You don't have any saved data yet — use /enroll to add it."),
             reply_markup=InlineKeyboardMarkup(
-                [[InlineKeyboardButton("📝 Enroll", callback_data="cmd:enroll")]]
+                [[InlineKeyboardButton(_("📝 Enroll"), callback_data="cmd:enroll")]]
             ),
         )
         return
 
     lines = [
-        "👤 <b>Your info</b>",
+        _("👤 <b>Your info</b>"),
         "",
-        f"National ID:      <code>{(profile and profile['national_id']) or '—'}</code>",
-        f"Driving Licence:  <code>{(profile and profile['driving_licence']) or '—'}</code>",
+        *align_fields(
+            [
+                (_("National ID"), _code(profile["national_id"] if profile else None)),
+                (_("Driving Licence"), _code(profile["driving_licence"] if profile else None)),
+            ]
+        ),
         "",
-        "🚘 <b>Vehicles</b>",
+        _("🚘 <b>Vehicles</b>"),
     ]
     for vehicle in vehicles:
         talon = vehicle["talon_no"]
-        talon_text = f"talon <code>{talon}</code>" if talon else "⚠️ no talon"
+        talon_text = (
+            _("talon <code>{talon}</code>").format(talon=talon) if talon else _("⚠️ no talon")
+        )
         lines.append(f"• <code>{vehicle['plate']}</code> — {talon_text}")
     if not vehicles:
         lines.append("—")
     elif len(vehicles) > 1:
-        lines.append(f"\nMain vehicle: <code>{vehicles[0]['plate']}</code>")
+        main = _("Main vehicle: <code>{plate}</code>").format(plate=vehicles[0]["plate"])
+        lines.append("\n" + main)
     await message.reply_html("\n".join(lines))
 
 
@@ -512,7 +585,7 @@ async def unenroll_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     uid = _uid(update)
     profile = await db.get_profile(uid)
     if not profile:
-        await message.reply_text("ℹ️ You don't have any saved profile data to remove.")
+        await message.reply_text(_("ℹ️ You don't have any saved profile data to remove."))
         return
 
     try:
@@ -522,17 +595,21 @@ async def unenroll_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         await message.reply_html(
             format_error(
                 uid,
-                "⚠️ Something went wrong while deleting your data. Please try /unenroll again, "
-                "or contact the admin if this keeps happening.",
+                _(
+                    "⚠️ Something went wrong while deleting your data. "
+                    "Please try /unenroll again, or contact the admin if this keeps happening."
+                ),
                 exc,
             )
         )
         return
 
     await message.reply_text(
-        "🗑️ Your profile data has been deleted.\n"
-        "National ID, driving licence and all your vehicles have been removed.\n\n"
-        "Use /enroll to save new data at any time."
+        _(
+            "🗑️ Your profile data has been deleted.\n"
+            "National ID, driving licence and all your vehicles have been removed.\n\n"
+            "Use /enroll to save new data at any time."
+        )
     )
 
 

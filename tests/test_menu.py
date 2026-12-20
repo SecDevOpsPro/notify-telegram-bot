@@ -118,12 +118,12 @@ async def test_phase_reports_admin_status():
 # ── build_help_keyboard ──────────────────────────────────────────────────────
 
 
-def test_keyboard_not_approved_only_shows_request_and_change():
+def test_keyboard_not_approved_only_shows_request_change_and_language():
     phase = {"is_approved": False, "has_profile": False, "is_admin": False}
     markup = menu.build_help_keyboard(phase)
 
     data = _callback_data(markup)
-    assert data == ["cmd:request", "cmd:change", "cmd:list_commands"]
+    assert data == ["cmd:request", "cmd:change", "cmd:language", "cmd:list_commands"]
 
 
 def test_keyboard_approved_not_enrolled_shows_enroll_and_change():

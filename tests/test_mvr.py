@@ -8,6 +8,8 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import httpx
 import pytest
 
+from notify_bot.formatting import text_width
+from notify_bot.labels import law_label
 from notify_bot.services.mvr import (
     MVRApiError,
     Obligation,
@@ -33,12 +35,10 @@ def test_parse_with_obligations():
 
     assert len(result) == 2
     assert result[0].unit_group == 1
-    assert result[0].unit_group_label == "Road Traffic Act and/or Insurance Code"
     assert result[0].has_obligations is True
     assert result[0].obligations == ["Fine A", "Fine B"]
 
     assert result[1].unit_group == 2
-    assert result[1].unit_group_label == "Law for Bulgarian Personal Documents"
     assert result[1].has_obligations is False
 
 
@@ -53,19 +53,31 @@ def test_parse_missing_key():
 def test_parse_unknown_unit_group():
     data = {"obligationsData": [{"unitGroup": 99, "obligations": []}]}
     result = _parse(data)
-    assert result[0].unit_group_label == "Obligation group 99"
+    assert result[0].unit_group == 99
+
+
+@pytest.mark.parametrize(
+    ("unit_group", "expected"),
+    [
+        (1, "Road Traffic Act and/or Insurance Code"),
+        (2, "Law for Bulgarian Personal Documents"),
+        (99, "Obligation group 99"),
+    ],
+)
+def test_law_label(unit_group, expected):
+    assert law_label(unit_group) == expected
 
 
 # ── Obligation dataclass ──────────────────────────────────────────────────────
 
 
 def test_obligation_has_obligations_true():
-    ob = Obligation(unit_group=1, unit_group_label="Test", obligations=["x"])
+    ob = Obligation(unit_group=1, obligations=["x"])
     assert ob.has_obligations is True
 
 
 def test_obligation_has_obligations_false():
-    ob = Obligation(unit_group=1, unit_group_label="Test", obligations=[])
+    ob = Obligation(unit_group=1, obligations=[])
     assert ob.has_obligations is False
 
 
@@ -175,10 +187,26 @@ def test_format_obligation_full_payment_dict():
     assert "🚗 Vehicle: XH2856" in result
     assert "⚖️ Violation: Art. 21, para. 2, of the Road Traffic Act (22.08.2026)" in result
     assert "<b>🏦 Pay by bank transfer:</b>" in result
-    assert "Bank:   БНБ" in result
-    assert "IBAN:   <code>BG64BNBG96613100147701</code>" in result
-    assert "BIC:    BNBGBGSF" in result
-    assert "Reason: ЕЛ.ФИШ СЕРИЯ K 13247956 24.08.2026" in result
+    bank_rows = result.split("<b>🏦 Pay by bank transfer:</b>\n", 1)[1].splitlines()
+    values = [row.split(":", 1)[1].strip() for row in bank_rows]
+    assert values == [
+        "БНБ",
+        "<code>BG64BNBG96613100147701</code>",
+        "BNBGBGSF",
+        "ЕЛ.ФИШ СЕРИЯ K 13247956 24.08.2026",
+    ]
+    assert _value_columns_match(bank_rows)
+
+
+def _value_columns_match(rows: list[str]) -> bool:
+    """Each value starts at the same x-position in Telegram's proportional font."""
+    space = text_width(" ")
+    starts = []
+    for row in rows:
+        label, rest = row.strip().split(":", 1)
+        padding = len(rest) - len(rest.lstrip(" "))
+        starts.append(text_width(f"{label}:") + padding * space)
+    return max(starts) - min(starts) <= space
 
 
 def test_format_obligation_expired_discount_is_struck_through_and_marked_expired():
@@ -250,7 +278,6 @@ def test_render_obligations_formats_payment_dict():
     units = [
         Obligation(
             unit_group=1,
-            unit_group_label="Road Traffic Act and/or Insurance Code",
             obligations=[{"amount": 51.13, "discountAmount": 35.79, "currency": "EUR"}],
         )
     ]
@@ -267,7 +294,6 @@ def test_render_obligations_blank_line_between_multiple_entries():
     units = [
         Obligation(
             unit_group=1,
-            unit_group_label="Road Traffic Act and/or Insurance Code",
             obligations=[{"amount": 10.0, "currency": "EUR"}, {"amount": 20.0, "currency": "EUR"}],
         )
     ]
@@ -293,8 +319,8 @@ def _fine(number: str, amount: float = 51.13) -> dict:
     }
 
 
-def _group(*obligations, label: str = _ROAD_LAW) -> Obligation:
-    return Obligation(unit_group=1, unit_group_label=label, obligations=list(obligations))
+def _group(*obligations, unit_group: int = 1) -> Obligation:
+    return Obligation(unit_group=unit_group, obligations=list(obligations))
 
 
 def test_fine_messages_is_one_message_when_nothing_is_payable():
@@ -357,12 +383,14 @@ def test_fine_summary_keeps_entries_that_are_not_payable_by_bank():
 
 def test_fine_numbering_runs_across_law_groups():
     messages = render_fine_messages(
-        [_group(_fine("1")), _group(_fine("2"), label=_DOCS_LAW)],
+        [_group(_fine("1")), _group(_fine("2"), unit_group=2)],
     )
 
     assert "Fine 1 of 2" in messages[1].text
     assert "Fine 2 of 2" in messages[2].text
     assert messages[0].text.count("💳 1 unpaid fine — sent below") == 2
+    assert _ROAD_LAW in messages[0].text
+    assert _DOCS_LAW in messages[0].text
 
 
 def test_fine_title_omits_the_number_when_the_api_sent_none():

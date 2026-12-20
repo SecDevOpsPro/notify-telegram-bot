@@ -19,10 +19,10 @@ detected so callers can present a user-friendly fallback.
 
 from __future__ import annotations
 
-import html
 import logging
 import urllib.parse
 from dataclasses import dataclass, field
+from enum import StrEnum
 from typing import Any
 
 import httpx
@@ -30,6 +30,7 @@ import httpx
 from notify_bot import config
 from notify_bot.errors import ServiceError
 from notify_bot.metrics import track_service
+from notify_bot.services.parsing import codes_of, parse_code
 
 logger = logging.getLogger(__name__)
 
@@ -112,6 +113,28 @@ def _coerce_bool(value: object) -> bool | None:
     return bool(value)
 
 
+# ── Codes ─────────────────────────────────────────────────────────────────────
+
+
+class Zone(StrEnum):
+    """Sofia's two paid parking zones."""
+
+    BLUE = "blue"
+    GREEN = "green"
+
+
+class StickerType(StrEnum):
+    """The sticker API's ``vignetteType`` codes."""
+
+    ANNUAL = "Y"
+
+
+class StickerStatus(StrEnum):
+    """The sticker API's ``vignetteStatus`` codes."""
+
+    ACTIVE = "ACTIVE"
+
+
 # ── Data classes ──────────────────────────────────────────────────────────────
 
 
@@ -130,9 +153,9 @@ class StickerInfo:
 
     valid_from: str | None = None
     valid_to: str | None = None
-    zone: str | None = None
-    sticker_type: str | None = None
-    status: str | None = None
+    zone: Zone | str | None = None  # a str is a value the bot doesn't know yet
+    sticker_type: StickerType | str | None = None
+    status: StickerStatus | str | None = None
 
     # Raw payload for forward-compatibility
     raw: dict[str, Any] = field(default_factory=dict, compare=False, repr=False)
@@ -140,7 +163,7 @@ class StickerInfo:
     @property
     def is_valid(self) -> bool:
         """True when the sticker is present and reports the ``ACTIVE`` status."""
-        return self.found and self.status == "ACTIVE"
+        return self.found and self.status == StickerStatus.ACTIVE
 
 
 @dataclass(frozen=True, slots=True)
@@ -167,21 +190,10 @@ class ClampInfo:
 # ── Parsers ───────────────────────────────────────────────────────────────────
 
 
-_VIGNETTE_TYPE_LABELS = {"Y": "Annual"}
-
-# Sofia's two paid parking zones, keyed by the lowercased API value.
-_ZONE_LABELS = {"синя зона": "Blue zone", "зелена зона": "Green zone"}
-
-
-def _zone_label(zone: str | None) -> str:
-    """English name of *zone*, or a request to report a missing or unrecognized value.
-
-    The result goes into HTML messages, so the API's value is escaped.
-    """
-    value = (zone or "").strip()
-    label = _ZONE_LABELS.get(value.lower())
-    reported = html.escape(value) or "No zone reported"
-    return label or f"Unknown zone. Please report this value {reported} to the admins"
+# ``subZoneString`` values, lowercased.  Matched against API data — not display text.
+_ZONES = {"синя зона": Zone.BLUE, "зелена зона": Zone.GREEN}
+_STICKER_TYPES = codes_of(StickerType)
+_STICKER_STATUSES = codes_of(StickerStatus)
 
 
 def _parse_sticker(plate: str, data: dict[str, Any]) -> StickerInfo:
@@ -194,16 +206,14 @@ def _parse_sticker(plate: str, data: dict[str, Any]) -> StickerInfo:
     if not data.get("regNum"):
         return StickerInfo(plate=plate, found=False, raw=data)
 
-    sticker_type = data.get("vignetteType")
-
     return StickerInfo(
         plate=plate,
         found=True,
         valid_from=data.get("dateFrom"),
         valid_to=data.get("dateTo"),
-        zone=_zone_label(data.get("subZoneString")),
-        sticker_type=_VIGNETTE_TYPE_LABELS.get(sticker_type or "", sticker_type),
-        status=data.get("vignetteStatus"),
+        zone=parse_code(data.get("subZoneString"), _ZONES),
+        sticker_type=parse_code(data.get("vignetteType"), _STICKER_TYPES),
+        status=parse_code(data.get("vignetteStatus"), _STICKER_STATUSES),
         raw=data,
     )
 

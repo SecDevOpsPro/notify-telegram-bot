@@ -8,22 +8,27 @@ from __future__ import annotations
 
 from typing import Literal
 
+from notify_bot.i18n import _
+
 ReportCheck = Literal["fines", "licence", "plate", "gtp", "mtpl", "vignette", "sticker", "clamp"]
 
 #: The opt-out scope of the personal checks; a vehicle's scope is its plate.
 PERSONAL_SCOPE = ""
 
-#: Display names, in the order the report runs the checks.
-LABELS: dict[ReportCheck, str] = {
-    "fines": "Fines",
-    "licence": "Licence",
-    "plate": "MVR plate",
-    "gtp": "Inspection",
-    "mtpl": "MTPL",
-    "vignette": "Vignette",
-    "sticker": "Sticker",
-    "clamp": "Clamp",
-}
+
+def label(check: ReportCheck) -> str:
+    """A check's display name, in the current language."""
+    labels: dict[ReportCheck, str] = {
+        "fines": _("Fines"),
+        "licence": _("Licence"),
+        "plate": _("MVR plate"),
+        "gtp": _("Inspection"),
+        "mtpl": _("MTPL"),
+        "vignette": _("Vignette"),
+        "sticker": _("Sticker"),
+        "clamp": _("Clamp"),
+    }
+    return labels[check]
 
 
 def personal_checks(national_id: str | None, licence: str | None) -> tuple[ReportCheck, ...]:

@@ -19,8 +19,10 @@ from jinja2 import Template
 from notify_bot import config
 from notify_bot.dates import parse_datetime
 from notify_bot.errors import ServiceError
+from notify_bot.formatting import align_fields
+from notify_bot.i18n import _, ngettext
+from notify_bot.labels import breach_label, document_type_label, law_label
 from notify_bot.metrics import track_service
-from notify_bot.translation import translate_breach
 
 logger = logging.getLogger(__name__)
 
@@ -50,13 +52,6 @@ _COOKIES = {
     "currentLang": "en",
 }
 
-#: Maps ``unitGroup`` integer values to human-readable law descriptions.
-LAW_MAP: dict[int, str] = {
-    1: "Road Traffic Act and/or Insurance Code",
-    2: "Law for Bulgarian Personal Documents",
-}
-
-
 # ── Data classes ────────────────────────────────────────────────────────────
 
 
@@ -69,8 +64,7 @@ type RawObligation = dict[str, Any] | str
 class Obligation:
     """A single obligation group returned by the MVR API."""
 
-    unit_group: int
-    unit_group_label: str
+    unit_group: int  # the law the group falls under; see ``labels.law_label``
     obligations: list[RawObligation] = field(default_factory=list)
 
     @property
@@ -120,9 +114,8 @@ def _parse(data: dict[str, Any]) -> list[Obligation]:
     result: list[Obligation] = []
     for unit in data.get("obligationsData", []):
         ug: int = unit.get("unitGroup", 0)
-        label = LAW_MAP.get(ug, f"Obligation group {ug}")
         obligations = unit.get("obligations", [])
-        result.append(Obligation(unit_group=ug, unit_group_label=label, obligations=obligations))
+        result.append(Obligation(unit_group=ug, obligations=obligations))
     return result
 
 
@@ -195,17 +188,24 @@ async def check_by_plate(*, national_id: str, plate_number: str) -> list[Obligat
 
 # ── Formatting ────────────────────────────────────────────────────────────────
 
-#: Title line of every obligations-check message (/driver, /plate).
-_CHECK_TITLE = "<b>🔎 Obligations check</b>\n"
+
+def _check_title() -> str:
+    """Title line of every obligations-check message (/driver, /plate)."""
+    return _("<b>🔎 Obligations check</b>") + "\n"
+
 
 _OBLIGATIONS_TEMPLATE: Template = Template(
     "{% for unit in units %}\n"
     "<b>{{ unit.unit_group_label }}</b>\n"
     "{% if unit.has_obligations %}"
     "{% for ob in unit.obligations %}  • {{ ob }}\n{% if not loop.last %}\n{% endif %}{% endfor %}"
-    "{% else %}  ✅ No obligations found\n"
+    "{% else %}  {{ none_found }}\n"
     "{% endif %}{% endfor %}"
 )
+
+
+def _render_units(units: list[_RenderedGroup]) -> str:
+    return _OBLIGATIONS_TEMPLATE.render(units=units, none_found=_("✅ No obligations found"))
 
 
 def _iso_to_bg_date(value: str | None) -> str | None:
@@ -217,12 +217,6 @@ def _iso_to_bg_date(value: str | None) -> str | None:
         return f"{d}.{m}.{y}"
     except ValueError:
         return value
-
-
-#: Maps ``additionalData.documentType`` to a human-readable label.
-_DOCUMENT_TYPE_LABELS: dict[str, str] = {
-    "TICKET": "Ticket",
-}
 
 
 def _document_reference(extra: dict[str, Any]) -> str:
@@ -296,29 +290,33 @@ def _obligation_lines(ob: RawObligation) -> list[str]:
     lines: list[str] = []
 
     if amount is not None:
-        lines.append(f"💰 Amount: {amount:.2f} {currency}".rstrip())
+        money = f"{amount:.2f} {currency}".rstrip()
+        lines.append(_("💰 Amount: {amount}").format(amount=money))
     if discount and discount != amount:
-        discount_text = f"With discount: {discount:.2f} {currency}".rstrip()
+        money = f"{discount:.2f} {currency}".rstrip()
+        discount_text = _("With discount: {amount}").format(amount=money)
         if _discount_expired(ob):
             # Still shown, struck through, so it's clear the reduced amount can't be paid anymore.
-            lines.append(f"💸 <s>{discount_text}</s> (expired {due_by})")
+            expired = _("(expired {date})").format(date=due_by)
+            lines.append(f"💸 <s>{discount_text}</s> {expired}")
         elif due_by:
-            lines.append(f"💸 {discount_text} (if paid by {due_by})")
+            if_paid = _("(if paid by {date})").format(date=due_by)
+            lines.append(f"💸 {discount_text} {if_paid}")
         else:
             lines.append(f"💸 {discount_text}")
 
     reference = _document_reference(extra)
     if reference:
-        label = _DOCUMENT_TYPE_LABELS.get(extra.get("documentType") or "", "Document")
+        label = document_type_label(extra.get("documentType"))
         lines.append(f"📄 {label}: {reference}")
 
     breach = extra.get("breachOfOrder")
     vehicle = extra.get("vehicleNumber")
     breach_date = _iso_to_bg_date(extra.get("breachDate"))
     if vehicle:
-        lines.append(f"🚗 Vehicle: {vehicle}")
+        lines.append(_("🚗 Vehicle: {plate}").format(plate=vehicle))
     if breach:
-        violation_line = f"⚖️ Violation: {translate_breach(breach)}"
+        violation_line = _("⚖️ Violation: {breach}").format(breach=breach_label(breach))
         if breach_date:
             violation_line += f" ({breach_date})"
         lines.append(violation_line)
@@ -329,17 +327,16 @@ def _obligation_lines(ob: RawObligation) -> list[str]:
         # for, so there's no need to decode a compact one-liner to pay.
         fields = []
         if ob.get("bankName"):
-            fields.append(("Bank", ob["bankName"]))
+            fields.append((_("Bank"), ob["bankName"]))
         fields.append(("IBAN", f"<code>{iban}</code>"))
         if ob.get("bic"):
             fields.append(("BIC", ob["bic"]))
         reason = ob.get("paymentReason")
         if reason:
-            fields.append(("Reason", reason))
+            fields.append((_("Reason"), reason))
 
-        label_width = max(len(label) for label, _ in fields) + 2  # ":" + 1 space
-        lines.append("<b>🏦 Pay by bank transfer:</b>")
-        lines.extend(f"   {(label + ':').ljust(label_width)}{value}" for label, value in fields)
+        lines.append(_("<b>🏦 Pay by bank transfer:</b>"))
+        lines.extend(f"   {row}" for row in align_fields(fields, gap=1))
 
     return lines or [str(ob)]
 
@@ -353,12 +350,12 @@ def render_obligations(units: list[Obligation]) -> str:
     """Render a list of Obligation groups as an HTML Telegram message body."""
     formatted_units = [
         _RenderedGroup(
-            unit_group_label=unit.unit_group_label,
+            unit_group_label=law_label(unit.unit_group),
             obligations=[_format_obligation(ob) for ob in unit.obligations],
         )
         for unit in units
     ]
-    return _OBLIGATIONS_TEMPLATE.render(units=formatted_units)
+    return _render_units(formatted_units)
 
 
 @dataclass(frozen=True, slots=True)
@@ -381,25 +378,33 @@ def render_fine_messages(units: list[Obligation]) -> list[FineMessage]:
     fines = [(ob, pay) for group in analysed for ob, pay in group if pay]
 
     if len(fines) <= 1:
-        text = _CHECK_TITLE + render_obligations(units)
+        text = _check_title() + render_obligations(units)
         return [FineMessage(text, fines[0][1] if fines else None)]
 
     summary = [
         _RenderedGroup(
-            unit_group_label=unit.unit_group_label,
+            unit_group_label=law_label(unit.unit_group),
             obligations=[
                 *(_format_obligation(ob) for ob, pay in group if not pay),
                 *(
-                    [f"💳 {payable} unpaid fine{'s' if payable != 1 else ''} — sent below"]
-                    if (payable := sum(1 for _, pay in group if pay))
+                    [
+                        ngettext(
+                            "💳 {n} unpaid fine — sent below",
+                            "💳 {n} unpaid fines — sent below",
+                            payable,
+                        ).format(n=payable)
+                    ]
+                    if (payable := sum(1 for _ob, pay in group if pay))
                     else []
                 ),
             ],
         )
         for unit, group in zip(units, analysed, strict=True)
     ]
-    messages = [FineMessage(_CHECK_TITLE + _OBLIGATIONS_TEMPLATE.render(units=summary))]
+    messages = [FineMessage(_check_title() + _render_units(summary))]
     for n, (ob, pay) in enumerate(fines, start=1):
-        title = f"Fine {n} of {len(fines)}" + (f" · {pay.reference}" if pay.reference else "")
+        title = _("Fine {n} of {total}").format(n=n, total=len(fines))
+        if pay.reference:
+            title += f" · {pay.reference}"
         messages.append(FineMessage("\n".join([f"<b>{title}</b>", *_obligation_lines(ob)]), pay))
     return messages

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 08:23+0200\n"
+"POT-Creation-Date: 2026-12-20 08:24+0200\n"
 "PO-Revision-Date: 2026-12-19 22:45+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -18,12 +18,34 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "(cached {age})"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "(cached)"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "1 day"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "30 days"
+msgstr ""
+
 #: notify_bot/handlers/common.py
 msgid ""
 "<b>Admin only:</b>\n"
 "/approve &lt;id&gt;, /deny &lt;id&gt;, /pending, /users, /myip\n"
 "/debug &lt;id&gt;, /undebug &lt;id&gt;\n"
 "/brief [id]"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "<b>Few offers today</b> ({days}-day average)"
 msgstr ""
 
 #: notify_bot/handlers/common.py
@@ -68,6 +90,10 @@ msgstr ""
 
 #: notify_bot/handlers/common.py
 msgid "<b>📖 Help</b>"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "<i>Source: cambiocuba.money</i>"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -123,12 +149,42 @@ msgstr ""
 msgid "Burgundy"
 msgstr ""
 
+#: notify_bot/handlers/eur.py
+msgid "Buyers pay"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "CNG"
 msgstr ""
 
+#: notify_bot/handlers/eur.py
+msgid "CUP per TRX"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "CUP per USD paid in BTC"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "CUP per USDT"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "CUP per unit · daily median, last {days} days"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "Cached data from {age}: {currencies}"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Champagne"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "Chart not available."
 msgstr ""
 
 #: notify_bot/run_bot.py
@@ -334,6 +390,11 @@ msgstr ""
 msgid "No approved users yet."
 msgstr ""
 
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "No data returned: {currencies}"
+msgstr ""
+
 #: notify_bot/handlers/admin.py
 msgid "No pending access requests."
 msgstr ""
@@ -346,6 +407,20 @@ msgstr ""
 msgid "No zone reported"
 msgstr ""
 
+#: notify_bot/handlers/eur.py
+msgid "Not loaded: CADECA (not cached)"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "Not loaded: {currencies} (no cached data)"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "Not shown (cached data over {hours} h old): {currencies}"
+msgstr ""
+
 #: notify_bot/handlers/alerts.py
 msgid "Nothing to configure yet — save your data with /enroll first."
 msgstr ""
@@ -353,6 +428,10 @@ msgstr ""
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "Obligation group {n}"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "Offers"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -397,6 +476,10 @@ msgstr ""
 msgid "Purple"
 msgstr ""
 
+#: notify_bot/handlers/eur.py
+msgid "Rate"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Red"
 msgstr ""
@@ -415,6 +498,10 @@ msgstr ""
 
 #: notify_bot/run_bot.py
 msgid "Save your personal data"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "Sellers ask"
 msgstr ""
 
 #: notify_bot/handlers/enroll.py
@@ -521,6 +608,13 @@ msgstr ""
 msgid "Unknown zone. Please report this value {value} to the admins"
 msgstr ""
 
+#: notify_bot/handlers/eur.py
+msgid ""
+"Usage:\n"
+"/change — exchange rates\n"
+"/change detailed — exchange rates and crypto"
+msgstr ""
+
 #: notify_bot/handlers/admin.py
 msgid "Usage: /approve <user_id>"
 msgstr ""
@@ -561,9 +655,18 @@ msgstr ""
 msgid "Yellow"
 msgstr ""
 
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "buys {buy} · sells {sell}"
+msgstr ""
+
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "item {n}"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "no change"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -584,6 +687,23 @@ msgstr ""
 #, python-brace-format
 msgid "{color} Metallic"
 msgstr ""
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "{n} h ago"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "{n} min ago"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "{n} offer"
+msgid_plural "{n} offers"
+msgstr[0] ""
+msgstr[1] ""
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
@@ -645,6 +765,14 @@ msgstr ""
 msgid "⚠️ <i>not yet saved</i>"
 msgstr ""
 
+#: notify_bot/handlers/eur.py
+msgid "⚠️ CambioCuba returned no data for some currencies."
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "⚠️ Chart not available."
+msgstr ""
+
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Could not determine public IP."
 msgstr ""
@@ -657,6 +785,23 @@ msgstr ""
 msgid "⚠️ Could not save your language. Please try again."
 msgstr ""
 
+#: notify_bot/handlers/eur.py
+msgid ""
+"⚠️ Couldn't reach CambioCuba and there is no cached data. Please try "
+"again later."
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid ""
+"⚠️ Couldn't reach CambioCuba, and the cached data is too old to show "
+"(last updated {age}). Please try again later."
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "⚠️ Couldn't reach CambioCuba."
+msgstr ""
+
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Malformed callback data."
 msgstr ""
@@ -665,6 +810,14 @@ msgstr ""
 msgid ""
 "⚠️ No admin is configured for this bot.  Please contact the owner "
 "directly."
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "⚠️ No exchange rate data available right now."
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "⚠️ Some CambioCuba requests failed."
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -991,8 +1144,21 @@ msgstr ""
 msgid "👥 Users"
 msgstr ""
 
+#: notify_bot/handlers/eur.py
+#, python-brace-format
+msgid "💱 <b>Informal market · {date}</b>"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "💱 Exchange rates"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "📈 More buyers than sellers"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "📉 More sellers than buyers"
 msgstr ""
 
 #: notify_bot/handlers/enroll.py
@@ -1151,5 +1317,13 @@ msgstr ""
 
 #: notify_bot/handlers/menu.py
 msgid "🧾 GTP"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "🪙 <b>Crypto</b>"
+msgstr ""
+
+#: notify_bot/handlers/eur.py
+msgid "🪙 Rates + crypto"
 msgstr ""
 

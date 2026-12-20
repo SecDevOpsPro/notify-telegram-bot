@@ -162,15 +162,19 @@ def test_breach_label_is_unchanged_for_bulgarian_readers() -> None:
         ("Клас на емисиите: Евро 6", (6,)),
         ("евро 4", (4,)),
         ("Euro 5", (5,)),
-        ("EEV", "EEV"),
+        ("EEV", ("EEV",)),
+        # An unknown class must not leave the Bulgarian label or the known ones raw.
+        ("Клас на емисиите Евро 5, EEV", (5, "EEV")),
+        ("Клас на емисиите", None),
         (None, None),
         ("", None),
+        ("  ", None),
     ],
 )
-def test_parse_emission_classes(raw: str | None, expected: tuple[int, ...] | str | None) -> None:
+def test_parse_emission_classes(raw: str | None, expected: tuple[int | str, ...] | None) -> None:
     assert parse_emission_classes(raw) == expected
 
 
 def test_emission_classes_label() -> None:
     assert labels.emission_classes_label((0, 1, 2)) == "Euro 0, Euro 1, Euro 2"
-    assert labels.emission_classes_label("EEV") == "EEV"
+    assert labels.emission_classes_label((5, "EEV")) == "Euro 5, EEV"

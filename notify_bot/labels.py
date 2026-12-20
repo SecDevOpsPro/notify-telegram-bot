@@ -67,11 +67,9 @@ def validity_type_label(validity_type: ValidityType | str) -> str:
     return _label(validity_type, {ValidityType.ANNUAL: _("Annual")})
 
 
-def emission_classes_label(classes: tuple[int, ...] | str) -> str:
-    """Euro emission classes, e.g. ``(0, 1)`` -> "Euro 0, Euro 1"."""
-    if isinstance(classes, str):
-        return classes
-    return ", ".join(_("Euro {n}").format(n=n) for n in classes)
+def emission_classes_label(classes: tuple[int | str, ...]) -> str:
+    """Emission classes, e.g. ``(0, 1)`` -> "Euro 0, Euro 1"; unknown ones as-is."""
+    return ", ".join(_("Euro {n}").format(n=c) if isinstance(c, int) else c for c in classes)
 
 
 # ── Vehicle data ──────────────────────────────────────────────────────────────

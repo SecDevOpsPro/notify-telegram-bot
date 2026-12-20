@@ -118,7 +118,7 @@ class VignetteInfo:
     validity_date_from: str | None = None
     validity_date_to: str | None = None
     vignette_type: VignetteType | str | None = None  # a str is a value the bot doesn't know yet
-    emission_classes: tuple[int, ...] | str | None = None  # Euro classes, or the raw value
+    emission_classes: tuple[int | str, ...] | None = None  # Euro numbers; unknown ones raw
     vehicle_type: str | None = None
     status: str | None = None
     status_boolean: bool | None = None

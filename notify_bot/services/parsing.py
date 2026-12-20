@@ -188,16 +188,20 @@ _EMISSION_LABEL_RE = re.compile(r"^\s*клас\s+на\s+емисиите\s*:?\s*
 _EURO_RE = re.compile(r"^(?:евро|euro)\s*(\d+)$", re.IGNORECASE)
 
 
-def parse_emission_classes(value: str | None) -> tuple[int, ...] | str | None:
-    """The Euro emission classes in a vignette API value.
+def parse_emission_classes(value: str | None) -> tuple[int | str, ...] | None:
+    """The emission classes in a vignette API value, one per comma-separated part.
 
-    "Клас на емисиите Евро 0, Евро 1" -> ``(0, 1)``; "Euro 5" -> ``(5,)``.
-    Anything else is returned stripped, as-is.
+    A Euro class becomes its number; any other part is kept as-is, so one unknown
+    class doesn't leave the rest (or the Bulgarian label) untranslated:
+    "Клас на емисиите Евро 0, Евро 1" -> ``(0, 1)``; "Евро 5, EEV" -> ``(5, "EEV")``.
     """
-    if not value or not value.strip():
+    if not value:
         return None
-    parts = [p.strip() for p in _EMISSION_LABEL_RE.sub("", value).split(",")]
-    matches = [_EURO_RE.match(p) for p in parts]
-    if all(matches):
-        return tuple(int(m.group(1)) for m in matches if m)
-    return value.strip()
+    classes: list[int | str] = []
+    for part in _EMISSION_LABEL_RE.sub("", value).split(","):
+        part = part.strip()
+        if not part:
+            continue
+        euro = _EURO_RE.match(part)
+        classes.append(int(euro.group(1)) if euro else part)
+    return tuple(classes) or None

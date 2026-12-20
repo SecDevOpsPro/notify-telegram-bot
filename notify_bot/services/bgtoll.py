@@ -21,6 +21,7 @@ import httpx
 
 from notify_bot.dates import format_date, parse_datetime
 from notify_bot.errors import ServiceError
+from notify_bot.i18n import _
 from notify_bot.metrics import track_service
 from notify_bot.services.parsing import codes_of, parse_code, parse_emission_classes
 
@@ -154,7 +155,7 @@ def _format_validity_date(value: str) -> str:
     if clock == (0, 0, 0):
         return format_date(parsed)
     if clock == (23, 59, 59):
-        return f"{format_date(parsed)} (Including)"
+        return _("{date} (Including)").format(date=format_date(parsed))
     return value
 
 
@@ -172,15 +173,16 @@ def format_validity_period(valid_from: str | None, valid_to: str | None) -> list
 
     start_dt = parse_datetime(valid_from)
     if start_dt is not None and start_dt <= datetime.now():
-        lines = [f"📅 Started: {format_date(start_dt)}"]
+        lines = [_("📅 Started: {date}").format(date=format_date(start_dt))]
         if valid_to:
-            lines.append(f"📅 Ends: {_format_validity_date(valid_to)}")
+            lines.append(_("📅 Ends: {date}").format(date=_format_validity_date(valid_to)))
         return lines
 
-    line = f"📅 Validity starting: {_format_validity_date(valid_from)}"
+    start = _format_validity_date(valid_from)
     if valid_to:
-        line += f" until {_format_validity_date(valid_to)}"
-    return [line]
+        end = _format_validity_date(valid_to)
+        return [_("📅 Validity starting: {start} until {end}").format(start=start, end=end)]
+    return [_("📅 Validity starting: {start}").format(start=start)]
 
 
 def _parse(plate: str, country: str, data: dict[str, Any]) -> VignetteInfo:

@@ -13,10 +13,9 @@ from datetime import date, datetime, timedelta
 
 from babel.dates import format_timedelta
 
-DISPLAY_DATE_FORMAT = "%d.%m.%Y"
+from notify_bot.i18n import _, current_language
 
-#: Babel locale for relative dates ("in 4 days") — matches the bot's English messages.
-DISPLAY_LOCALE = "en"
+DISPLAY_DATE_FORMAT = "%d.%m.%Y"
 
 #: Days remaining threshold below which an expiry warning is shown.
 EXPIRY_WARN_DAYS = 30
@@ -70,12 +69,13 @@ def expiry_warning(value: str | None) -> str | None:
     if remaining is None or not 0 <= remaining <= EXPIRY_WARN_DAYS:
         return None
     if remaining == 0:
-        return "⚠️ Expires today!"
+        return _("⚠️ Expires today!")
     when = format_timedelta(
         timedelta(days=remaining),
         granularity="day",
         threshold=EXPIRY_WARN_DAYS,  # keep "30 days", don't round up to "4 weeks"
         add_direction=True,
-        locale=DISPLAY_LOCALE,
+        locale=current_language(),
     )
-    return f"⚠️ Expires {when}!"
+    # Translators: {when} is Babel's relative date, e.g. "in 4 days".
+    return _("⚠️ Expires {when}!").format(when=when)

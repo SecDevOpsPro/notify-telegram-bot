@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 08:24+0200\n"
+"POT-Creation-Date: 2026-12-20 08:26+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,6 +24,16 @@ msgstr ""
 
 #: notify_bot/handlers/eur.py
 msgid "(cached)"
+msgstr ""
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "(expired {date})"
+msgstr ""
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "(if paid by {date})"
 msgstr ""
 
 #: notify_bot/handlers/eur.py
@@ -83,12 +93,20 @@ msgid ""
 "Plate commands without a plate use your main vehicle."
 msgstr ""
 
+#: notify_bot/services/mvr.py
+msgid "<b>🏦 Pay by bank transfer:</b>"
+msgstr ""
+
 #: notify_bot/handlers/common.py
 msgid "<b>📖 All Commands</b>"
 msgstr ""
 
 #: notify_bot/handlers/common.py
 msgid "<b>📖 Help</b>"
+msgstr ""
+
+#: notify_bot/services/mvr.py
+msgid "<b>🔎 Obligations check</b>"
 msgstr ""
 
 #: notify_bot/handlers/eur.py
@@ -107,6 +125,11 @@ msgstr ""
 msgid "Adding a vehicle cancelled."
 msgstr ""
 
+#: notify_bot/payment_buttons.py
+#, python-brace-format
+msgid "Amount {amount}"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Annual"
 msgstr ""
@@ -118,6 +141,10 @@ msgstr ""
 
 #: notify_bot/run_bot.py
 msgid "Ask the admin for access"
+msgstr ""
+
+#: notify_bot/services/mvr.py
+msgid "Bank"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -279,6 +306,11 @@ msgstr ""
 msgid "Diesel"
 msgstr ""
 
+#: notify_bot/payment_buttons.py
+#, python-brace-format
+msgid "Discounted {amount}"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Document"
 msgstr ""
@@ -299,6 +331,11 @@ msgstr ""
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "Euro {n}"
+msgstr ""
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "Fine {n} of {total}"
 msgstr ""
 
 #: notify_bot/report_checks.py
@@ -479,6 +516,10 @@ msgstr ""
 msgid "Rate"
 msgstr ""
 
+#: notify_bot/payment_buttons.py notify_bot/services/mvr.py
+msgid "Reason"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Red"
 msgstr ""
@@ -650,6 +691,11 @@ msgstr ""
 msgid "White"
 msgstr ""
 
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "With discount: {amount}"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Yellow"
 msgstr ""
@@ -685,6 +731,11 @@ msgstr ""
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "{color} Metallic"
+msgstr ""
+
+#: notify_bot/services/bgtoll.py
+#, python-brace-format
+msgid "{date} (Including)"
 msgstr ""
 
 #: notify_bot/handlers/eur.py
@@ -756,6 +807,11 @@ msgid ""
 "save your data."
 msgstr ""
 
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "⚖️ Violation: {breach}"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "⚙️ Account"
 msgstr ""
@@ -799,6 +855,16 @@ msgstr ""
 
 #: notify_bot/handlers/eur.py
 msgid "⚠️ Couldn't reach CambioCuba."
+msgstr ""
+
+#: notify_bot/dates.py
+msgid "⚠️ Expires today!"
+msgstr ""
+
+#. Translators: {when} is Babel's relative date, e.g. "in 4 days".
+#: notify_bot/dates.py
+#, python-brace-format
+msgid "⚠️ Expires {when}!"
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -938,6 +1004,10 @@ msgstr ""
 #: notify_bot/handlers/language.py
 #, python-brace-format
 msgid "✅ Language set to {language}."
+msgstr ""
+
+#: notify_bot/services/mvr.py
+msgid "✅ No obligations found"
 msgstr ""
 
 #: notify_bot/handlers/menu.py
@@ -1143,6 +1213,11 @@ msgstr ""
 msgid "👥 Users"
 msgstr ""
 
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "💰 Amount: {amount}"
+msgstr ""
+
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "💱 <b>Informal market · {date}</b>"
@@ -1150,6 +1225,33 @@ msgstr ""
 
 #: notify_bot/handlers/menu.py
 msgid "💱 Exchange rates"
+msgstr ""
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "💳 {n} unpaid fine — sent below"
+msgid_plural "💳 {n} unpaid fines — sent below"
+msgstr[0] ""
+msgstr[1] ""
+
+#: notify_bot/services/bgtoll.py
+#, python-brace-format
+msgid "📅 Ends: {date}"
+msgstr ""
+
+#: notify_bot/services/bgtoll.py
+#, python-brace-format
+msgid "📅 Started: {date}"
+msgstr ""
+
+#: notify_bot/services/bgtoll.py
+#, python-brace-format
+msgid "📅 Validity starting: {start}"
+msgstr ""
+
+#: notify_bot/services/bgtoll.py
+#, python-brace-format
+msgid "📅 Validity starting: {start} until {end}"
 msgstr ""
 
 #: notify_bot/handlers/eur.py
@@ -1248,12 +1350,21 @@ msgstr ""
 msgid "🚗 Driver"
 msgstr ""
 
+#: notify_bot/payment_buttons.py
+msgid "🚗 Driver fines"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "🚗 Vehicle checks"
 msgstr ""
 
 #: notify_bot/handlers/menu.py
 msgid "🚗 Vehicle data"
+msgstr ""
+
+#: notify_bot/services/mvr.py
+#, python-brace-format
+msgid "🚗 Vehicle: {plate}"
 msgstr ""
 
 #: notify_bot/handlers/vehicles.py
@@ -1289,6 +1400,11 @@ msgstr ""
 
 #: notify_bot/handlers/menu.py
 msgid "🚙 Plate"
+msgstr ""
+
+#: notify_bot/payment_buttons.py
+#, python-brace-format
+msgid "🚙 {plate} fines"
 msgstr ""
 
 #: notify_bot/handlers/menu.py

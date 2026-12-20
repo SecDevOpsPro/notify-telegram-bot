@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 08:22+0200\n"
+"POT-Creation-Date: 2026-12-20 08:23+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -190,6 +190,26 @@ msgstr ""
 msgid "Cuban exchange rates (add 'detailed' for crypto)"
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "Current Driving Licence: {value}"
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "Current National ID: {value}"
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "Current Talon No: {value}"
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "Current Vehicle Plate: {value}"
+msgstr ""
+
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "Dark {color}"
@@ -207,8 +227,17 @@ msgstr ""
 msgid "Document"
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "Driving Licence:  <code>{value}</code>"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Electric"
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid "Enrollment cancelled.  Your existing data is unchanged."
 msgstr ""
 
 #: notify_bot/labels.py
@@ -285,7 +314,7 @@ msgstr ""
 msgid "MVR plate"
 msgstr ""
 
-#: notify_bot/handlers/vehicles.py
+#: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "Main vehicle: <code>{plate}</code>"
 msgstr ""
@@ -293,6 +322,11 @@ msgstr ""
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "Make {plate} main"
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "National ID:      <code>{value}</code>"
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -336,6 +370,28 @@ msgstr ""
 msgid "Pink"
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Please enter your <b>Driving Licence number</b> (digits only, or 2 "
+"letters + 7 digits e.g. <code>DA2123456</code>)."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid "Please enter your <b>National ID (EGN)</b> — 10 digits."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Please enter your <b>Talon number</b> (small registration card, 6–12 "
+"digits)."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Please enter your <b>vehicle plate</b> (e.g. <code>CB1234AB</code>). You "
+"can add more vehicles later with /vehicles."
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Purple"
 msgstr ""
@@ -358,6 +414,18 @@ msgstr ""
 
 #: notify_bot/run_bot.py
 msgid "Save your personal data"
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Send /skip to keep the current value, /back to go to the previous step, "
+"/cancel to quit — or tap the buttons below."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"Send /skip to keep the current value, /cancel to quit — or tap the "
+"buttons below."
 msgstr ""
 
 #: notify_bot/run_bot.py
@@ -392,6 +460,22 @@ msgstr ""
 msgid "That's no longer available."
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+msgid "This enrollment session has ended — use /enroll to start again."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"This field has no saved value yet — please enter one, /back to go to the "
+"previous step, /cancel to quit — or tap the buttons below."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"This field has no saved value yet — please enter one, /cancel to quit — "
+"or tap the buttons below."
+msgstr ""
+
 #: notify_bot/handlers/common.py
 msgid "This is a private bot — tap below to request access."
 msgstr ""
@@ -413,6 +497,14 @@ msgstr ""
 
 #: notify_bot/labels.py
 msgid "Ticket"
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid "Try again or /skip."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid "Try again, or /cancel to quit."
 msgstr ""
 
 #: notify_bot/labels.py
@@ -482,7 +574,7 @@ msgstr ""
 msgid "para. {n}"
 msgstr ""
 
-#: notify_bot/handlers/vehicles.py
+#: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "talon <code>{talon}</code>"
 msgstr ""
@@ -512,8 +604,20 @@ msgstr ""
 msgid "ℹ️ User {user_id} wasn't in the debug list."
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+msgid "ℹ️ You don't have any saved data yet — use /enroll to add it."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid "ℹ️ You don't have any saved profile data to remove."
+msgstr ""
+
 #: notify_bot/handlers/vehicles.py
 msgid "↩ Keep it"
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid "⏭ Skip"
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -534,6 +638,10 @@ msgstr ""
 
 #: notify_bot/handlers/menu.py
 msgid "⚙️ Account"
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid "⚠️ <i>not yet saved</i>"
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -566,6 +674,12 @@ msgstr ""
 msgid "⚠️ Something went wrong while approving that user."
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+msgid ""
+"⚠️ Something went wrong while deleting your data. Please try /unenroll "
+"again, or contact the admin if this keeps happening."
+msgstr ""
+
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Something went wrong while denying that user."
 msgstr ""
@@ -580,6 +694,12 @@ msgstr ""
 
 #: notify_bot/handlers/vehicles.py
 msgid "⚠️ Something went wrong while saving the vehicle. Please try again."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"⚠️ Something went wrong while saving your data. Please try /enroll again,"
+" or contact the admin if this keeps happening."
 msgstr ""
 
 #: notify_bot/handlers/alerts.py
@@ -603,13 +723,19 @@ msgstr ""
 msgid "⚠️ You already have {n} vehicles — remove one with /vehicles first."
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+msgid ""
+"⚠️ Your data was saved, but we couldn't confirm the details. Use /enroll "
+"to review them."
+msgstr ""
+
 #: notify_bot/handlers/common.py
 msgid ""
 "⚠️ Your request reached the admin but we couldn't update your status. "
 "Contact the admin if you don't hear back."
 msgstr ""
 
-#: notify_bot/handlers/vehicles.py
+#: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
 msgid "⚠️ no talon"
 msgstr ""
 
@@ -625,6 +751,21 @@ msgstr ""
 
 #: notify_bot/handlers/admin.py
 msgid "✅ <b>Approved users:</b>"
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid ""
+"✅ <b>Profile saved!</b>\n"
+"\n"
+"National ID:      <code>{national_id}</code>\n"
+"Driving Licence:  <code>{licence}</code>\n"
+"Main Vehicle:     <code>{plate}</code>\n"
+"Talon No:         <code>{talon}</code>\n"
+"\n"
+"Use /driver to check driving licence obligations.\n"
+"Use /plate to check vehicle obligations.\n"
+"Use /vehicles to add more vehicles or change the main one."
 msgstr ""
 
 #: notify_bot/handlers/vehicles.py
@@ -694,7 +835,7 @@ msgid ""
 "licence, plate), then /help to see all available commands."
 msgstr ""
 
-#: notify_bot/handlers/vehicles.py
+#: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
 msgid "❌ Cancel"
 msgstr ""
 
@@ -707,8 +848,26 @@ msgstr ""
 msgid "❌ Deny"
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+msgid "❌ Invalid EGN — must be exactly 10 digits."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"❌ Invalid licence number (5–12 digits, or 2 letters + 7 digits e.g. "
+"DA2123456)."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid "❌ Invalid plate format (e.g. CB1234AB)."
+msgstr ""
+
 #: notify_bot/handlers/vehicles.py
 msgid "❌ Invalid plate format (e.g. CB1234AB).  Try again, or /cancel."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid "❌ Invalid talon number (6–12 digits)."
 msgstr ""
 
 #: notify_bot/handlers/vehicles.py
@@ -732,6 +891,30 @@ msgstr ""
 msgid "❌ User <code>{user_id}</code> denied."
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+msgid ""
+"❌ You don't have a saved Driving Licence to skip — please enter one, or "
+"/cancel to quit."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"❌ You don't have a saved National ID to skip — please enter one, or "
+"/cancel to quit."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"❌ You don't have a saved Talon No to skip — please enter one, or /cancel "
+"to quit."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid ""
+"❌ You don't have a saved Vehicle Plate to skip — please enter one, or "
+"/cancel to quit."
+msgstr ""
+
 #: notify_bot/handlers/admin.py
 msgid "❌ Your access request was denied."
 msgstr ""
@@ -750,7 +933,8 @@ msgstr ""
 msgid "➕ Add vehicle"
 msgstr ""
 
-#: notify_bot/handlers/alerts.py notify_bot/handlers/vehicles.py
+#: notify_bot/handlers/alerts.py notify_bot/handlers/enroll.py
+#: notify_bot/handlers/vehicles.py
 msgid "⬅ Back"
 msgstr ""
 
@@ -790,6 +974,10 @@ msgstr ""
 msgid "👋 Hello, {name}!"
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+msgid "👤 <b>Your info</b>"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "👤 My info"
 msgstr ""
@@ -806,6 +994,11 @@ msgstr ""
 msgid "💱 Exchange rates"
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+#, python-brace-format
+msgid "📋 <b>Enrollment Wizard</b> — Step {step} of {total}"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "📋 Brief"
 msgstr ""
@@ -814,7 +1007,7 @@ msgstr ""
 msgid "📜 All commands"
 msgstr ""
 
-#: notify_bot/handlers/menu.py
+#: notify_bot/handlers/enroll.py notify_bot/handlers/menu.py
 msgid "📝 Enroll"
 msgstr ""
 
@@ -877,6 +1070,14 @@ msgstr ""
 msgid "🗑 {plate} removed."
 msgstr ""
 
+#: notify_bot/handlers/enroll.py
+msgid ""
+"🗑️ Your profile data has been deleted.\n"
+"National ID, driving licence and all your vehicles have been removed.\n"
+"\n"
+"Use /enroll to save new data at any time."
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "🚗 Driver"
 msgstr ""
@@ -906,6 +1107,10 @@ msgid ""
 "registration card, 6–12 digits).\n"
 "Send /back to change the plate, /cancel to quit — or tap the buttons "
 "below."
+msgstr ""
+
+#: notify_bot/handlers/enroll.py
+msgid "🚘 <b>Vehicles</b>"
 msgstr ""
 
 #: notify_bot/handlers/vehicles.py

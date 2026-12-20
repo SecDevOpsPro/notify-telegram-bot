@@ -15,6 +15,7 @@ from __future__ import annotations
 import logging
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update, User
+from telegram.error import BadRequest
 from telegram.ext import CallbackQueryHandler, ContextTypes, TypeHandler
 
 from notify_bot import db, i18n
@@ -129,10 +130,15 @@ async def language_button(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     i18n.set_language(code)
 
     await query.answer()
-    await query.edit_message_text(
-        _("✅ Language set to {language}.").format(language=i18n.LANGUAGES[code]),
-        reply_markup=_keyboard(code),
-    )
+    try:
+        await query.edit_message_text(
+            _("✅ Language set to {language}.").format(language=i18n.LANGUAGES[code]),
+            reply_markup=_keyboard(code),
+        )
+    except BadRequest:
+        # Unchanged (the ticked language tapped again) or too old to edit — the
+        # choice itself was still saved.
+        logger.debug("Could not refresh the /language message", exc_info=True)
 
 
 def build_language_button_handler() -> CallbackQueryHandler[ContextTypes.DEFAULT_TYPE, None]:

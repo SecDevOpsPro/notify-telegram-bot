@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from telegram import Update
+from telegram.error import BadRequest
 
 from notify_bot import db, i18n
 from notify_bot.handlers import language
@@ -127,6 +128,17 @@ async def test_choosing_a_language_registers_an_unknown_user_as_pending():
     assert user is not None
     assert user["status"] == "pending"
     assert user["language"] == "es"
+
+
+async def test_tapping_the_current_language_again_is_not_an_error():
+    """Telegram rejects an identical edit ("not modified"); the tap must still succeed."""
+    update = _update(data="lang:es")
+    update.callback_query.edit_message_text.side_effect = BadRequest("Message is not modified")
+    with use_language("es"):
+        await language_button(update, MagicMock())
+
+    update.callback_query.answer.assert_awaited_once()
+    assert await db.get_user_language(UID) == "es"
 
 
 async def test_unknown_language_callback_is_ignored():

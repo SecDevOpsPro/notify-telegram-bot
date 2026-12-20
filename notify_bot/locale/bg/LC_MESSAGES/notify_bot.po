@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 08:29+0200\n"
+"POT-Creation-Date: 2026-12-20 08:37+0200\n"
 "PO-Revision-Date: 2026-12-19 22:45+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bg\n"
@@ -21,29 +21,29 @@ msgstr ""
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "(cached {age})"
-msgstr ""
+msgstr "(от кеша, {age})"
 
 #: notify_bot/handlers/eur.py
 msgid "(cached)"
-msgstr ""
+msgstr "(от кеша)"
 
 #: notify_bot/services/mvr.py
 #, python-brace-format
 msgid "(expired {date})"
-msgstr ""
+msgstr "(изтекла на {date})"
 
 #: notify_bot/services/mvr.py
 #, python-brace-format
 msgid "(if paid by {date})"
-msgstr ""
+msgstr "(при плащане до {date})"
 
 #: notify_bot/handlers/eur.py
 msgid "1 day"
-msgstr ""
+msgstr "1 ден"
 
 #: notify_bot/handlers/eur.py
 msgid "30 days"
-msgstr ""
+msgstr "30 дни"
 
 #: notify_bot/handlers/common.py
 msgid ""
@@ -52,11 +52,15 @@ msgid ""
 "/debug &lt;id&gt;, /undebug &lt;id&gt;\n"
 "/brief [id]"
 msgstr ""
+"<b>Само за администратор:</b>\n"
+"/approve &lt;id&gt;, /deny &lt;id&gt;, /pending, /users, /myip\n"
+"/debug &lt;id&gt;, /undebug &lt;id&gt;\n"
+"/brief [id]"
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "<b>Few offers today</b> ({days}-day average)"
-msgstr ""
+msgstr "<b>Малко оферти днес</b> (средно за {days} дни)"
 
 #: notify_bot/handlers/common.py
 msgid ""
@@ -93,603 +97,648 @@ msgid ""
 "\n"
 "Plate commands without a plate use your main vehicle."
 msgstr ""
+"<b>Публични команди</b> (без одобрение):\n"
+"/start   — Приветствие\n"
+"/help    — Меню с команди според етапа ви\n"
+"/help list-commands — Този пълен списък с команди\n"
+"/request — Поискайте достъп от администратора\n"
+"/language — Изберете езика на бота\n"
+"/change  — Обменни курсове в Куба\n"
+"/change detailed — Обменни курсове плюс крипто (USDT, BTC, TRX)\n"
+"\n"
+"<b>След одобрение:</b>\n"
+"/enroll   — Запазете личните си данни (ЕГН, книжка, основен автомобил)\n"
+"/myinfo   — Вижте запазените си данни и автомобили\n"
+"/unenroll — Изтрийте запазените си данни и автомобили\n"
+"/vehicles — Списък с автомобилите ви, избор на основен, премахване\n"
+"/addvehicle — Добавете още автомобил (до определен брой)\n"
+"/alerts   — Изберете какво да включва дневният ви отчет\n"
+"/driver   — Задължения по шофьорска книжка (МВР)\n"
+"/plate    — Задължения по регистрационен номер (МВР) — също: /plate "
+"&lt;номер&gt;\n"
+"/vignette — Електронна винетка (bgtoll.bg) — също: /vignette "
+"&lt;номер&gt;\n"
+"/sticker  — Стикер за паркиране в София (sofiatraffic.bg) — също: "
+"/sticker &lt;номер&gt;\n"
+"/clamp    — Проверка за скоба (sofiatraffic.bg) — също: /clamp "
+"&lt;номер&gt;\n"
+"/gtp      — Технически преглед (номер + талон) — също: /gtp &lt;номер&gt;"
+" &lt;талон&gt;\n"
+"/mtpl     — Гражданска отговорност — също: /mtpl &lt;номер&gt;\n"
+"/fines    — Глоби от КАТ\n"
+"/vehicle  — Регистрационни данни на автомобила (нужни са номер + талон) —"
+" също: /vehicle &lt;номер&gt;\n"
+"\n"
+"Командите за номер без посочен номер използват основния ви автомобил."
 
 #: notify_bot/services/mvr.py
 msgid "<b>🏦 Pay by bank transfer:</b>"
-msgstr ""
+msgstr "<b>🏦 Плащане по банков път:</b>"
 
 #: notify_bot/handlers/common.py
 msgid "<b>📖 All Commands</b>"
-msgstr ""
+msgstr "<b>📖 Всички команди</b>"
 
 #: notify_bot/handlers/common.py
 msgid "<b>📖 Help</b>"
-msgstr ""
+msgstr "<b>📖 Помощ</b>"
 
 #: notify_bot/services/mvr.py
 msgid "<b>🔎 Obligations check</b>"
-msgstr ""
+msgstr "<b>🔎 Проверка за задължения</b>"
 
 #: notify_bot/handlers/eur.py
 msgid "<i>Source: cambiocuba.money</i>"
-msgstr ""
+msgstr "<i>Източник: cambiocuba.money</i>"
 
 #: notify_bot/handlers/obligations.py notify_bot/labels.py
 #: notify_bot/scheduler/jobs.py
 msgid "Active"
-msgstr ""
+msgstr "Активен"
 
 #: notify_bot/run_bot.py
 msgid "Add another vehicle"
-msgstr ""
+msgstr "Добавете още автомобил"
 
 #: notify_bot/handlers/vehicles.py
 msgid "Adding a vehicle cancelled."
-msgstr ""
+msgstr "Добавянето на автомобил е отказано."
 
 #: notify_bot/payment_buttons.py
 #, python-brace-format
 msgid "Amount {amount}"
-msgstr ""
+msgstr "Сума {amount}"
 
 #: notify_bot/labels.py
 msgid "Annual"
-msgstr ""
+msgstr "Годишна"
 
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "Art. {n}"
-msgstr ""
+msgstr "чл. {n}"
 
 #: notify_bot/run_bot.py
 msgid "Ask the admin for access"
-msgstr ""
+msgstr "Поискайте достъп от администратора"
 
 #: notify_bot/services/mvr.py
 msgid "Bank"
-msgstr ""
+msgstr "Банка"
 
 #: notify_bot/labels.py
 msgid "Beige"
-msgstr ""
+msgstr "Бежов"
 
 #: notify_bot/labels.py
 msgid "Black"
-msgstr ""
+msgstr "Черен"
 
 #: notify_bot/labels.py
 msgid "Blue"
-msgstr ""
+msgstr "Син"
 
 #: notify_bot/labels.py
 msgid "Blue zone"
-msgstr ""
+msgstr "Синя зона"
 
 #: notify_bot/labels.py
 msgid "Bronze"
-msgstr ""
+msgstr "Бронзов"
 
 #: notify_bot/labels.py
 msgid "Brown"
-msgstr ""
+msgstr "Кафяв"
 
 #: notify_bot/labels.py
 msgid "Burgundy"
-msgstr ""
+msgstr "Бордо"
 
 #: notify_bot/handlers/eur.py
 msgid "Buyers pay"
-msgstr ""
+msgstr "Купувачите плащат"
 
 #: notify_bot/labels.py
 msgid "CNG"
-msgstr ""
+msgstr "Метан (CNG)"
 
 #: notify_bot/handlers/eur.py
 msgid "CUP per TRX"
-msgstr ""
+msgstr "CUP за TRX"
 
 #: notify_bot/handlers/eur.py
 msgid "CUP per USD paid in BTC"
-msgstr ""
+msgstr "CUP за USD, платени в BTC"
 
 #: notify_bot/handlers/eur.py
 msgid "CUP per USDT"
-msgstr ""
+msgstr "CUP за USDT"
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "CUP per unit · daily median, last {days} days"
-msgstr ""
+msgstr "CUP за единица · дневна медиана, последните {days} дни"
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "Cached data from {age}: {currencies}"
-msgstr ""
+msgstr "Данни от кеша ({age}): {currencies}"
 
 #: notify_bot/labels.py
 msgid "Champagne"
-msgstr ""
+msgstr "Шампанско"
 
 #: notify_bot/handlers/eur.py
 msgid "Chart not available."
-msgstr ""
+msgstr "Графиката не е налична."
 
 #: notify_bot/run_bot.py
 msgid "Check Sofia parking sticker"
-msgstr ""
+msgstr "Стикер за паркиране в София"
 
 #: notify_bot/run_bot.py
 msgid "Check civil liability (MTPL) insurance"
-msgstr ""
+msgstr "Застраховка „Гражданска отговорност“"
 
 #: notify_bot/run_bot.py
 msgid "Check driving licence obligations (MVR)"
-msgstr ""
+msgstr "Задължения по шофьорска книжка (МВР)"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "Check manually: {link}"
-msgstr ""
+msgstr "Проверете ръчно: {link}"
 
 #: notify_bot/run_bot.py
 msgid "Check road e-vignette (bgtoll.bg)"
-msgstr ""
+msgstr "Електронна винетка (bgtoll.bg)"
 
 #: notify_bot/run_bot.py
 msgid "Check technical inspection validity"
-msgstr ""
+msgstr "Валидност на техническия преглед"
 
 #: notify_bot/run_bot.py
 msgid "Check traffic fines (KAT)"
-msgstr ""
+msgstr "Глоби от КАТ"
 
 #: notify_bot/run_bot.py
 msgid "Check vehicle obligations (MVR)"
-msgstr ""
+msgstr "Задължения по регистрационен номер (МВР)"
 
 #: notify_bot/run_bot.py
 msgid "Check wheel-clamp status"
-msgstr ""
+msgstr "Проверка за скоба"
 
 #: notify_bot/labels.py
 msgid "Cherry"
-msgstr ""
+msgstr "Вишнев"
 
 #: notify_bot/run_bot.py
 msgid "Choose the bot's language"
-msgstr ""
+msgstr "Изберете езика на бота"
 
 #: notify_bot/handlers/alerts.py
 msgid "Choose what to include in your daily report:"
-msgstr ""
+msgstr "Изберете какво да включва дневният ви отчет:"
 
 #: notify_bot/run_bot.py
 msgid "Choose what your daily report includes"
-msgstr ""
+msgstr "Изберете какво да включва дневният отчет"
 
 #: notify_bot/report_checks.py
 msgid "Clamp"
-msgstr ""
+msgstr "Скоба"
 
 #: notify_bot/handlers/obligations.py
 msgid "Class"
-msgstr ""
+msgstr "Клас"
 
 #: notify_bot/handlers/obligations.py
 msgid "Color"
-msgstr ""
+msgstr "Цвят"
 
 #: notify_bot/labels.py
 msgid "Cream"
-msgstr ""
+msgstr "Кремав"
 
 #: notify_bot/run_bot.py
 msgid "Cuban exchange rates (add 'detailed' for crypto)"
-msgstr ""
+msgstr "Обменни курсове в Куба (добавете 'detailed' за крипто)"
 
 #: notify_bot/handlers/enroll.py
 #, python-brace-format
 msgid "Current Driving Licence: {value}"
-msgstr ""
+msgstr "Текуща шофьорска книжка: {value}"
 
 #: notify_bot/handlers/enroll.py
 #, python-brace-format
 msgid "Current National ID: {value}"
-msgstr ""
+msgstr "Текущо ЕГН: {value}"
 
 #: notify_bot/handlers/enroll.py
 #, python-brace-format
 msgid "Current Talon No: {value}"
-msgstr ""
+msgstr "Текущ номер на талон: {value}"
 
 #: notify_bot/handlers/enroll.py
 #, python-brace-format
 msgid "Current Vehicle Plate: {value}"
-msgstr ""
+msgstr "Текущ регистрационен номер: {value}"
 
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "Dark {color}"
-msgstr ""
+msgstr "{color} (тъмен)"
 
 #: notify_bot/run_bot.py
 msgid "Delete your saved profile data"
-msgstr ""
+msgstr "Изтрийте запазените си данни"
 
 #: notify_bot/labels.py
 msgid "Diesel"
-msgstr ""
+msgstr "Дизел"
 
 #: notify_bot/payment_buttons.py
 #, python-brace-format
 msgid "Discounted {amount}"
-msgstr ""
+msgstr "С отстъпка {amount}"
 
 #: notify_bot/labels.py
 msgid "Document"
-msgstr ""
+msgstr "Документ"
 
 #: notify_bot/handlers/enroll.py
 #, python-brace-format
 msgid "Driving Licence:  <code>{value}</code>"
-msgstr ""
+msgstr "Шофьорска книжка:  <code>{value}</code>"
 
 #: notify_bot/labels.py
 msgid "Electric"
-msgstr ""
+msgstr "Електрически"
 
 #: notify_bot/handlers/obligations.py
 msgid "Engine"
-msgstr ""
+msgstr "Двигател"
 
 #: notify_bot/handlers/enroll.py
 msgid "Enrollment cancelled.  Your existing data is unchanged."
-msgstr ""
+msgstr "Регистрацията е отказана.  Съществуващите ви данни не са променени."
 
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "Euro {n}"
-msgstr ""
+msgstr "Евро {n}"
 
 #: notify_bot/scheduler/jobs.py
 msgid "Find stations on Google Maps"
-msgstr ""
+msgstr "Намерете пунктове в Google Maps"
 
 #: notify_bot/handlers/obligations.py
 msgid "Fine"
-msgstr ""
+msgstr "Глоба"
 
 #: notify_bot/services/mvr.py
 #, python-brace-format
 msgid "Fine {n} of {total}"
-msgstr ""
+msgstr "Глоба {n} от {total}"
 
 #: notify_bot/report_checks.py
 msgid "Fines"
-msgstr ""
+msgstr "Глоби"
 
 #: notify_bot/handlers/obligations.py
 msgid "First reg"
-msgstr ""
+msgstr "Първа рег."
 
 #: notify_bot/labels.py
 msgid "Gas/LPG"
-msgstr ""
+msgstr "Газ/LPG"
 
 #: notify_bot/labels.py
 msgid "Gold"
-msgstr ""
+msgstr "Златист"
 
 #: notify_bot/run_bot.py
 msgid "Grant a user verbose error detail (admin only)"
-msgstr ""
+msgstr "Подробни грешки за потребител (само админ)"
 
 #: notify_bot/labels.py
 msgid "Graphite"
-msgstr ""
+msgstr "Графит"
 
 #: notify_bot/labels.py
 msgid "Gray"
-msgstr ""
+msgstr "Сив"
 
 #: notify_bot/labels.py
 msgid "Green"
-msgstr ""
+msgstr "Зелен"
 
 #: notify_bot/labels.py
 msgid "Green zone"
-msgstr ""
+msgstr "Зелена зона"
 
 #: notify_bot/labels.py
 msgid "Hybrid"
-msgstr ""
+msgstr "Хибрид"
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 msgid "Inactive"
-msgstr ""
+msgstr "Неактивен"
 
 #: notify_bot/report_checks.py
 msgid "Inspection"
-msgstr ""
+msgstr "Преглед"
 
 #: notify_bot/labels.py
 msgid "Khaki"
-msgstr ""
+msgstr "Каки"
 
 #: notify_bot/labels.py
 msgid "Law for Bulgarian Personal Documents"
-msgstr ""
+msgstr "Закон за българските лични документи"
 
 #: notify_bot/report_checks.py
 msgid "Licence"
-msgstr ""
+msgstr "Книжка"
 
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "Light {color}"
-msgstr ""
+msgstr "{color} (светъл)"
 
 #: notify_bot/run_bot.py
 msgid "List and manage your vehicles"
-msgstr ""
+msgstr "Списък и управление на автомобилите ви"
 
 #: notify_bot/report_checks.py
 msgid "MTPL"
-msgstr ""
+msgstr "ГО"
 
 #: notify_bot/report_checks.py
 msgid "MVR plate"
-msgstr ""
+msgstr "МВР по номер"
 
 #: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "Main vehicle: <code>{plate}</code>"
-msgstr ""
+msgstr "Основен автомобил: <code>{plate}</code>"
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "Make {plate} main"
-msgstr ""
+msgstr "Направи {plate} основен"
 
 #: notify_bot/handlers/enroll.py
 #, python-brace-format
 msgid "National ID:      <code>{value}</code>"
-msgstr ""
+msgstr "ЕГН:               <code>{value}</code>"
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 msgid "No active policy"
-msgstr ""
+msgstr "Няма активна полица"
 
 #: notify_bot/handlers/admin.py
 msgid "No approved users yet."
-msgstr ""
+msgstr "Все още няма одобрени потребители."
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "No data returned: {currencies}"
-msgstr ""
+msgstr "Няма получени данни: {currencies}"
 
 #: notify_bot/handlers/admin.py
 msgid "No pending access requests."
-msgstr ""
+msgstr "Няма чакащи заявки за достъп."
 
 #: notify_bot/handlers/vehicles.py
 msgid "No vehicles saved yet."
-msgstr ""
+msgstr "Все още няма запазени автомобили."
 
 #: notify_bot/labels.py
 msgid "No zone reported"
-msgstr ""
+msgstr "Не е посочена зона"
 
 #: notify_bot/handlers/eur.py
 msgid "Not loaded: CADECA (not cached)"
-msgstr ""
+msgstr "Не е заредено: CADECA (няма в кеша)"
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "Not loaded: {currencies} (no cached data)"
-msgstr ""
+msgstr "Не е заредено: {currencies} (няма данни в кеша)"
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "Not shown (cached data over {hours} h old): {currencies}"
-msgstr ""
+msgstr "Не са показани (данните в кеша са на над {hours} ч.): {currencies}"
 
 #: notify_bot/handlers/alerts.py
 msgid "Nothing to configure yet — save your data with /enroll first."
-msgstr ""
+msgstr "Все още няма какво да настроите — първо запазете данните си с /enroll."
 
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "Obligation group {n}"
-msgstr ""
+msgstr "Група задължения {n}"
 
 #: notify_bot/handlers/eur.py
 msgid "Offers"
-msgstr ""
+msgstr "Оферти"
 
 #: notify_bot/labels.py
 msgid "Orange"
-msgstr ""
+msgstr "Оранжев"
 
 #: notify_bot/handlers/obligations.py
 msgid "Pay online at boleron.bg"
-msgstr ""
+msgstr "Платете онлайн в boleron.bg"
 
 #: notify_bot/labels.py
 msgid "Pearl"
-msgstr ""
+msgstr "Перлен"
 
 #: notify_bot/labels.py
 msgid "Petrol"
-msgstr ""
+msgstr "Бензин"
 
 #: notify_bot/labels.py
 msgid "Pink"
-msgstr ""
+msgstr "Розов"
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "Please enter your <b>Driving Licence number</b> (digits only, or 2 "
 "letters + 7 digits e.g. <code>DA2123456</code>)."
 msgstr ""
+"Въведете номера на <b>шофьорската си книжка</b> (само цифри или 2 букви +"
+" 7 цифри, напр. <code>DA2123456</code>)."
 
 #: notify_bot/handlers/enroll.py
 msgid "Please enter your <b>National ID (EGN)</b> — 10 digits."
-msgstr ""
+msgstr "Въведете своето <b>ЕГН</b> — 10 цифри."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "Please enter your <b>Talon number</b> (small registration card, 6–12 "
 "digits)."
-msgstr ""
+msgstr "Въведете <b>номера на талона</b> (малкия талон, 6–12 цифри)."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "Please enter your <b>vehicle plate</b> (e.g. <code>CB1234AB</code>). You "
 "can add more vehicles later with /vehicles."
 msgstr ""
+"Въведете <b>регистрационния номер</b> (напр. <code>CB1234AB</code>). "
+"По-късно можете да добавите още автомобили с /vehicles."
 
 #: notify_bot/labels.py
 msgid "Purple"
-msgstr ""
+msgstr "Лилав"
 
 #: notify_bot/scheduler/jobs.py
 msgid "RTA inspection check"
-msgstr ""
+msgstr "проверката за преглед на ИААА"
 
 #: notify_bot/handlers/eur.py
 msgid "Rate"
-msgstr ""
+msgstr "Курс"
 
 #: notify_bot/payment_buttons.py notify_bot/services/mvr.py
 msgid "Reason"
-msgstr ""
+msgstr "Основание"
 
 #: notify_bot/labels.py
 msgid "Red"
-msgstr ""
+msgstr "Червен"
 
 #: notify_bot/scheduler/jobs.py
 msgid "Retry GTP"
-msgstr ""
+msgstr "Отново ГТП"
 
 #: notify_bot/scheduler/jobs.py
 msgid "Retry MTPL"
-msgstr ""
+msgstr "Отново ГО"
 
 #: notify_bot/scheduler/jobs.py
 msgid "Retry clamp"
-msgstr ""
+msgstr "Отново скоба"
 
 #: notify_bot/scheduler/jobs.py
 msgid "Retry driver"
-msgstr ""
+msgstr "Отново книжка"
 
 #: notify_bot/scheduler/jobs.py
 msgid "Retry fines"
-msgstr ""
+msgstr "Отново глоби"
 
 #: notify_bot/scheduler/jobs.py
 msgid "Retry plate"
-msgstr ""
+msgstr "Отново номер"
 
 #: notify_bot/scheduler/jobs.py
 msgid "Retry sticker"
-msgstr ""
+msgstr "Отново стикер"
 
 #: notify_bot/scheduler/jobs.py
 msgid "Retry vignette"
-msgstr ""
+msgstr "Отново винетка"
 
 #: notify_bot/run_bot.py
 msgid "Revoke a user's verbose error detail (admin only)"
-msgstr ""
+msgstr "Спрете подробните грешки за потребител (само админ)"
 
 #: notify_bot/labels.py
 msgid "Road Traffic Act and/or Insurance Code"
-msgstr ""
+msgstr "Закон за движението по пътищата и/или Кодекс за застраховането"
 
 #: notify_bot/run_bot.py
 msgid "Run the daily report for a user now (admin only)"
-msgstr ""
+msgstr "Пуснете дневния отчет за потребител сега (само админ)"
 
 #: notify_bot/run_bot.py
 msgid "Save your personal data"
-msgstr ""
+msgstr "Запазете личните си данни"
 
 #: notify_bot/handlers/obligations.py
 msgid "Seats"
-msgstr ""
+msgstr "Места"
 
 #: notify_bot/handlers/eur.py
 msgid "Sellers ask"
-msgstr ""
+msgstr "Продавачите искат"
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "Send /skip to keep the current value, /back to go to the previous step, "
 "/cancel to quit — or tap the buttons below."
 msgstr ""
+"Изпратете /skip, за да запазите текущата стойност, /back за предишната "
+"стъпка, /cancel за изход — или натиснете бутоните по-долу."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "Send /skip to keep the current value, /cancel to quit — or tap the "
 "buttons below."
 msgstr ""
+"Изпратете /skip, за да запазите текущата стойност, /cancel за изход — или"
+" натиснете бутоните по-долу."
 
 #: notify_bot/run_bot.py
 msgid "Show all available commands"
-msgstr ""
+msgstr "Покажи всички команди"
 
 #: notify_bot/run_bot.py
 msgid "Show bot's public IP (admin only)"
-msgstr ""
+msgstr "Публичният IP на бота (само админ)"
 
 #: notify_bot/run_bot.py
 msgid "Show vehicle registration data"
-msgstr ""
+msgstr "Регистрационни данни на автомобила"
 
 #: notify_bot/run_bot.py
 msgid "Show your saved data and vehicles"
-msgstr ""
+msgstr "Запазените ви данни и автомобили"
 
 #: notify_bot/labels.py
 msgid "Silver"
-msgstr ""
+msgstr "Сребрист"
 
 #: notify_bot/report_checks.py
 msgid "Sticker"
-msgstr ""
+msgstr "Стикер"
 
 #: notify_bot/handlers/common.py
 msgid "Tap a button below to run a check."
-msgstr ""
+msgstr "Натиснете бутон по-долу, за да направите проверка."
 
 #: notify_bot/handlers/alerts.py
 msgid "That's no longer available."
-msgstr ""
+msgstr "Това вече не е налично."
 
 #: notify_bot/handlers/enroll.py
 msgid "This enrollment session has ended — use /enroll to start again."
-msgstr ""
+msgstr "Тази регистрация приключи — използвайте /enroll, за да започнете отново."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "This field has no saved value yet — please enter one, /back to go to the "
 "previous step, /cancel to quit — or tap the buttons below."
 msgstr ""
+"Това поле все още няма запазена стойност — въведете я, /back за "
+"предишната стъпка, /cancel за изход — или натиснете бутоните по-долу."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "This field has no saved value yet — please enter one, /cancel to quit — "
 "or tap the buttons below."
 msgstr ""
+"Това поле все още няма запазена стойност — въведете я, /cancel за изход —"
+" или натиснете бутоните по-долу."
 
 #: notify_bot/handlers/common.py
 msgid "This is a private bot — tap below to request access."
-msgstr ""
+msgstr "Това е частен бот — натиснете по-долу, за да поискате достъп."
 
 #: notify_bot/handlers/common.py
 msgid ""
@@ -697,39 +746,42 @@ msgid ""
 "1️⃣ Use /request to ask the admin for access.\n"
 "2️⃣ Once approved, use /enroll to save your data."
 msgstr ""
+"Това е частен бот.\n"
+"1️⃣ Използвайте /request, за да поискате достъп от администратора.\n"
+"2️⃣ След одобрение използвайте /enroll, за да запазите данните си."
 
 #: notify_bot/handlers/menu.py
 msgid "This menu has expired. Send /help again."
-msgstr ""
+msgstr "Това меню е изтекло. Изпратете /help отново."
 
 #: notify_bot/handlers/vehicles.py
 msgid "This session has ended — use /addvehicle to start again."
-msgstr ""
+msgstr "Тази сесия приключи — използвайте /addvehicle, за да започнете отново."
 
 #: notify_bot/labels.py
 msgid "Ticket"
-msgstr ""
+msgstr "Фиш"
 
 #: notify_bot/handlers/enroll.py
 msgid "Try again or /skip."
-msgstr ""
+msgstr "Опитайте отново или /skip."
 
 #: notify_bot/handlers/enroll.py
 msgid "Try again, or /cancel to quit."
-msgstr ""
+msgstr "Опитайте отново или /cancel за изход."
 
 #: notify_bot/labels.py
 msgid "Turquoise"
-msgstr ""
+msgstr "Тюркоазен"
 
 #: notify_bot/labels.py
 msgid "Unknown"
-msgstr ""
+msgstr "Неизвестен"
 
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "Unknown zone. Please report this value {value} to the admins"
-msgstr ""
+msgstr "Неизвестна зона. Моля, съобщете тази стойност {value} на администраторите"
 
 #: notify_bot/handlers/eur.py
 msgid ""
@@ -737,134 +789,137 @@ msgid ""
 "/change — exchange rates\n"
 "/change detailed — exchange rates and crypto"
 msgstr ""
+"Употреба:\n"
+"/change — обменни курсове\n"
+"/change detailed — обменни курсове и крипто"
 
 #: notify_bot/handlers/admin.py
 msgid "Usage: /approve <user_id>"
-msgstr ""
+msgstr "Употреба: /approve <user_id>"
 
 #: notify_bot/handlers/admin.py
 msgid "Usage: /debug <user_id>"
-msgstr ""
+msgstr "Употреба: /debug <user_id>"
 
 #: notify_bot/handlers/admin.py
 msgid "Usage: /deny <user_id>"
-msgstr ""
+msgstr "Употреба: /deny <user_id>"
 
 #: notify_bot/handlers/admin.py
 msgid "Usage: /undebug <user_id>"
-msgstr ""
+msgstr "Употреба: /undebug <user_id>"
 
 #: notify_bot/report_checks.py
 msgid "Vignette"
-msgstr ""
+msgstr "Винетка"
 
 #: notify_bot/labels.py
 msgid "Violet"
-msgstr ""
+msgstr "Виолетов"
 
 #: notify_bot/run_bot.py
 msgid "Welcome message"
-msgstr ""
+msgstr "Приветствие"
 
 #: notify_bot/handlers/alerts.py
 msgid "What do you want to configure in your daily report?"
-msgstr ""
+msgstr "Какво искате да настроите в дневния си отчет?"
 
 #: notify_bot/labels.py
 msgid "White"
-msgstr ""
+msgstr "Бял"
 
 #: notify_bot/services/mvr.py
 #, python-brace-format
 msgid "With discount: {amount}"
-msgstr ""
+msgstr "С отстъпка: {amount}"
 
 #: notify_bot/handlers/obligations.py
 msgid "Year"
-msgstr ""
+msgstr "Година"
 
 #: notify_bot/labels.py
 msgid "Yellow"
-msgstr ""
+msgstr "Жълт"
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "buys {buy} · sells {sell}"
-msgstr ""
+msgstr "купува {buy} · продава {sell}"
 
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "item {n}"
-msgstr ""
+msgstr "т. {n}"
 
 #: notify_bot/handlers/eur.py
 msgid "no change"
-msgstr ""
+msgstr "без промяна"
 
 #: notify_bot/labels.py
 msgid "of the Road Traffic Act"
-msgstr ""
+msgstr "от ЗДвП"
 
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "para. {n}"
-msgstr ""
+msgstr "ал. {n}"
 
 #: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "talon <code>{talon}</code>"
-msgstr ""
+msgstr "талон <code>{talon}</code>"
 
 #: notify_bot/scheduler/jobs.py
 msgid "there"
-msgstr ""
+msgstr "приятелю"
 
 #: notify_bot/labels.py
 #, python-brace-format
 msgid "{color} Metallic"
-msgstr ""
+msgstr "{color} металик"
 
 #: notify_bot/services/bgtoll.py
 #, python-brace-format
 msgid "{date} (Including)"
-msgstr ""
+msgstr "{date} (включително)"
 
 #: notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "{first} or {last}"
-msgstr ""
+msgstr "{first} или {last}"
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "{icon} Status: {status}"
-msgstr ""
+msgstr "{icon} Статус: {status}"
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "{n} h ago"
-msgstr ""
+msgstr "преди {n} ч."
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "{n} min ago"
-msgstr ""
+msgstr "преди {n} мин."
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "{n} offer"
 msgid_plural "{n} offers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} оферта"
+msgstr[1] "{n} оферти"
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "{plate} is no longer one of your vehicles."
-msgstr ""
+msgstr "{plate} вече не е сред автомобилите ви."
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "{plate} is now your main vehicle."
-msgstr ""
+msgstr "{plate} вече е основният ви автомобил."
 
 #: notify_bot/scheduler/jobs.py
 #, python-brace-format
@@ -873,6 +928,9 @@ msgid ""
 " day and shows here the next day. For the latest status, check the "
 "{rta_link}."
 msgstr ""
+"ℹ️ Ако прегледът вече е направен, данните се обновяват в края на деня и "
+"се показват тук на следващия ден. За най-актуален статус вижте "
+"{rta_link}."
 
 #: notify_bot/scheduler/jobs.py
 #, python-brace-format
@@ -882,41 +940,45 @@ msgid ""
 "there may be paperwork to sort out before the inspection can be done. "
 "{maps_link} or search {search_terms}."
 msgstr ""
+"ℹ️ Ако наскоро сте получили ЕГН, запишете си час за преглед по-рано или "
+"посетете пункт, за да проверите дали колата е готова: може да има "
+"документи за уреждане преди прегледа. {maps_link} или потърсете "
+"{search_terms}."
 
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "ℹ️ Nothing to report for <code>{user_id}</code> right now."
-msgstr ""
+msgstr "ℹ️ В момента няма какво да се отчете за <code>{user_id}</code>."
 
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "ℹ️ User {user_id} wasn't in the debug list."
-msgstr ""
+msgstr "ℹ️ Потребител {user_id} не беше в списъка за дебъг."
 
 #: notify_bot/handlers/enroll.py
 msgid "ℹ️ You don't have any saved data yet — use /enroll to add it."
-msgstr ""
+msgstr "ℹ️ Все още нямате запазени данни — използвайте /enroll, за да ги добавите."
 
 #: notify_bot/handlers/enroll.py
 msgid "ℹ️ You don't have any saved profile data to remove."
-msgstr ""
+msgstr "ℹ️ Нямате запазени данни за изтриване."
 
 #: notify_bot/handlers/vehicles.py
 msgid "↩ Keep it"
-msgstr ""
+msgstr "↩ Запази го"
 
 #: notify_bot/handlers/enroll.py
 msgid "⏭ Skip"
-msgstr ""
+msgstr "⏭ Пропусни"
 
 #: notify_bot/handlers/admin.py
 msgid "⏳ <b>Pending requests</b> (/approve &lt;id&gt; to approve):"
-msgstr ""
+msgstr "⏳ <b>Чакащи заявки</b> (/approve &lt;id&gt; за одобрение):"
 
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "⏳ Running report for <code>{user_id}</code>…"
-msgstr ""
+msgstr "⏳ Изготвяне на отчет за <code>{user_id}</code>…"
 
 #: notify_bot/handlers/common.py
 msgid ""
@@ -924,20 +986,23 @@ msgid ""
 "You'll be notified here once the admin reviews it — then use /enroll to "
 "save your data."
 msgstr ""
+"⏳ Заявката ви за достъп чака одобрение.\n"
+"Ще получите съобщение тук, след като администраторът я прегледа — тогава "
+"използвайте /enroll, за да запазите данните си."
 
 #: notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "☀️ Good morning, {name}!"
-msgstr ""
+msgstr "☀️ Добро утро, {name}!"
 
 #: notify_bot/services/mvr.py
 #, python-brace-format
 msgid "⚖️ Violation: {breach}"
-msgstr ""
+msgstr "⚖️ Нарушение: {breach}"
 
 #: notify_bot/handlers/menu.py
 msgid "⚙️ Account"
-msgstr ""
+msgstr "⚙️ Профил"
 
 #: notify_bot/handlers/obligations.py
 msgid ""
@@ -945,6 +1010,9 @@ msgid ""
 "\n"
 "Use /enroll to save your National ID and Driving Licence first."
 msgstr ""
+"⚠️ <b>Липсват данни.</b>\n"
+"\n"
+"Първо запазете ЕГН и шофьорската си книжка с /enroll."
 
 #: notify_bot/handlers/obligations.py
 msgid ""
@@ -952,6 +1020,9 @@ msgid ""
 "\n"
 "Use /enroll to save your National ID and Driving Licence number first."
 msgstr ""
+"⚠️ <b>Липсват данни.</b>\n"
+"\n"
+"Първо запазете ЕГН и номера на шофьорската си книжка с /enroll."
 
 #: notify_bot/handlers/obligations.py
 msgid ""
@@ -959,6 +1030,9 @@ msgid ""
 "\n"
 "Use /enroll to save your National ID and Vehicle Plate first."
 msgstr ""
+"⚠️ <b>Липсват данни.</b>\n"
+"\n"
+"Първо запазете ЕГН и регистрационния номер с /enroll."
 
 #: notify_bot/handlers/obligations.py
 msgid ""
@@ -966,6 +1040,9 @@ msgid ""
 "\n"
 "Use /vehicles to save the vehicle with its plate and talon number first."
 msgstr ""
+"⚠️ <b>Липсват данни.</b>\n"
+"\n"
+"Първо запазете автомобила с номер и талон с /vehicles."
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
@@ -974,6 +1051,10 @@ msgid ""
 "\n"
 "Use <code>/{command} CB1234AB</code> or save your plate with /enroll."
 msgstr ""
+"⚠️ <b>Не е намерен номер.</b>\n"
+"\n"
+"Използвайте <code>/{command} CB1234AB</code> или запазете номера си с "
+"/enroll."
 
 #: notify_bot/handlers/obligations.py
 msgid ""
@@ -982,6 +1063,10 @@ msgid ""
 "The technical inspection check requires both. Use <code>/gtp CB1234AB "
 "009999999</code> or save them with /vehicles."
 msgstr ""
+"⚠️ <b>Нужни са номер и талон.</b>\n"
+"\n"
+"Проверката за технически преглед изисква и двете. Използвайте <code>/gtp "
+"CB1234AB 009999999</code> или ги запазете с /vehicles."
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
@@ -993,44 +1078,52 @@ msgid ""
 "\n"
 "This vehicle may not be registered in their system yet."
 msgstr ""
+"⚠️ <b>Автомобилът не е намерен.</b>\n"
+"\n"
+"Няма данни за номер <code>{plate}</code> / талон <code>{talon}</code> в "
+"базата на boleron.bg.\n"
+"\n"
+"Възможно е автомобилът все още да не е регистриран в системата им."
 
 #: notify_bot/handlers/enroll.py
 msgid "⚠️ <i>not yet saved</i>"
-msgstr ""
+msgstr "⚠️ <i>още не е запазено</i>"
 
 #: notify_bot/handlers/eur.py
 msgid "⚠️ CambioCuba returned no data for some currencies."
-msgstr ""
+msgstr "⚠️ CambioCuba не върна данни за някои валути."
 
 #: notify_bot/handlers/eur.py
 msgid "⚠️ Chart not available."
-msgstr ""
+msgstr "⚠️ Графиката не е налична."
 
 #: notify_bot/handlers/obligations.py
 msgid "⚠️ Check failed — please try again later."
-msgstr ""
+msgstr "⚠️ Проверката не успя — опитайте по-късно."
 
 #: notify_bot/scheduler/jobs.py
 msgid "⚠️ Check failed — tap its 🔁 button below to retry."
-msgstr ""
+msgstr "⚠️ Проверката не успя — натиснете бутона 🔁 по-долу, за да опитате отново."
 
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Could not determine public IP."
-msgstr ""
+msgstr "⚠️ Публичният IP не може да бъде определен."
 
 #: notify_bot/handlers/common.py
 msgid "⚠️ Could not reach the admin right now.  Please try again later."
 msgstr ""
+"⚠️ В момента администраторът не може да бъде достигнат.  Опитайте "
+"по-късно."
 
 #: notify_bot/handlers/language.py
 msgid "⚠️ Could not save your language. Please try again."
-msgstr ""
+msgstr "⚠️ Езикът ви не можа да бъде запазен. Опитайте отново."
 
 #: notify_bot/handlers/eur.py
 msgid ""
 "⚠️ Couldn't reach CambioCuba and there is no cached data. Please try "
 "again later."
-msgstr ""
+msgstr "⚠️ Няма връзка с CambioCuba и няма данни в кеша. Опитайте по-късно."
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
@@ -1038,129 +1131,143 @@ msgid ""
 "⚠️ Couldn't reach CambioCuba, and the cached data is too old to show "
 "(last updated {age}). Please try again later."
 msgstr ""
+"⚠️ Няма връзка с CambioCuba, а данните в кеша са твърде стари (последно "
+"обновени {age}). Опитайте по-късно."
 
 #: notify_bot/handlers/eur.py
 msgid "⚠️ Couldn't reach CambioCuba."
-msgstr ""
+msgstr "⚠️ Няма връзка с CambioCuba."
 
 #: notify_bot/dates.py
 msgid "⚠️ Expires today!"
-msgstr ""
+msgstr "⚠️ Изтича днес!"
 
 #. Translators: {when} is Babel's relative date, e.g. "in 4 days".
 #: notify_bot/dates.py
 #, python-brace-format
 msgid "⚠️ Expires {when}!"
-msgstr ""
+msgstr "⚠️ Изтича {when}!"
 
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Malformed callback data."
-msgstr ""
+msgstr "⚠️ Невалидни данни от бутона."
 
 #: notify_bot/handlers/common.py
 msgid ""
 "⚠️ No admin is configured for this bot.  Please contact the owner "
 "directly."
 msgstr ""
+"⚠️ За този бот няма настроен администратор.  Свържете се директно със "
+"собственика."
 
 #: notify_bot/handlers/eur.py
 msgid "⚠️ No exchange rate data available right now."
-msgstr ""
+msgstr "⚠️ В момента няма данни за обменните курсове."
 
 #: notify_bot/handlers/eur.py
 msgid "⚠️ Some CambioCuba requests failed."
-msgstr ""
+msgstr "⚠️ Някои заявки към CambioCuba не успяха."
 
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Something went wrong processing that action."
-msgstr ""
+msgstr "⚠️ Нещо се обърка при обработката на това действие."
 
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Something went wrong while approving that user."
-msgstr ""
+msgstr "⚠️ Нещо се обърка при одобряването на потребителя."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "⚠️ Something went wrong while deleting your data. Please try /unenroll "
 "again, or contact the admin if this keeps happening."
 msgstr ""
+"⚠️ Нещо се обърка при изтриването на данните ви. Опитайте /unenroll "
+"отново или се свържете с администратора, ако проблемът продължава."
 
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Something went wrong while denying that user."
-msgstr ""
+msgstr "⚠️ Нещо се обърка при отказа на потребителя."
 
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Something went wrong while loading that user's data."
-msgstr ""
+msgstr "⚠️ Нещо се обърка при зареждането на данните на потребителя."
 
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Something went wrong while running that report."
-msgstr ""
+msgstr "⚠️ Нещо се обърка при изготвянето на отчета."
 
 #: notify_bot/handlers/vehicles.py
 msgid "⚠️ Something went wrong while saving the vehicle. Please try again."
-msgstr ""
+msgstr "⚠️ Нещо се обърка при запазването на автомобила. Опитайте отново."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "⚠️ Something went wrong while saving your data. Please try /enroll again,"
 " or contact the admin if this keeps happening."
 msgstr ""
+"⚠️ Нещо се обърка при запазването на данните ви. Опитайте /enroll отново "
+"или се свържете с администратора, ако проблемът продължава."
 
 #: notify_bot/handlers/alerts.py
 msgid "⚠️ Something went wrong. Please try /alerts again."
-msgstr ""
+msgstr "⚠️ Нещо се обърка. Опитайте /alerts отново."
 
 #: notify_bot/handlers/vehicles.py
 msgid "⚠️ Something went wrong. Please try /vehicles again."
-msgstr ""
+msgstr "⚠️ Нещо се обърка. Опитайте /vehicles отново."
 
 #: notify_bot/handlers/common.py
 msgid "⚠️ Something went wrong. Please try again."
-msgstr ""
+msgstr "⚠️ Нещо се обърка. Опитайте отново."
 
 #: notify_bot/scheduler/jobs.py
 msgid "⚠️ Talon number missing — save it with /vehicles."
-msgstr ""
+msgstr "⚠️ Липсва номер на талон — запазете го с /vehicles."
 
 #: notify_bot/handlers/admin.py
 msgid "⚠️ Unknown action."
-msgstr ""
+msgstr "⚠️ Неизвестно действие."
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "⚠️ You already have {n} vehicles — remove one with /vehicles first."
-msgstr ""
+msgstr "⚠️ Вече имате {n} автомобила — първо премахнете един с /vehicles."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "⚠️ Your data was saved, but we couldn't confirm the details. Use /enroll "
 "to review them."
 msgstr ""
+"⚠️ Данните ви са запазени, но не успяхме да потвърдим подробностите. "
+"Използвайте /enroll, за да ги прегледате."
 
 #: notify_bot/handlers/common.py
 msgid ""
 "⚠️ Your request reached the admin but we couldn't update your status. "
 "Contact the admin if you don't hear back."
 msgstr ""
+"⚠️ Заявката ви стигна до администратора, но не успяхме да обновим статуса"
+" ви. Свържете се с администратора, ако не получите отговор."
 
 #: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
 msgid "⚠️ no talon"
-msgstr ""
+msgstr "⚠️ без талон"
 
 #: notify_bot/handlers/admin.py
 msgid "⛔ Not authorised."
-msgstr ""
+msgstr "⛔ Нямате права."
 
 #: notify_bot/middlewares.py
 msgid ""
 "⛔ You don't have access to this command.\n"
 "Use /request to ask the admin for access."
 msgstr ""
+"⛔ Нямате достъп до тази команда.\n"
+"Използвайте /request, за да поискате достъп от администратора."
 
 #: notify_bot/handlers/admin.py
 msgid "✅ <b>Approved users:</b>"
-msgstr ""
+msgstr "✅ <b>Одобрени потребители:</b>"
 
 #: notify_bot/handlers/enroll.py
 #, python-brace-format
@@ -1176,82 +1283,94 @@ msgid ""
 "Use /plate to check vehicle obligations.\n"
 "Use /vehicles to add more vehicles or change the main one."
 msgstr ""
+"✅ <b>Профилът е запазен!</b>\n"
+"\n"
+"ЕГН:                <code>{national_id}</code>\n"
+"Шофьорска книжка:   <code>{licence}</code>\n"
+"Основен автомобил:  <code>{plate}</code>\n"
+"Талон №:            <code>{talon}</code>\n"
+"\n"
+"Използвайте /driver за задължения по шофьорска книжка.\n"
+"Използвайте /plate за задължения по регистрационен номер.\n"
+"Използвайте /vehicles, за да добавите автомобили или да смените основния."
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "✅ <code>{plate}</code> saved."
-msgstr ""
+msgstr "✅ <code>{plate}</code> е запазен."
 
 #: notify_bot/handlers/common.py
 msgid "✅ Approve"
-msgstr ""
+msgstr "✅ Одобри"
 
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "✅ Approved user <code>{user_id}</code>."
-msgstr ""
+msgstr "✅ Потребител <code>{user_id}</code> е одобрен."
 
 #: notify_bot/handlers/language.py
 #, python-brace-format
 msgid "✅ Language set to {language}."
-msgstr ""
+msgstr "✅ Езикът е сменен на {language}."
 
 #: notify_bot/handlers/obligations.py
 msgid "✅ No active parking sticker found."
-msgstr ""
+msgstr "✅ Не е намерен активен стикер за паркиране."
 
 #: notify_bot/scheduler/jobs.py
 msgid "✅ No fines."
-msgstr ""
+msgstr "✅ Няма глоби."
 
 #: notify_bot/services/mvr.py
 msgid "✅ No obligations found"
-msgstr ""
+msgstr "✅ Няма задължения"
 
 #: notify_bot/handlers/obligations.py
 msgid "✅ No unpaid traffic fines found."
-msgstr ""
+msgstr "✅ Няма неплатени глоби."
 
 #: notify_bot/handlers/menu.py
 msgid "✅ Pending"
-msgstr ""
+msgstr "✅ Чакащи"
 
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "✅ Report sent to <code>{user_id}</code>."
-msgstr ""
+msgstr "✅ Отчетът е изпратен на <code>{user_id}</code>."
 
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "✅ User <code>{user_id}</code> approved."
-msgstr ""
+msgstr "✅ Потребител <code>{user_id}</code> е одобрен."
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "✅ Valid until: <b>{date}</b>"
-msgstr ""
+msgstr "✅ Валиден до: <b>{date}</b>"
 
 #: notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "✅ Valid until: {date}"
-msgstr ""
+msgstr "✅ Валиден до: {date}"
 
 #: notify_bot/handlers/obligations.py
 msgid "✅ Vehicle is <b>not</b> wheel-clamped."
-msgstr ""
+msgstr "✅ Автомобилът <b>не</b> е със скоба."
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "✅ Yes, remove {plate}"
-msgstr ""
+msgstr "✅ Да, премахни {plate}"
 
 #: notify_bot/handlers/common.py
 msgid "✅ You already have access!  Use /help to get started."
-msgstr ""
+msgstr "✅ Вече имате достъп!  Използвайте /help, за да започнете."
 
 #: notify_bot/handlers/common.py
 msgid "✅ You're approved — enroll your data to unlock vehicle checks."
 msgstr ""
+"✅ Одобрени сте — запазете данните си, за да отключите проверките за "
+"автомобила."
 
 #: notify_bot/handlers/common.py
 msgid ""
@@ -1259,6 +1378,9 @@ msgid ""
 "Use /enroll (or tap the button below) to save your personal data (ID, "
 "licence, plate), then /help to see all available commands."
 msgstr ""
+"✅ Одобрени сте!\n"
+"Използвайте /enroll (или бутона по-долу), за да запазите личните си данни"
+" (ЕГН, книжка, номер), после /help за всички команди."
 
 #: notify_bot/handlers/common.py
 msgid ""
@@ -1266,6 +1388,9 @@ msgid ""
 "Tap a button below to run a check, or use /help to see all available "
 "commands."
 msgstr ""
+"✅ Одобрени сте.\n"
+"Натиснете бутон по-долу, за да направите проверка, или използвайте /help "
+"за всички команди."
 
 #: notify_bot/handlers/admin.py
 msgid ""
@@ -1273,399 +1398,418 @@ msgid ""
 "Use /enroll (or tap the button below) to save your personal data (ID, "
 "licence, plate), then /help to see all available commands."
 msgstr ""
+"✅ Достъпът ви е одобрен!\n"
+"Използвайте /enroll (или бутона по-долу), за да запазите личните си данни"
+" (ЕГН, книжка, номер), после /help за всички команди."
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "❌ <b>{n}</b> fine — Total: <b>{total}</b>"
 msgid_plural "❌ <b>{n}</b> fines — Total: <b>{total}</b>"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "❌ <b>{n}</b> глоба — общо: <b>{total}</b>"
+msgstr[1] "❌ <b>{n}</b> глоби — общо: <b>{total}</b>"
 
 #: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
 msgid "❌ Cancel"
-msgstr ""
+msgstr "❌ Отказ"
 
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "❌ Denied user <code>{user_id}</code>."
-msgstr ""
+msgstr "❌ Потребител <code>{user_id}</code> е отказан."
 
 #: notify_bot/handlers/common.py
 msgid "❌ Deny"
-msgstr ""
+msgstr "❌ Откажи"
 
 #: notify_bot/handlers/enroll.py
 msgid "❌ Invalid EGN — must be exactly 10 digits."
-msgstr ""
+msgstr "❌ Невалидно ЕГН — трябва да е точно 10 цифри."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "❌ Invalid licence number (5–12 digits, or 2 letters + 7 digits e.g. "
 "DA2123456)."
 msgstr ""
+"❌ Невалиден номер на книжка (5–12 цифри или 2 букви + 7 цифри, напр. "
+"DA2123456)."
 
 #: notify_bot/handlers/enroll.py notify_bot/handlers/obligations.py
 msgid "❌ Invalid plate format (e.g. CB1234AB)."
-msgstr ""
+msgstr "❌ Невалиден формат на номера (напр. CB1234AB)."
 
 #: notify_bot/handlers/vehicles.py
 msgid "❌ Invalid plate format (e.g. CB1234AB).  Try again, or /cancel."
 msgstr ""
+"❌ Невалиден формат на номера (напр. CB1234AB).  Опитайте отново или "
+"/cancel."
 
 #: notify_bot/handlers/enroll.py
 msgid "❌ Invalid talon number (6–12 digits)."
-msgstr ""
+msgstr "❌ Невалиден номер на талон (6–12 цифри)."
 
 #: notify_bot/handlers/vehicles.py
 msgid "❌ Invalid talon number (6–12 digits).  Try again, or /cancel."
-msgstr ""
+msgstr "❌ Невалиден номер на талон (6–12 цифри).  Опитайте отново или /cancel."
 
 #: notify_bot/handlers/admin.py
 msgid "❌ Invalid user ID."
-msgstr ""
+msgstr "❌ Невалиден потребителски ID."
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 msgid "❌ No active vignette found."
-msgstr ""
+msgstr "❌ Не е намерена активна винетка."
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 msgid "❌ No valid inspection found."
-msgstr ""
+msgstr "❌ Не е намерен валиден преглед."
 
 #: notify_bot/handlers/admin.py
 msgid "❌ That user has no profile data saved."
-msgstr ""
+msgstr "❌ Този потребител няма запазени данни."
 
 #: notify_bot/handlers/admin.py
 msgid "❌ That user is not approved."
-msgstr ""
+msgstr "❌ Този потребител не е одобрен."
 
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "❌ User <code>{user_id}</code> denied."
-msgstr ""
+msgstr "❌ Потребител <code>{user_id}</code> е отказан."
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 msgid "❌ Vehicle <b>IS wheel-clamped!</b>"
-msgstr ""
+msgstr "❌ Автомобилът <b>Е СЪС СКОБА!</b>"
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "❌ You don't have a saved Driving Licence to skip — please enter one, or "
 "/cancel to quit."
 msgstr ""
+"❌ Нямате запазена шофьорска книжка, която да пропуснете — въведете я или "
+"/cancel за изход."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "❌ You don't have a saved National ID to skip — please enter one, or "
 "/cancel to quit."
 msgstr ""
+"❌ Нямате запазено ЕГН, което да пропуснете — въведете го или /cancel за "
+"изход."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "❌ You don't have a saved Talon No to skip — please enter one, or /cancel "
 "to quit."
 msgstr ""
+"❌ Нямате запазен номер на талон, който да пропуснете — въведете го или "
+"/cancel за изход."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
 "❌ You don't have a saved Vehicle Plate to skip — please enter one, or "
 "/cancel to quit."
 msgstr ""
+"❌ Нямате запазен регистрационен номер, който да пропуснете — въведете го "
+"или /cancel за изход."
 
 #: notify_bot/handlers/admin.py
 msgid "❌ Your access request was denied."
-msgstr ""
+msgstr "❌ Заявката ви за достъп е отказана."
 
 #: notify_bot/handlers/common.py
 msgid ""
 "❌ Your access request was denied.\n"
 "Contact the bot owner if you think this is a mistake."
 msgstr ""
+"❌ Заявката ви за достъп е отказана.\n"
+"Свържете се със собственика на бота, ако смятате, че това е грешка."
 
 #: notify_bot/scheduler/jobs.py
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "❌ {n} fine — Total: {total}"
 msgid_plural "❌ {n} fines — Total: {total}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "❌ {n} глоба — общо: {total}"
+msgstr[1] "❌ {n} глоби — общо: {total}"
 
 #: notify_bot/handlers/common.py
 msgid "❓ Unknown command. Use /help to see all available commands."
-msgstr ""
+msgstr "❓ Непозната команда. Използвайте /help, за да видите всички команди."
 
 #: notify_bot/handlers/vehicles.py
 msgid "➕ Add vehicle"
-msgstr ""
+msgstr "➕ Добави автомобил"
 
 #: notify_bot/handlers/alerts.py notify_bot/handlers/enroll.py
 #: notify_bot/handlers/vehicles.py
 msgid "⬅ Back"
-msgstr ""
+msgstr "⬅ Назад"
 
 #: notify_bot/handlers/menu.py
 msgid "🅿 Sticker"
-msgstr ""
+msgstr "🅿 Стикер"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🅿️ <b>Parking sticker for {plate}</b>"
-msgstr ""
+msgstr "🅿️ <b>Стикер за паркиране за {plate}</b>"
 
 #: notify_bot/scheduler/jobs.py
 msgid "🅿️ <b>Parking sticker:</b>"
-msgstr ""
+msgstr "🅿️ <b>Стикер за паркиране:</b>"
 
 #: notify_bot/handlers/language.py
 msgid "🌐 Choose your language:"
-msgstr ""
+msgstr "🌐 Изберете език:"
 
 #: notify_bot/handlers/menu.py
 msgid "🌐 Language"
-msgstr ""
+msgstr "🌐 Език"
 
 #: notify_bot/handlers/menu.py
 msgid "🌐 My IP"
-msgstr ""
+msgstr "🌐 Моят IP"
 
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "🌐 Public IP: <code>{ip}</code>"
-msgstr ""
+msgstr "🌐 Публичен IP: <code>{ip}</code>"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🌿 Emission class: {classes}"
-msgstr ""
+msgstr "🌿 Екологичен клас: {classes}"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🏢 Insurer: {insurer}"
-msgstr ""
+msgstr "🏢 Застраховател: {insurer}"
 
 #: notify_bot/handlers/obligations.py
 msgid "🏦 Leasing vehicle"
-msgstr ""
+msgstr "🏦 Автомобил на лизинг"
 
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "🐛 User {user_id} no longer gets verbose error detail."
-msgstr ""
+msgstr "🐛 Потребител {user_id} вече не получава подробни грешки."
 
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "🐛 User {user_id} now gets verbose error detail."
-msgstr ""
+msgstr "🐛 Потребител {user_id} вече получава подробни грешки."
 
 #: notify_bot/handlers/common.py
 #, python-brace-format
 msgid "👋 Hello, {name}!"
-msgstr ""
+msgstr "👋 Здравейте, {name}!"
 
 #: notify_bot/handlers/enroll.py
 msgid "👤 <b>Your info</b>"
-msgstr ""
+msgstr "👤 <b>Вашите данни</b>"
 
 #: notify_bot/handlers/menu.py
 msgid "👤 My info"
-msgstr ""
+msgstr "👤 Моите данни"
 
 #: notify_bot/handlers/alerts.py
 msgid "👤 Personal"
-msgstr ""
+msgstr "👤 Лични"
 
 #: notify_bot/handlers/menu.py
 msgid "👥 Users"
-msgstr ""
+msgstr "👥 Потребители"
 
 #: notify_bot/services/mvr.py
 #, python-brace-format
 msgid "💰 Amount: {amount}"
-msgstr ""
+msgstr "💰 Сума: {amount}"
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "💰 Price: {price}"
-msgstr ""
+msgstr "💰 Цена: {price}"
 
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "💱 <b>Informal market · {date}</b>"
-msgstr ""
+msgstr "💱 <b>Неформален пазар · {date}</b>"
 
 #: notify_bot/handlers/menu.py
 msgid "💱 Exchange rates"
-msgstr ""
+msgstr "💱 Обменни курсове"
 
 #: notify_bot/services/mvr.py
 #, python-brace-format
 msgid "💳 {n} unpaid fine — sent below"
 msgid_plural "💳 {n} unpaid fines — sent below"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "💳 {n} неплатена глоба — изпратена по-долу"
+msgstr[1] "💳 {n} неплатени глоби — изпратени по-долу"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format, python-format
 msgid "💸 With 30% discount: {amount}"
-msgstr ""
+msgstr "💸 С 30% отстъпка: {amount}"
 
 #: notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "💸 With discount: {amount}"
-msgstr ""
+msgstr "💸 С отстъпка: {amount}"
 
 #: notify_bot/services/bgtoll.py
 #, python-brace-format
 msgid "📅 Ends: {date}"
-msgstr ""
+msgstr "📅 Изтича: {date}"
 
 #: notify_bot/services/bgtoll.py
 #, python-brace-format
 msgid "📅 Started: {date}"
-msgstr ""
+msgstr "📅 Начало: {date}"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "📅 Valid from: {start} to {end}"
-msgstr ""
+msgstr "📅 Валидна от {start} до {end}"
 
 #: notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "📅 Valid until: {date}"
-msgstr ""
+msgstr "📅 Валидна до: {date}"
 
 #: notify_bot/services/bgtoll.py
 #, python-brace-format
 msgid "📅 Validity starting: {start}"
-msgstr ""
+msgstr "📅 Валидна от: {start}"
 
 #: notify_bot/services/bgtoll.py
 #, python-brace-format
 msgid "📅 Validity starting: {start} until {end}"
-msgstr ""
+msgstr "📅 Валидна от {start} до {end}"
 
 #: notify_bot/handlers/eur.py
 msgid "📈 More buyers than sellers"
-msgstr ""
+msgstr "📈 Повече купувачи, отколкото продавачи"
 
 #: notify_bot/handlers/eur.py
 msgid "📉 More sellers than buyers"
-msgstr ""
+msgstr "📉 Повече продавачи, отколкото купувачи"
 
 #: notify_bot/handlers/enroll.py
 #, python-brace-format
 msgid "📋 <b>Enrollment Wizard</b> — Step {step} of {total}"
-msgstr ""
+msgstr "📋 <b>Регистрация</b> — стъпка {step} от {total}"
 
 #: notify_bot/handlers/menu.py
 msgid "📋 Brief"
-msgstr ""
+msgstr "📋 Отчет"
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "📋 Type: {type}"
-msgstr ""
+msgstr "📋 Вид: {type}"
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "📍 Location: {location}"
-msgstr ""
+msgstr "📍 Място: {location}"
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "📍 Zone: {zone}"
-msgstr ""
+msgstr "📍 Зона: {zone}"
 
 #: notify_bot/handlers/menu.py
 msgid "📜 All commands"
-msgstr ""
+msgstr "📜 Всички команди"
 
 #: notify_bot/handlers/enroll.py notify_bot/handlers/menu.py
 msgid "📝 Enroll"
-msgstr ""
+msgstr "📝 Регистрация"
 
 #: notify_bot/handlers/admin.py notify_bot/handlers/common.py
 msgid "📝 Enroll your data"
-msgstr ""
+msgstr "📝 Запазете данните си"
 
 #: notify_bot/handlers/menu.py
 msgid "📝 Update info"
-msgstr ""
+msgstr "📝 Обнови данните"
 
 #: notify_bot/handlers/menu.py
 msgid "📨 Request access"
-msgstr ""
+msgstr "📨 Поискай достъп"
 
 #: notify_bot/handlers/common.py
 msgid ""
 "📨 Your request has been sent to the admin.\n"
 "You'll receive a message here once it's reviewed."
 msgstr ""
+"📨 Заявката ви е изпратена на администратора.\n"
+"Ще получите съобщение тук, след като бъде прегледана."
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔍 Checking civil liability insurance for {plate}…"
-msgstr ""
+msgstr "🔍 Проверка на „Гражданска отговорност“ за {plate}…"
 
 #: notify_bot/handlers/obligations.py
 msgid "🔍 Checking obligations by driving licence…"
-msgstr ""
+msgstr "🔍 Проверка на задълженията по шофьорска книжка…"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔍 Checking obligations by vehicle plate {plate}…"
-msgstr ""
+msgstr "🔍 Проверка на задълженията по номер {plate}…"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔍 Checking parking sticker for {plate}…"
-msgstr ""
+msgstr "🔍 Проверка на стикера за паркиране за {plate}…"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔍 Checking technical inspection for {plate}…"
-msgstr ""
+msgstr "🔍 Проверка на техническия преглед за {plate}…"
 
 #: notify_bot/handlers/obligations.py
 msgid "🔍 Checking traffic fines…"
-msgstr ""
+msgstr "🔍 Проверка за глоби…"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔍 Checking vignette for {plate}…"
-msgstr ""
+msgstr "🔍 Проверка на винетката за {plate}…"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔍 Checking wheel-clamp status for {plate}…"
-msgstr ""
+msgstr "🔍 Проверка за скоба за {plate}…"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔍 Looking up vehicle data for {plate}…"
-msgstr ""
+msgstr "🔍 Търсене на данни за автомобил {plate}…"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔒 <b>Wheel clamp for {plate}</b>"
-msgstr ""
+msgstr "🔒 <b>Скоба за {plate}</b>"
 
 #: notify_bot/scheduler/jobs.py
 msgid "🔒 <b>Wheel clamp:</b>"
-msgstr ""
+msgstr "🔒 <b>Скоба:</b>"
 
 #: notify_bot/handlers/menu.py
 msgid "🔒 Clamp"
-msgstr ""
+msgstr "🔒 Скоба"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔓 <b>Wheel clamp for {plate}</b>"
-msgstr ""
+msgstr "🔓 <b>Скоба за {plate}</b>"
 
 #: notify_bot/handlers/alerts.py
 msgid "🔔 <b>Alerts</b>"
-msgstr ""
+msgstr "🔔 <b>Известия</b>"
 
 #: notify_bot/handlers/common.py
 #, python-brace-format
@@ -1676,48 +1820,53 @@ msgid ""
 "Username: @{username}\n"
 "User ID:  <code>{user_id}</code>"
 msgstr ""
+"🔔 <b>Нова заявка за достъп</b>\n"
+"\n"
+"Име:            {name}\n"
+"Потребител:  @{username}\n"
+"ID:                <code>{user_id}</code>"
 
 #: notify_bot/handlers/menu.py
 msgid "🔔 Alerts"
-msgstr ""
+msgstr "🔔 Известия"
 
 #: notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "🔕 Hidden: {checks}. Change with /alerts"
-msgstr ""
+msgstr "🔕 Скрити: {checks}. Промяна с /alerts"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔧 <b>Technical Inspection for {plate}</b>"
-msgstr ""
+msgstr "🔧 <b>Технически преглед за {plate}</b>"
 
 #: notify_bot/scheduler/jobs.py
 msgid "🔧 <b>Technical Inspection:</b>"
-msgstr ""
+msgstr "🔧 <b>Технически преглед:</b>"
 
 #: notify_bot/handlers/obligations.py notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "🕐 Clamped at: {time}"
-msgstr ""
+msgstr "🕐 Поставена в: {time}"
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "🗑 Remove <code>{plate}</code> and its talon?"
-msgstr ""
+msgstr "🗑 Да се премахне ли <code>{plate}</code> и талонът му?"
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "🗑 Remove {plate}"
-msgstr ""
+msgstr "🗑 Премахни {plate}"
 
 #: notify_bot/handlers/menu.py
 msgid "🗑 Unenroll"
-msgstr ""
+msgstr "🗑 Изтрий данните"
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
 msgid "🗑 {plate} removed."
-msgstr ""
+msgstr "🗑 {plate} е премахнат."
 
 #: notify_bot/handlers/enroll.py
 msgid ""
@@ -1726,58 +1875,62 @@ msgid ""
 "\n"
 "Use /enroll to save new data at any time."
 msgstr ""
+"🗑️ Данните от профила ви са изтрити.\n"
+"ЕГН, шофьорска книжка и всички автомобили са премахнати.\n"
+"\n"
+"Използвайте /enroll, за да запазите нови данни по всяко време."
 
 #: notify_bot/scheduler/jobs.py
 msgid "🚔 <b>Traffic Fines:</b>"
-msgstr ""
+msgstr "🚔 <b>Глоби:</b>"
 
 #: notify_bot/handlers/obligations.py
 msgid "🚔 <b>Traffic Fines</b>"
-msgstr ""
+msgstr "🚔 <b>Глоби</b>"
 
 #: notify_bot/scheduler/jobs.py
 msgid "🚗 <b>By vehicle plate (MVR):</b>"
-msgstr ""
+msgstr "🚗 <b>По регистрационен номер (МВР):</b>"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🚗 <b>Obligations by vehicle plate {plate}</b>"
-msgstr ""
+msgstr "🚗 <b>Задължения по номер {plate}</b>"
 
 #: notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "🚗 <b>Plate: {plate}</b>"
-msgstr ""
+msgstr "🚗 <b>Номер: {plate}</b>"
 
 #: notify_bot/handlers/obligations.py
 msgid "🚗 <b>Vehicle data</b>"
-msgstr ""
+msgstr "🚗 <b>Данни за автомобила</b>"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🚗 <b>Vehicle: {name}</b>"
-msgstr ""
+msgstr "🚗 <b>Автомобил: {name}</b>"
 
 #: notify_bot/handlers/menu.py
 msgid "🚗 Driver"
-msgstr ""
+msgstr "🚗 Шофьор"
 
 #: notify_bot/payment_buttons.py
 msgid "🚗 Driver fines"
-msgstr ""
+msgstr "🚗 Глоби на шофьора"
 
 #: notify_bot/handlers/menu.py
 msgid "🚗 Vehicle checks"
-msgstr ""
+msgstr "🚗 Проверки за автомобила"
 
 #: notify_bot/handlers/menu.py
 msgid "🚗 Vehicle data"
-msgstr ""
+msgstr "🚗 Данни за автомобила"
 
 #: notify_bot/services/mvr.py
 #, python-brace-format
 msgid "🚗 Vehicle: {plate}"
-msgstr ""
+msgstr "🚗 Автомобил: {plate}"
 
 #: notify_bot/handlers/vehicles.py
 msgid ""
@@ -1786,6 +1939,10 @@ msgid ""
 "Please enter the <b>vehicle plate</b> (e.g. <code>CB1234AB</code>).\n"
 "Send /cancel to quit — or tap the button below."
 msgstr ""
+"🚘 <b>Добавяне на автомобил</b> — стъпка 1 от 2\n"
+"\n"
+"Въведете <b>регистрационния номер</b> (напр. <code>CB1234AB</code>).\n"
+"Изпратете /cancel за изход — или натиснете бутона по-долу."
 
 #: notify_bot/handlers/vehicles.py
 #, python-brace-format
@@ -1797,36 +1954,42 @@ msgid ""
 "Send /back to change the plate, /cancel to quit — or tap the buttons "
 "below."
 msgstr ""
+"🚘 <b>Добавяне на автомобил</b> — стъпка 2 от 2\n"
+"\n"
+"Въведете <b>номера на талона</b> за <code>{plate}</code> (малкия талон, "
+"6–12 цифри).\n"
+"Изпратете /back, за да смените номера, /cancel за изход — или натиснете "
+"бутоните по-долу."
 
 #: notify_bot/handlers/enroll.py
 msgid "🚘 <b>Vehicles</b>"
-msgstr ""
+msgstr "🚘 <b>Автомобили</b>"
 
 #: notify_bot/handlers/vehicles.py
 msgid "🚘 <b>Your vehicles</b>"
-msgstr ""
+msgstr "🚘 <b>Вашите автомобили</b>"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🚘 Lookup {plate}"
-msgstr ""
+msgstr "🚘 Провери {plate}"
 
 #: notify_bot/handlers/menu.py
 msgid "🚘 My vehicles"
-msgstr ""
+msgstr "🚘 Моите автомобили"
 
 #: notify_bot/handlers/menu.py
 msgid "🚙 Plate"
-msgstr ""
+msgstr "🚙 Номер"
 
 #: notify_bot/payment_buttons.py
 #, python-brace-format
 msgid "🚙 {plate} fines"
-msgstr ""
+msgstr "🚙 Глоби за {plate}"
 
 #: notify_bot/handlers/menu.py
 msgid "🚨 Fines"
-msgstr ""
+msgstr "🚨 Глоби"
 
 #: notify_bot/handlers/common.py
 msgid ""
@@ -1834,54 +1997,58 @@ msgid ""
 "<i>Commands that take an ID argument stay text-only: /approve &lt;id&gt;,"
 " /deny &lt;id&gt;, /debug &lt;id&gt;, /undebug &lt;id&gt;.</i>"
 msgstr ""
+"🛠 <b>Инструментите за администратор</b> са по-долу, независимо от "
+"собствения ви статус.\n"
+"<i>Командите с ID аргумент остават само текстови: /approve &lt;id&gt;, "
+"/deny &lt;id&gt;, /debug &lt;id&gt;, /undebug &lt;id&gt;.</i>"
 
 #: notify_bot/handlers/menu.py
 msgid "🛠 Admin"
-msgstr ""
+msgstr "🛠 Администратор"
 
 #: notify_bot/handlers/menu.py
 msgid "🛡 MTPL"
-msgstr ""
+msgstr "🛡 ГО"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🛡️ <b>Civil Liability (MTPL) for {plate}</b>"
-msgstr ""
+msgstr "🛡️ <b>Гражданска отговорност за {plate}</b>"
 
 #: notify_bot/scheduler/jobs.py
 msgid "🛡️ <b>Civil Liability / MTPL:</b>"
-msgstr ""
+msgstr "🛡️ <b>Гражданска отговорност:</b>"
 
 #: notify_bot/handlers/menu.py
 msgid "🛣 Vignette"
-msgstr ""
+msgstr "🛣 Винетка"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🛣️ <b>Vignette for {plate}</b>"
-msgstr ""
+msgstr "🛣️ <b>Винетка за {plate}</b>"
 
 #: notify_bot/scheduler/jobs.py
 msgid "🛣️ <b>Vignette:</b>"
-msgstr ""
+msgstr "🛣️ <b>Винетка:</b>"
 
 #: notify_bot/handlers/menu.py
 msgid "🧾 GTP"
-msgstr ""
+msgstr "🧾 ГТП"
 
 #: notify_bot/handlers/eur.py
 msgid "🪙 <b>Crypto</b>"
-msgstr ""
+msgstr "🪙 <b>Крипто</b>"
 
 #: notify_bot/handlers/eur.py
 msgid "🪙 Rates + crypto"
-msgstr ""
+msgstr "🪙 Курсове + крипто"
 
 #: notify_bot/scheduler/jobs.py
 msgid "🪪 <b>By driving licence:</b>"
-msgstr ""
+msgstr "🪪 <b>По шофьорска книжка:</b>"
 
 #: notify_bot/handlers/obligations.py
 msgid "🪪 <b>Obligations by driving licence</b>"
-msgstr ""
+msgstr "🪪 <b>Задължения по шофьорска книжка</b>"
 

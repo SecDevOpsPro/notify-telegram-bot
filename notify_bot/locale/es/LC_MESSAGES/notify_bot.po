@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 08:44+0200\n"
+"POT-Creation-Date: 2026-12-20 08:58+0200\n"
 "PO-Revision-Date: 2026-12-19 22:45+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -119,8 +119,8 @@ msgstr ""
 "&lt;matrícula&gt;\n"
 "/vignette — Viñeta electrónica (bgtoll.bg) — también: /vignette "
 "&lt;matrícula&gt;\n"
-"/sticker  — Distintivo de aparcamiento de Sofía (sofiatraffic.bg) — "
-"también: /sticker &lt;matrícula&gt;\n"
+"/sticker  — Pegatina de parqueo de Sofía (sofiatraffic.bg) — también: "
+"/sticker &lt;matrícula&gt;\n"
 "/clamp    — Comprobar si tiene cepo (sofiatraffic.bg) — también: /clamp "
 "&lt;matrícula&gt;\n"
 "/gtp      — Inspección técnica (matrícula + talón) — también: /gtp "
@@ -256,7 +256,7 @@ msgstr "Gráfico no disponible."
 
 #: notify_bot/run_bot.py
 msgid "Check Sofia parking sticker"
-msgstr "Distintivo de aparcamiento de Sofía"
+msgstr "Pegatina de parqueo de Sofía"
 
 #: notify_bot/run_bot.py
 msgid "Check civil liability (MTPL) insurance"
@@ -648,7 +648,7 @@ msgstr "Reintentar matrícula"
 
 #: notify_bot/scheduler/jobs.py
 msgid "Retry sticker"
-msgstr "Reintentar distintivo"
+msgstr "Reintentar pegatina"
 
 #: notify_bot/scheduler/jobs.py
 msgid "Retry vignette"
@@ -716,7 +716,7 @@ msgstr "Plateado"
 
 #: notify_bot/report_checks.py
 msgid "Sticker"
-msgstr "Distintivo"
+msgstr "Pegatina"
 
 #: notify_bot/handlers/enroll.py
 msgid "Talon No"
@@ -1329,7 +1329,7 @@ msgstr "✅ Idioma cambiado a {language}."
 
 #: notify_bot/handlers/obligations.py
 msgid "✅ No active parking sticker found."
-msgstr "✅ No se encontró un distintivo de aparcamiento activo."
+msgstr "✅ No se encontró una pegatina de parqueo activa."
 
 #: notify_bot/scheduler/jobs.py
 msgid "✅ No fines."
@@ -1563,16 +1563,16 @@ msgstr "⬅ Atrás"
 
 #: notify_bot/handlers/menu.py
 msgid "🅿 Sticker"
-msgstr "🅿 Distintivo"
+msgstr "🅿 Pegatina"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🅿️ <b>Parking sticker for {plate}</b>"
-msgstr "🅿️ <b>Distintivo de aparcamiento de {plate}</b>"
+msgstr "🅿️ <b>Pegatina de parqueo de {plate}</b>"
 
 #: notify_bot/scheduler/jobs.py
 msgid "🅿️ <b>Parking sticker:</b>"
-msgstr "🅿️ <b>Distintivo de aparcamiento:</b>"
+msgstr "🅿️ <b>Pegatina de parqueo:</b>"
 
 #: notify_bot/handlers/language.py
 msgid "🌐 Choose your language:"
@@ -1779,7 +1779,7 @@ msgstr "🔍 Consultando obligaciones por la matrícula {plate}…"
 #: notify_bot/handlers/obligations.py
 #, python-brace-format
 msgid "🔍 Checking parking sticker for {plate}…"
-msgstr "🔍 Consultando el distintivo de aparcamiento de {plate}…"
+msgstr "🔍 Consultando la pegatina de parqueo de {plate}…"
 
 #: notify_bot/handlers/obligations.py
 #, python-brace-format

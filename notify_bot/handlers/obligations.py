@@ -594,7 +594,9 @@ async def fines_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     ]
     if result.total_discount > 0:
         lines.append(
-            _("💸 With 30% discount: {amount}").format(amount=f"{result.total_discount:.2f} {sym}")
+            _("💸 With {percent} discount: {amount}").format(
+                percent="30%", amount=f"{result.total_discount:.2f} {sym}"
+            )
         )
     for fine in result.details:
         desc = fine.description or fine.anpp_number or _("Fine")

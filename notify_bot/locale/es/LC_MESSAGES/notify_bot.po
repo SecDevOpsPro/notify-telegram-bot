@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 09:01+0200\n"
+"POT-Creation-Date: 2026-12-20 17:09+0200\n"
 "PO-Revision-Date: 2026-12-19 22:45+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -1662,15 +1662,15 @@ msgid_plural "💳 {n} unpaid fines — sent below"
 msgstr[0] "💳 {n} multa pendiente — enviada abajo"
 msgstr[1] "💳 {n} multas pendientes — enviadas abajo"
 
-#: notify_bot/handlers/obligations.py
-#, python-brace-format, python-format
-msgid "💸 With 30% discount: {amount}"
-msgstr "💸 Con 30% de descuento: {amount}"
-
 #: notify_bot/scheduler/jobs.py
 #, python-brace-format
 msgid "💸 With discount: {amount}"
 msgstr "💸 Con descuento: {amount}"
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "💸 With {percent} discount: {amount}"
+msgstr "💸 Con {percent} de descuento: {amount}"
 
 #: notify_bot/services/bgtoll.py
 #, python-brace-format

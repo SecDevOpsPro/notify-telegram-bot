@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: notify_bot VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-20 08:26+0200\n"
+"POT-Creation-Date: 2026-12-20 08:28+0200\n"
 "PO-Revision-Date: 2026-12-19 22:45+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -114,7 +114,7 @@ msgstr ""
 msgid "<i>Source: cambiocuba.money</i>"
 msgstr ""
 
-#: notify_bot/labels.py
+#: notify_bot/handlers/obligations.py notify_bot/labels.py
 msgid "Active"
 msgstr ""
 
@@ -226,6 +226,11 @@ msgstr ""
 msgid "Check driving licence obligations (MVR)"
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "Check manually: {link}"
+msgstr ""
+
 #: notify_bot/run_bot.py
 msgid "Check road e-vignette (bgtoll.bg)"
 msgstr ""
@@ -264,6 +269,14 @@ msgstr ""
 
 #: notify_bot/report_checks.py
 msgid "Clamp"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "Class"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "Color"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -325,6 +338,10 @@ msgstr ""
 msgid "Electric"
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+msgid "Engine"
+msgstr ""
+
 #: notify_bot/handlers/enroll.py
 msgid "Enrollment cancelled.  Your existing data is unchanged."
 msgstr ""
@@ -334,6 +351,10 @@ msgstr ""
 msgid "Euro {n}"
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+msgid "Fine"
+msgstr ""
+
 #: notify_bot/services/mvr.py
 #, python-brace-format
 msgid "Fine {n} of {total}"
@@ -341,6 +362,10 @@ msgstr ""
 
 #: notify_bot/report_checks.py
 msgid "Fines"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "First reg"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -373,6 +398,10 @@ msgstr ""
 
 #: notify_bot/labels.py
 msgid "Hybrid"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "Inactive"
 msgstr ""
 
 #: notify_bot/report_checks.py
@@ -421,6 +450,10 @@ msgstr ""
 #: notify_bot/handlers/enroll.py
 #, python-brace-format
 msgid "National ID:      <code>{value}</code>"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "No active policy"
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -473,6 +506,10 @@ msgstr ""
 
 #: notify_bot/labels.py
 msgid "Orange"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "Pay online at boleron.bg"
 msgstr ""
 
 #: notify_bot/labels.py
@@ -539,6 +576,10 @@ msgstr ""
 
 #: notify_bot/run_bot.py
 msgid "Save your personal data"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "Seats"
 msgstr ""
 
 #: notify_bot/handlers/eur.py
@@ -697,6 +738,10 @@ msgstr ""
 msgid "With discount: {amount}"
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+msgid "Year"
+msgstr ""
+
 #: notify_bot/labels.py
 msgid "Yellow"
 msgstr ""
@@ -737,6 +782,11 @@ msgstr ""
 #: notify_bot/services/bgtoll.py
 #, python-brace-format
 msgid "{date} (Including)"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "{icon} Status: {status}"
 msgstr ""
 
 #: notify_bot/handlers/eur.py
@@ -817,6 +867,61 @@ msgstr ""
 msgid "⚙️ Account"
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+msgid ""
+"⚠️ <b>Missing data.</b>\n"
+"\n"
+"Use /enroll to save your National ID and Driving Licence first."
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid ""
+"⚠️ <b>Missing data.</b>\n"
+"\n"
+"Use /enroll to save your National ID and Driving Licence number first."
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid ""
+"⚠️ <b>Missing data.</b>\n"
+"\n"
+"Use /enroll to save your National ID and Vehicle Plate first."
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid ""
+"⚠️ <b>Missing data.</b>\n"
+"\n"
+"Use /vehicles to save the vehicle with its plate and talon number first."
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid ""
+"⚠️ <b>No plate found.</b>\n"
+"\n"
+"Use <code>/{command} CB1234AB</code> or save your plate with /enroll."
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid ""
+"⚠️ <b>Plate and talon number needed.</b>\n"
+"\n"
+"The technical inspection check requires both. Use <code>/gtp CB1234AB "
+"009999999</code> or save them with /vehicles."
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid ""
+"⚠️ <b>Vehicle not found.</b>\n"
+"\n"
+"No data found for plate <code>{plate}</code> / talon <code>{talon}</code>"
+" in the boleron.bg database.\n"
+"\n"
+"This vehicle may not be registered in their system yet."
+msgstr ""
+
 #: notify_bot/handlers/enroll.py
 msgid "⚠️ <i>not yet saved</i>"
 msgstr ""
@@ -827,6 +932,10 @@ msgstr ""
 
 #: notify_bot/handlers/eur.py
 msgid "⚠️ Chart not available."
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "⚠️ Check failed — please try again later."
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -1007,8 +1116,16 @@ msgstr ""
 msgid "✅ Language set to {language}."
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+msgid "✅ No active parking sticker found."
+msgstr ""
+
 #: notify_bot/services/mvr.py
 msgid "✅ No obligations found"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "✅ No unpaid traffic fines found."
 msgstr ""
 
 #: notify_bot/handlers/menu.py
@@ -1023,6 +1140,15 @@ msgstr ""
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "✅ User <code>{user_id}</code> approved."
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "✅ Valid until: <b>{date}</b>"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "✅ Vehicle is <b>not</b> wheel-clamped."
 msgstr ""
 
 #: notify_bot/handlers/vehicles.py
@@ -1059,6 +1185,13 @@ msgid ""
 "licence, plate), then /help to see all available commands."
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "❌ <b>{n}</b> fine — Total: <b>{total}</b>"
+msgid_plural "❌ <b>{n}</b> fines — Total: <b>{total}</b>"
+msgstr[0] ""
+msgstr[1] ""
+
 #: notify_bot/handlers/enroll.py notify_bot/handlers/vehicles.py
 msgid "❌ Cancel"
 msgstr ""
@@ -1082,7 +1215,7 @@ msgid ""
 "DA2123456)."
 msgstr ""
 
-#: notify_bot/handlers/enroll.py
+#: notify_bot/handlers/enroll.py notify_bot/handlers/obligations.py
 msgid "❌ Invalid plate format (e.g. CB1234AB)."
 msgstr ""
 
@@ -1102,6 +1235,14 @@ msgstr ""
 msgid "❌ Invalid user ID."
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+msgid "❌ No active vignette found."
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "❌ No valid inspection found."
+msgstr ""
+
 #: notify_bot/handlers/admin.py
 msgid "❌ That user has no profile data saved."
 msgstr ""
@@ -1113,6 +1254,10 @@ msgstr ""
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "❌ User <code>{user_id}</code> denied."
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "❌ Vehicle <b>IS wheel-clamped!</b>"
 msgstr ""
 
 #: notify_bot/handlers/enroll.py
@@ -1166,6 +1311,11 @@ msgstr ""
 msgid "🅿 Sticker"
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🅿️ <b>Parking sticker for {plate}</b>"
+msgstr ""
+
 #: notify_bot/handlers/language.py
 msgid "🌐 Choose your language:"
 msgstr ""
@@ -1181,6 +1331,20 @@ msgstr ""
 #: notify_bot/handlers/admin.py
 #, python-brace-format
 msgid "🌐 Public IP: <code>{ip}</code>"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🌿 Emission class: {classes}"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🏢 Insurer: {insurer}"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "🏦 Leasing vehicle"
 msgstr ""
 
 #: notify_bot/handlers/admin.py
@@ -1219,6 +1383,11 @@ msgstr ""
 msgid "💰 Amount: {amount}"
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "💰 Price: {price}"
+msgstr ""
+
 #: notify_bot/handlers/eur.py
 #, python-brace-format
 msgid "💱 <b>Informal market · {date}</b>"
@@ -1235,6 +1404,11 @@ msgid_plural "💳 {n} unpaid fines — sent below"
 msgstr[0] ""
 msgstr[1] ""
 
+#: notify_bot/handlers/obligations.py
+#, python-brace-format, python-format
+msgid "💸 With 30% discount: {amount}"
+msgstr ""
+
 #: notify_bot/services/bgtoll.py
 #, python-brace-format
 msgid "📅 Ends: {date}"
@@ -1243,6 +1417,11 @@ msgstr ""
 #: notify_bot/services/bgtoll.py
 #, python-brace-format
 msgid "📅 Started: {date}"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "📅 Valid from: {start} to {end}"
 msgstr ""
 
 #: notify_bot/services/bgtoll.py
@@ -1272,6 +1451,21 @@ msgstr ""
 msgid "📋 Brief"
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "📋 Type: {type}"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "📍 Location: {location}"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "📍 Zone: {zone}"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "📜 All commands"
 msgstr ""
@@ -1298,8 +1492,61 @@ msgid ""
 "You'll receive a message here once it's reviewed."
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking civil liability insurance for {plate}…"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "🔍 Checking obligations by driving licence…"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking obligations by vehicle plate {plate}…"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking parking sticker for {plate}…"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking technical inspection for {plate}…"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "🔍 Checking traffic fines…"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking vignette for {plate}…"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Checking wheel-clamp status for {plate}…"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔍 Looking up vehicle data for {plate}…"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔒 <b>Wheel clamp for {plate}</b>"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "🔒 Clamp"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔓 <b>Wheel clamp for {plate}</b>"
 msgstr ""
 
 #: notify_bot/handlers/alerts.py
@@ -1318,6 +1565,16 @@ msgstr ""
 
 #: notify_bot/handlers/menu.py
 msgid "🔔 Alerts"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🔧 <b>Technical Inspection for {plate}</b>"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🕐 Clamped at: {time}"
 msgstr ""
 
 #: notify_bot/handlers/vehicles.py
@@ -1345,6 +1602,24 @@ msgid ""
 "National ID, driving licence and all your vehicles have been removed.\n"
 "\n"
 "Use /enroll to save new data at any time."
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "🚔 <b>Traffic Fines</b>"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🚗 <b>Obligations by vehicle plate {plate}</b>"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "🚗 <b>Vehicle data</b>"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🚗 <b>Vehicle: {name}</b>"
 msgstr ""
 
 #: notify_bot/handlers/menu.py
@@ -1395,6 +1670,11 @@ msgstr ""
 msgid "🚘 <b>Your vehicles</b>"
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🚘 Lookup {plate}"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "🚘 My vehicles"
 msgstr ""
@@ -1427,8 +1707,18 @@ msgstr ""
 msgid "🛡 MTPL"
 msgstr ""
 
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🛡️ <b>Civil Liability (MTPL) for {plate}</b>"
+msgstr ""
+
 #: notify_bot/handlers/menu.py
 msgid "🛣 Vignette"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+#, python-brace-format
+msgid "🛣️ <b>Vignette for {plate}</b>"
 msgstr ""
 
 #: notify_bot/handlers/menu.py
@@ -1441,5 +1731,9 @@ msgstr ""
 
 #: notify_bot/handlers/eur.py
 msgid "🪙 Rates + crypto"
+msgstr ""
+
+#: notify_bot/handlers/obligations.py
+msgid "🪪 <b>Obligations by driving licence</b>"
 msgstr ""
 

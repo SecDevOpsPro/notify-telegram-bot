@@ -86,6 +86,20 @@ async def test_pre_handler_prefers_the_chosen_language():
     assert await _language_after_pre_handler(_update(telegram_code="es")) == "bg"
 
 
+async def test_pre_handler_does_not_remember_users_without_a_language():
+    await _language_after_pre_handler(_update(telegram_code="es"))
+    assert UID not in language._chosen
+
+
+async def test_language_saved_after_the_first_update_is_used_for_messages_to_the_user():
+    """A new user's first update runs the pre-handler before /start saves their
+    Telegram language; the approval message must still be in that language."""
+    await _language_after_pre_handler(_update(telegram_code="es"))
+    await db.upsert_user(UID, "user", "User", "es")
+
+    assert await language.language_of(UID) == "es"
+
+
 async def test_pre_handler_falls_back_when_the_db_fails():
     with patch.object(db, "get_user_language", AsyncMock(side_effect=RuntimeError("db down"))):
         assert await _language_after_pre_handler(_update(telegram_code="es")) == "es"

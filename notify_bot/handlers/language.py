@@ -36,15 +36,21 @@ logger = logging.getLogger(__name__)
 
 _CALLBACK_PREFIX = "lang:"
 
-#: Stored choices by user ID, so the pre-handler doesn't query the DB on every
-#: update.  Only :func:`language_button` changes a choice, and it updates this.
-_chosen: dict[int, str | None] = {}
+#: Stored languages by user ID, so the pre-handler doesn't query the DB on every
+#: update.  Only users who have one are cached: a missing language can still be
+#: filled in (``upsert_user`` saves the Telegram language of a new user), so it's
+#: looked up again each time — which also keeps strangers out of this dict.  Once
+#: stored, only :func:`language_button` changes a language, and it updates this.
+_chosen: dict[int, str] = {}
 
 
 async def _chosen_language(user_id: int) -> str | None:
-    if user_id not in _chosen:
-        _chosen[user_id] = await db.get_user_language(user_id)
-    return _chosen[user_id]
+    if user_id in _chosen:
+        return _chosen[user_id]
+    chosen = await db.get_user_language(user_id)
+    if chosen is not None:
+        _chosen[user_id] = chosen
+    return chosen
 
 
 async def language_for(user: User) -> str:
